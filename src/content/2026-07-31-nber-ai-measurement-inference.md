@@ -4,9 +4,7 @@ date: "2026-07-31"
 target: "methods"
 themes: []
 source_url: "https://mp.weixin.qq.com/s/pcnXy8X27fqzurFwPO9-aw"
-summary: "综合 2026 NBER 方法论讲座，阐明如何把大模型预测值稳健地纳入计量回归并完成无偏统计推断。"
 ---
-
 > **资料说明。** 本文依据 Melissa Dell 与 Ashesh Rambachan 在 2026 年 NBER Methods Lecture 中公开的课程材料整理。还参考了 Dell（2025）关于深度学习与经济学非结构化数据处理的综述，Ludwig and Mullainathan（2024）关于机器学习辅助假说生成的研究，Ludwig、Mullainathan and Rambachan（2025/2026）关于大语言模型的应用计量框架，以及 Carlson and Dell（2026）关于非结构化数据稳健、有效推断的 MAR-S 框架。
 
 讲座回放见 YouTube 官方直播回放https://www.youtube.com/watch?v=VYzwB6JzYB0，课程议程与讲义见 NBER Methods Lecture 页面https://www.nber.org/conferences/si-2026-methods-lecture-estimation-and-inference-ai-generated-data。
@@ -257,15 +255,15 @@ $C=1$  表示命名假说保留了黑箱相对于朴素基准的全部增量信�
 
 ### 三个应用
 
-审前羁押研究说明了从黑箱预测到可测量假说的全过程。法官根据被告的指控、犯罪史、法庭表现和其他信息决定释放或羁押。机器学习研究已经表明，结构化算法可以在不增加羁押规模的条件下降低犯罪，或在不增加犯罪的条件下降低羁押规模，但这并没有说明法官究竟错在何处。Ludwig and Mullainathan 将被告照片加入预测，发现照片在结构化信息、已知面部特征以及受激励人类对羁押的猜测之外仍包含重要信号，约 78% 的照片预测信号无法由已有特征解释。
+审前羁押研究说明了从黑箱预测到可测量假说的全过程。法官根据被告的指控、犯罪史、法庭表现和其他信息决定释放或羁押。机器学习研究已经表明，结构化算法可以在不增加羁押规模的条件下降低犯罪，或在不增加犯罪的条件下降低羁押规模，但这并没有说明法官究竟错在何处。Ludwig and Mullainathan 将被告照片加入预测，发现照片在结构化信息、已知面部特征以及受激励人类对羁押的猜测之外仍包含重要信号，约 78\% 的照片预测信号无法由已有特征解释。
 
-研究者训练照片到羁押的预测器，在人脸生成模型的流形上沿预测梯度变形，再让受试者命名低风险和高风险面孔之间的差异。第一项生成假说是“外表整洁”，在新的照片和新的评分者中，整洁程度最高与最低四分位被告的羁押率相差 5.5 个百分点，约为基准羁押率的 24%，并大于暴力与非暴力指控之间的差距。随后研究者在与整洁度正交的方向上继续搜索，得到“脸部厚重”这一假说，四分位差约为 7 个百分点。两项新特征和既有面部变量合计只解释照片预测器约 27% 的变化，说明大部分黑箱信号仍未被命名。这里的贡献不是断言面部特征具有合法的政策用途，而是揭示法官决策中存在尚未被传统变量描述的视觉规律，并把它们变成可以进一步研究偏误来源的假说。
+研究者训练照片到羁押的预测器，在人脸生成模型的流形上沿预测梯度变形，再让受试者命名低风险和高风险面孔之间的差异。第一项生成假说是“外表整洁”，在新的照片和新的评分者中，整洁程度最高与最低四分位被告的羁押率相差 5.5 个百分点，约为基准羁押率的 24\%，并大于暴力与非暴力指控之间的差距。随后研究者在与整洁度正交的方向上继续搜索，得到“脸部厚重”这一假说，四分位差约为 7 个百分点。两项新特征和既有面部变量合计只解释照片预测器约 27\% 的变化，说明大部分黑箱信号仍未被命名。这里的贡献不是断言面部特征具有合法的政策用途，而是揭示法官决策中存在尚未被传统变量描述的视觉规律，并把它们变成可以进一步研究偏误来源的假说。
 
-儿童保护研究使用了不同流程。调查员需要根据结构化风险信息、家访、家庭访谈和与学校或医生的沟通，决定是否对家庭立案。密歇根数据中约 36% 的调查员表现优于只使用结构化特征训练的算法，差异无法由他们如何加权结构化变量解释。研究者用案件记录预测立案，将案件按结构化风险分箱，在每个箱内选择文本分数高低两端，再让语言模型归纳反复出现的证据主题。五个主题包括得到佐证的伤害、虐待证据缺失或相互矛盾、足够照护的反证、照护者缺位或安置不稳定，以及照护者让儿童参与危险行为。
+儿童保护研究使用了不同流程。调查员需要根据结构化风险信息、家访、家庭访谈和与学校或医生的沟通，决定是否对家庭立案。密歇根数据中约 36\% 的调查员表现优于只使用结构化特征训练的算法，差异无法由他们如何加权结构化变量解释。研究者用案件记录预测立案，将案件按结构化风险分箱，在每个箱内选择文本分数高低两端，再让语言模型归纳反复出现的证据主题。五个主题包括得到佐证的伤害、虐待证据缺失或相互矛盾、足够照护的反证、照护者缺位或安置不稳定，以及照护者让儿童参与危险行为。
 
-在独立样本中，这五个可读主题保留了案件记录嵌入预测信号的约 84%。更重要的是，表现较好的调查员更常记录与立案方向相反的证据：足够照护的佐证高约 10.1 个百分点，含糊或相互矛盾的虐待证据高约 7.3 个百分点。这一结果把“调查员能力差异”具体化为可干预假说：优秀调查员可能更主动搜寻反证，因而较少受到确认偏误影响。下一步研究可以设计培训或信息提示实验，而不是停留在算法比人更准的描述上。
+在独立样本中，这五个可读主题保留了案件记录嵌入预测信号的约 84\%。更重要的是，表现较好的调查员更常记录与立案方向相反的证据：足够照护的佐证高约 10.1 个百分点，含糊或相互矛盾的虐待证据高约 7.3 个百分点。这一结果把“调查员能力差异”具体化为可干预假说：优秀调查员可能更主动搜寻反证，因而较少受到确认偏误影响。下一步研究可以设计培训或信息提示实验，而不是停留在算法比人更准的描述上。
 
-通胀预期研究展示了标签稀缺时的嵌入—稀疏特征路线。家庭以开放文本解释其通胀判断，若事先提供固定选项，研究者就已经限定了可能发现的叙事。课程材料将回答嵌入后训练稀疏自编码器，选择与通胀预期相关的约二十项特征，再比较高激活与零激活文本，由语言模型命名叙事。在测试集中，只用十项结构协变量的  $R^{2}$  为 0.108，加入二十项稀疏特征后为 0.167，加入相应的二十个自然语言概念后为 0.147，而作者原有 479 项人工编码特征加结构变量为 0.184。二十个机器生成概念恢复了人工编码增量预测信号的约 51%，稀疏激活本身恢复约 77%，表明从潜在特征到自然语言命名会损失一部分保真度。
+通胀预期研究展示了标签稀缺时的嵌入—稀疏特征路线。家庭以开放文本解释其通胀判断，若事先提供固定选项，研究者就已经限定了可能发现的叙事。课程材料将回答嵌入后训练稀疏自编码器，选择与通胀预期相关的约二十项特征，再比较高激活与零激活文本，由语言模型命名叙事。在测试集中，只用十项结构协变量的  $R^{2}$  为 0.108，加入二十项稀疏特征后为 0.167，加入相应的二十个自然语言概念后为 0.147，而作者原有 479 项人工编码特征加结构变量为 0.184。二十个机器生成概念恢复了人工编码增量预测信号的约 51\%，稀疏激活本身恢复约 77\%，表明从潜在特征到自然语言命名会损失一部分保真度。
 
 生成概念既重现货币政策、能源危机、政府支出和供应链等既有类别，也发现对特定政治人物的指责、管道关闭、美国石油生产下降和政府“赠款”等较少进入人工编码表的叙事。发现结果仍然不是机制结论。研究者需要进一步检验这些叙事是否因果性地改变通胀预期、消费和工资要求，并将它们纳入宏观模型或实验设计。假说生成提供的是后续经济学研究的对象，而不是替代后续研究。
 
@@ -689,9 +687,9 @@ $\phi_{k}$  是第一步估计的有效影响函数。如果不同聚合变量�
 
 这些定理揭示了多个测量为何可能提供识别：在给定真实状态后，各测量的剩余变化必须来自相互独立的噪声，因而共同变化只能由潜在构念解释。问题是，对现代语言模型，这一核心条件缺乏可信机制。不同模型大量共享网页语料、代码语料、评测数据和人类反馈规范，同一模型的不同提示更共享全部参数。它们可能在同一类边界案例上犯相同错误，而这种相关性在给定潜在真值之后仍然存在。
 
-这一担忧有直接经验支持。大规模基准评测中，在两个模型都答错的条件下，它们给出相同错误答案的概率远高于随机基准。Hugging Face模型集合中，同错答案比例约为42%，随机匹配约为13%；HELM中约为60%，随机约为33%。更准确的模型之间错误相关性还可能更高，因为它们接受了更相似的高质量训练和后训练。
+这一担忧有直接经验支持。大规模基准评测中，在两个模型都答错的条件下，它们给出相同错误答案的概率远高于随机基准。Hugging Face模型集合中，同错答案比例约为42\%，随机匹配约为13\%；HELM中约为60\%，随机约为33\%。更准确的模型之间错误相关性还可能更高，因为它们接受了更相似的高质量训练和后训练。
 
-课程材料进一步在经济测量任务中检验条件独立。以人工标签为参考真值，对每一对模型—提示词测量计算其观察联合分布与条件独立乘积分布之间的总变差距离，并在给定人工标签后置换其中一项输出以模拟零假设临界值。国会法案中，同一模型不同提示词对的统计量约为5%临界值的3—6倍；移民演讲中约为8—20倍。跨模型组合也广泛拒绝条件独立。这意味着经典重复测量识别不能因为“有三个模型”就直接应用。
+课程材料进一步在经济测量任务中检验条件独立。以人工标签为参考真值，对每一对模型—提示词测量计算其观察联合分布与条件独立乘积分布之间的总变差距离，并在给定人工标签后置换其中一项输出以模拟零假设临界值。国会法案中，同一模型不同提示词对的统计量约为5\%临界值的3—6倍；移民演讲中约为8—20倍。跨模型组合也广泛拒绝条件独立。这意味着经典重复测量识别不能因为“有三个模型”就直接应用。
 
 模型误差相关也使简单多数投票的含义受限。若三个模型独立且每个准确率高于一半，投票可以快速降低误差；若它们在同一难例上共同出错，增加模型数量主要重复相同信息。模型集合仍可能提高预测性能，但下游计量识别需要知道联合误差结构，而不只是集合准确率。
 
@@ -741,7 +739,7 @@ $D_{i}$  可以是目标样本中的处理变量。目标可能是  $Pr(V_{∗}^
 
 共同支持必须在桥接所使用的变量上检查。结果稳定性要求目标样本的  $(R,W)$  分布被辅助样本覆盖；测量稳定性则要求辅助样本在每个相关  $W$  下包含足够的真实状态，使测量矩阵可识别。若目标地区出现辅助样本中从未见过的分数或协变量组合，任何非参数搬运都需要外推。研究者可以限制目标总体到重叠区域、合并稀疏协变量、使用结构模型外推，或报告包括非重叠部分的最坏情形界，但不能依靠高维预测器自动创造支持。
 
-迁移性能下降是常态而不是例外。使用同一卫星镶嵌和通用嵌入预测115项社会经济与环境变量时，随机划分中的中位  $R^{2}$  约为0.44，随着训练和验证区域在地理上分离，中位值下降到约0.22。课程材料用肯尼亚生活水平和乌干达森林覆盖进一步说明：在同一国家内部的空间或时间迁移损失相对有限，从肯尼亚迁移到埃塞俄比亚时约80%的预测增益消失，部分预测甚至不如目标样本均值；森林覆盖的预测损失随时间距离增加，时间和地理同时变化时进一步叠加。高样本内准确率不等于辅助样本可以充当随机验证集。
+迁移性能下降是常态而不是例外。使用同一卫星镶嵌和通用嵌入预测115项社会经济与环境变量时，随机划分中的中位  $R^{2}$  约为0.44，随着训练和验证区域在地理上分离，中位值下降到约0.22。课程材料用肯尼亚生活水平和乌干达森林覆盖进一步说明：在同一国家内部的空间或时间迁移损失相对有限，从肯尼亚迁移到埃塞俄比亚时约80\%的预测增益消失，部分预测甚至不如目标样本均值；森林覆盖的预测损失随时间距离增加，时间和地理同时变化时进一步叠加。高样本内准确率不等于辅助样本可以充当随机验证集。
 
 要组合两个样本，研究者必须说明哪一条条件分布保持稳定。第一种桥接条件是结果稳定性：
 
@@ -937,29 +935,29 @@ AI测量的可复现要求高于普通变量构造。研究者至少需要保存
 
 Andre, Peter, Carlo Pizzinelli, Christopher Roth, and Johannes Wohlfart. 2026. “Narratives about the Macroeconomy.” Working paper.
 
-Angelopoulos, Anastasios N., Stephen Bates, Clara Fannjiang, Michael I. Jordan, and Tijana Zrnic. 2023. “Prediction-Powered Inference.” _Science_, 382(6671): 669–674.
+Angelopoulos, Anastasios N., Stephen Bates, Clara Fannjiang, Michael I. Jordan, and Tijana Zrnic. 2023. “Prediction-Powered Inference.” _Science_, 382(6671): 669-674.
 
-Baker, Scott R., Nicholas Bloom, and Steven J. Davis. 2016. “Measuring Economic Policy Uncertainty.” _Quarterly Journal of Economics_, 131(4): 1593–1636.
+Baker, Scott R., Nicholas Bloom, and Steven J. Davis. 2016. “Measuring Economic Policy Uncertainty.” _Quarterly Journal of Economics_, 131(4): 1593-1636.
 
 Baron, E. Jason, et al. 2026. “Human Decisions and Machine Predictions in Multistage Systems.” Working paper.
 
-Bound, John, Charles Brown, Greg J. Duncan, and Willard L. Rodgers. 1994. “Evidence on the Validity of Cross-Sectional and Longitudinal Labor Market Data.” _Journal of Labor Economics_, 12(3): 345–368.
+Bound, John, Charles Brown, Greg J. Duncan, and Willard L. Rodgers. 1994. “Evidence on the Validity of Cross-Sectional and Longitudinal Labor Market Data.” _Journal of Labor Economics_, 12(3): 345-368.
 
-Caldara, Dario, and Matteo Iacoviello. 2022. “Measuring Geopolitical Risk.” _American Economic Review_, 112(4): 1194–1225.
+Caldara, Dario, and Matteo Iacoviello. 2022. “Measuring Geopolitical Risk.” _American Economic Review_, 112(4): 1194-1225.
 
-Campbell, Donald T., and Donald W. Fiske. 1959. “Convergent and Discriminant Validation by the Multitrait-Multimethod Matrix.” _Psychological Bulletin_, 56(2): 81–105.
+Campbell, Donald T., and Donald W. Fiske. 1959. “Convergent and Discriminant Validation by the Multitrait-Multimethod Matrix.” _Psychological Bulletin_, 56(2): 81-105.
 
 Carlson, Jacob, and Melissa Dell. 2026. “A Unifying Framework for Robust and Efficient Inference with Unstructured Data.” arXiv:2505.00282, revised February 2026.
 
-Chen, Xiaohong, Han Hong, and Alessandro Tarozzi. 2008. “Semiparametric Efficiency in GMM Models with Auxiliary Data.” _Annals of Statistics_, 36(2): 808–843.
+Chen, Xiaohong, Han Hong, and Alessandro Tarozzi. 2008. “Semiparametric Efficiency in GMM Models with Auxiliary Data.” _Annals of Statistics_, 36(2): 808-843.
 
-Chouldechova, Alexandra. 2017. “Fair Prediction with Disparate Impact: A Study of Bias in Recidivism Prediction Instruments.” _Big Data_, 5(2): 153–163.
+Chouldechova, Alexandra. 2017. “Fair Prediction with Disparate Impact: A Study of Bias in Recidivism Prediction Instruments.” _Big Data_, 5(2): 153-163.
 
-Cronbach, Lee J., and Paul E. Meehl. 1955. “Construct Validity in Psychological Tests.” _Psychological Bulletin_, 52(4): 281–302.
+Cronbach, Lee J., and Paul E. Meehl. 1955. “Construct Validity in Psychological Tests.” _Psychological Bulletin_, 52(4): 281-302.
 
-Dawid, A. P., and A. M. Skene. 1979. “Maximum Likelihood Estimation of Observer Error-Rates Using the EM Algorithm.” _Journal of the Royal Statistical Society, Series C_, 28(1): 20–28.
+Dawid, A. P., and A. M. Skene. 1979. “Maximum Likelihood Estimation of Observer Error-Rates Using the EM Algorithm.” _Journal of the Royal Statistical Society, Series C_, 28(1): 20-28.
 
-Dell, Melissa. 2025. “Deep Learning for Economists.” _Journal of Economic Literature_, 63(1): 5–58.
+Dell, Melissa. 2025. “Deep Learning for Economists.” _Journal of Economic Literature_, 63(1): 5-58.
 
 Dell, Melissa, and Ashesh Rambachan. 2026. “Measurement in the Age of AI: Discovery, Definition, and Observation.” NBER Methods Lecture course materials.
 
@@ -971,27 +969,27 @@ Dell, Melissa, and Ashesh Rambachan. 2026. “Measurement with Validation Sample
 
 Dell, Melissa, and Ashesh Rambachan. 2026. “Measurement Without Random Validation Samples.” NBER Methods Lecture course materials.
 
-Fudenberg, Drew, Jon Kleinberg, Annie Liang, and Sendhil Mullainathan. 2022. “Measuring the Completeness of Economic Models.” _Journal of Political Economy_, 130(4): 956–990.
+Fudenberg, Drew, Jon Kleinberg, Annie Liang, and Sendhil Mullainathan. 2022. “Measuring the Completeness of Economic Models.” _Journal of Political Economy_, 130(4): 956-990.
 
 Goodfellow, Ian, Yoshua Bengio, and Aaron Courville. 2016. _Deep Learning_. Cambridge, MA: MIT Press.
 
 Hardt, Moritz, Eric Price, and Nati Srebro. 2016. “Equality of Opportunity in Supervised Learning.” _Advances in Neural Information Processing Systems_, 29.
 
-Hu, Yingyao, and Susanne M. Schennach. 2008. “Instrumental Variable Treatment of Nonclassical Measurement Error Models.” _Econometrica_, 76(1): 195–216.
+Hu, Yingyao, and Susanne M. Schennach. 2008. “Instrumental Variable Treatment of Nonclassical Measurement Error Models.” _Econometrica_, 76(1): 195-216.
 
 Kleinberg, Jon, Sendhil Mullainathan, and Manish Raghavan. 2017. “Inherent Trade-Offs in the Fair Determination of Risk Scores.” _Proceedings of Innovations in Theoretical Computer Science_.
 
-Ludwig, Jens, and Sendhil Mullainathan. 2024. “Machine Learning as a Tool for Hypothesis Generation.” _Quarterly Journal of Economics_, 139(2): 751–827.
+Ludwig, Jens, and Sendhil Mullainathan. 2024. “Machine Learning as a Tool for Hypothesis Generation.” _Quarterly Journal of Economics_, 139(2): 751-827.
 
 Ludwig, Jens, Sendhil Mullainathan, and Ashesh Rambachan. 2025/2026. “Large Language Models: An Applied Econometric Framework.” NBER Working Paper 33344 and subsequent revision.
 
-Mullainathan, Sendhil, and Jann Spiess. 2017. “Machine Learning: An Applied Econometric Approach.” _Journal of Economic Perspectives_, 31(2): 87–106.
+Mullainathan, Sendhil, and Jann Spiess. 2017. “Machine Learning: An Applied Econometric Approach.” _Journal of Economic Perspectives_, 31(2): 87-106.
 
 Proctor, Jonathan, et al. 2025. “Predicting Socioeconomic and Environmental Outcomes from Satellite Imagery under Spatial Distribution Shift.” Working paper.
 
 Rambachan, Ashesh, Rahul Singh, and Davide Viviano. 2026. “Program Evaluation with Remotely Sensed Outcomes.” Working paper.
 
-Sala-I-Martin, Xavier. 1997. “I Just Ran Two Million Regressions.” _American Economic Review_, 87(2): 178–183.
+Sala-I-Martin, Xavier. 1997. “I Just Ran Two Million Regressions.” _American Economic Review_, 87(2): 178-183.
 
 Vaswani, Ashish, et al. 2017. “Attention Is All You Need.” _Advances in Neural Information Processing Systems_, 30.
 

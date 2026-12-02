@@ -4,266 +4,28 @@ date: "2026-08-24"
 target: "methods"
 themes: []
 source_url: "https://mp.weixin.qq.com/s/do8qKJa4I-233-f9sTTHFA"
-summary: "从一项《Science》观鸟研究争议出发，系统剖析实证研究中测度、识别、估计与推断四个层次的常见误区。"
 ---
+2026 年 8 月，Zhang 等人在 Science 发表 China's Solar Expansion Policy Reduces Bird Diversity。论文使用 2014—2023 年中国县级面板数据，根据省、市、县三级政府发布的光伏政策文件构造光伏政策严格程度指数 PSI，同时利用公民科学观鸟记录计算县域鸟类 Shannon 多样性指数。作者希望回答的问题是：推动光伏扩张的政策是否降低了当地鸟类多样性。
 
-2026 年 8 月，Zhang 等人在 Science 发表 China’s Solar Expansion Policy Reduces Bird Diversity。论文使用 2014—2023 年中国县级面板数据，根据省、市、县三级政府发布的光伏政策文件构造光伏政策严格程度指数 PSI，同时利用公民科学观鸟记录计算县域鸟类 Shannon 多样性指数。作者希望回答的问题是：推动光伏扩张的政策是否降低了当地鸟类多样性。
-
-> Zhang, Huiming, Aixin Zhang, Kai Wu, Yinyin Cai, Shanjun Li, Shouyang Wang, Yueming (Lucy) Qiu, Shoujun Huang, and Thi Thuc Anh Phan. 2026. “China’s Solar Expansion Policy Reduces Bird Diversity.” Science 393 (6813): 831–836. DOI: 10.1126/science.aee0747.
+> Zhang, Huiming, Aixin Zhang, Kai Wu, Yinyin Cai, Shanjun Li, Shouyang Wang, Yueming (Lucy) Qiu, Shoujun Huang, and Thi Thuc Anh Phan. 2026. “China's Solar Expansion Policy Reduces Bird Diversity.” Science 393 (6813): 831-836. DOI: 10.1126/science.aee0747.
 
 引发最多讨论的是论文表 1。将主要结果重新整理如下，括号内为县级聚类标准误。
 
-| 
-变量
-
- | 
-
-(1) ShannonBD
-
- | 
-
-(2) ShannonBD
-
- | 
-
-(3) ShannonBD
-
- |
-| --- | --- | --- | --- |
-| 
-
-PSI
-
- | 
-
-\-0.0157\*\*\* (0.0037)
-
- | 
-
-\-0.0127\*\*\* (0.0036)
-
- | 
-
-\-0.0125\*\*\* (0.0037)
-
- |
-| 
-
-Temperature
-
- | 
-
-  
-
- | 
-
-\-0.0099 (0.0180)
-
- | 
-
-\-0.0073 (0.0181)
-
- |
-| 
-
-Wind
-
- | 
-
-  
-
- | 
-
-0.0479 (0.0735)
-
- | 
-
-0.0435 (0.0736)
-
- |
-| 
-
-Population
-
- | 
-
-  
-
- | 
-
-\-0.0998 (0.1287)
-
- | 
-
-\-0.0885 (0.1287)
-
- |
-| 
-
-Duration
-
- | 
-
-  
-
- | 
-
-0.1639\*\*\* (0.0057)
-
- | 
-
-0.1638\*\*\* (0.0057)
-
- |
-| 
-
-Carbon
-
- | 
-
-  
-
- | 
-
-\-0.1007\*\* (0.0421)
-
- | 
-
-\-0.1118\*\*\* (0.0431)
-
- |
-| 
-
-Water
-
- | 
-
-  
-
- | 
-
-  
-
- | 
-
-\-1.2799 (1.1270)
-
- |
-| 
-
-Green
-
- | 
-
-  
-
- | 
-
-  
-
- | 
-
-1.1518 (0.9519)
-
- |
-| 
-
-Farm
-
- | 
-
-  
-
- | 
-
-  
-
- | 
-
-0.0657 (0.7088)
-
- |
-| 
-
-Grass
-
- | 
-
-  
-
- | 
-
-  
-
- | 
-
-1.2642 (0.9469)
-
- |
-| 
-
-年月固定效应
-
- | 
-
-是
-
- | 
-
-是
-
- | 
-
-是
-
- |
-| 
-
-县固定效应
-
- | 
-
-是
-
- | 
-
-是
-
- | 
-
-是
-
- |
-| 
-
-观测数
-
- | 
-
-46,371
-
- | 
-
-46,371
-
- | 
-
-46,371
-
- |
-| $R^{2}$ | 
-
-0.2715
-
- | 
-
-0.2998
-
- | 
-
-0.2999
-
- |
+|变量 | (1) ShannonBD | (2) ShannonBD | (3) ShannonBD |
+|PSI | \-0.0157\*\*\* (0.0037) | \-0.0127\*\*\* (0.0036) | \-0.0125\*\*\* (0.0037) |
+|Temperature |  | \-0.0099 (0.0180) | \-0.0073 (0.0181) |
+|Wind |  | 0.0479 (0.0735) | 0.0435 (0.0736) |
+|Population |  | \-0.0998 (0.1287) | \-0.0885 (0.1287) |
+|Duration |  | 0.1639\*\*\* (0.0057) | 0.1638\*\*\* (0.0057) |
+|Carbon |  | \-0.1007\*\* (0.0421) | \-0.1118\*\*\* (0.0431) |
+|Water |  |  | \-1.2799 (1.1270) |
+|Green |  |  | 1.1518 (0.9519) |
+|Farm |  |  | 0.0657 (0.7088) |
+|Grass |  |  | 1.2642 (0.9469) |
+|年月固定效应 | 是 | 是 | 是 |
+|县固定效应 | 是 | 是 | 是 |
+|观测数 | 46,371 | 46,371 | 46,371 |
+|$R^{2}$ | 0.2715 | 0.2998 | 0.2999 |
 
 完整规格中，PSI 的估计系数为  $-0.0125$ 。作者进一步换算，一个标准差的 PSI 增加对应 Shannon 指数约下降  $2.10\%$ 。
 
@@ -289,7 +51,7 @@ $$Y=X^{'}\beta+u$$
 
 即使完全不谈因果，回归系数也有严格的统计定义。在所有线性函数中寻找使总体平方预测误差最小的系数，
 
-$$\beta^{LP}=\operatorname{arg}min_{b}\mathbb{E}[(Y-X^{'}b)^{2}].$$
+$$\beta^{LP}=\operatorname{arg}⁡min_{b}\mathbb{E}[(Y-X^{'}b)^{2}].$$
 
 一阶条件为
 
@@ -531,7 +293,7 @@ $$Y(d,z)=Y(d).$$
 
 OLS 可以写成
 
-$$\hat{\beta}=\operatorname{arg}min_{\beta}\frac{1}{n}\sum_{i=1}^{n}(Y_{i}-X_{'}^{i}\beta)^{2}.$$
+$$\hat{\beta}=\operatorname{arg}⁡min_{\beta}\frac{1}{n}\sum_{i=1}^{n}(Y_{i}-X_{'}^{i}\beta)^{2}.$$
 
 它的总体对应物为
 
@@ -543,7 +305,7 @@ $$\hat{\beta}\overset{}{\to}\beta_{0}.$$
 
 极大似然估计（Maximum Likelihood Estimate，MLE）也是同样的逻辑。若模型完整规定密度  $p(w;\theta)$ ，在模型正确设定时，
 
-$$\mathbb{E}_{\theta_{0}}[\operatorname{log}p(W;\theta_{0})]-\mathbb{E}_{\theta_{0}}[\operatorname{log}p(W;\theta)]=D_{\operatorname{KL}}(P_{\theta_{0}}\|P_{\theta})\ge0.$$
+$$\mathbb{E}_{\theta_{0}}[\operatorname{log}⁡p(W;\theta_{0})]-\mathbb{E}_{\theta_{0}}[\operatorname{log}⁡p(W;\theta)]=D_{\operatorname{KL}}(P_{\theta_{0}}‖P_{\theta})\ge0.$$
 
 如果只有  $\theta_{0}$  能产生真实观测分布，那么它唯一最大化总体期望对数似然。
 
@@ -565,7 +327,7 @@ $$Q_{n}(\theta)=g_{n}(\theta)^{'}W_{n}g_{n}(\theta),$$
 
 这也解释了为什么“估计量算得出来”并不等于“科学对象被识别”。一个模型即使设错，OLS 仍然会收敛到某个最佳线性投影；错误设定的似然也可能稳定地收敛到某个伪真参数。数值稳定性不能代替科学解释。
 
-## 推断：从 Fisher、Neyman–Pearson 到今天的显著性语言
+## 推断：从 Fisher、Neyman-Pearson 到今天的显著性语言
 
 估计量得到以后，还存在有限样本随机性。
 
@@ -591,7 +353,7 @@ $$t=\frac{\hat{\beta}-\beta_{0}}{SE(\hat{\beta})}=\frac{\sqrt{} B}{s}+O_{p}(1).$
 
 大样本会把研究者越来越精确地集中在一个错误中心附近。统计精度不会自动修复测度和识别。
 
-围绕  $p$  值的大量混乱，还有一层统计史上的原因：今天教材中常见的“零假设显著性检验”实际上混合了 Fisher 与 Neyman–Pearson 两种不同的理论语言。
+围绕  $p$  值的大量混乱，还有一层统计史上的原因：今天教材中常见的“零假设显著性检验”实际上混合了 Fisher 与 Neyman-Pearson 两种不同的理论语言。
 
 ### Fisher 的显著性检验
 
@@ -603,7 +365,7 @@ $$p=Pr_{H_{0}}(T(X)).$$
 
 这是一种围绕“当前数据提供了多强证据”的语言。
 
-### Neyman–Pearson 的假设检验
+### Neyman-Pearson 的假设检验
 
 Neyman 与 Pearson 的问题更接近长期决策。研究者事先指定零假设、备择假设和一条检验规则  $\phi(X)$ ，并控制
 
@@ -651,7 +413,7 @@ $$|\theta|\ge\delta.$$
 
 频率学派置信区间本身也经常被错误解释。一个  $95\%$  置信区间的  $95\%$  指的是：如果无限重复抽样并每次按同一规则构造区间，约  $95\%$  的区间会覆盖真实参数。得到一个具体区间以后，在纯频率框架里不能再说“真实参数有  $95\%$  概率位于这个固定区间里”。
 
-实际研究不必在 Fisher、Neyman–Pearson 和 Bayes 之间选择一个学派宣誓效忠。更重要的是，使用哪种统计量，就要知道它支持哪一种概率陈述。
+实际研究不必在 Fisher、Neyman-Pearson 和 Bayes 之间选择一个学派宣誓效忠。更重要的是，使用哪种统计量，就要知道它支持哪一种概率陈述。
 
 ### 统计功效，以及为什么“不显著的预趋势”不能认证 DID
 
@@ -833,7 +595,7 @@ $$\mathbb{E}[Y(0) \mid D=1]=\mathbb{E}[Y(0) \mid D=0],$$
 
 结构模型把主要限制放得更深。设个体在状态  $s$  下选择行动  $a$ ，模型规定
 
-$$a^{∗}(s;\theta,E)=\operatorname{arg}max_{a}U(a,s;\theta,E),$$
+$$a^{∗}(s;\theta,E)=\operatorname{arg}⁡max_{a}U(a,s;\theta,E),$$
 
 其中  $\theta$  包含偏好、技术、成本或信息参数， $E$  表示价格、制度和政策环境。状态可能又按照
 
@@ -881,7 +643,7 @@ $$\psi_{E_{0}},$$
 
 或者识别当前环境附近的局部变化
 
-$$\frac{\partial \psi_{E}}{\partial E} \mid _{E=E_{0}}.$$
+$$\frac{𝜕\psi_{E}}{𝜕E} \mid _{E=E_{0}}.$$
 
 但这个参数本身一般同时包含  $\theta$  和  $E_{0}$ 。
 

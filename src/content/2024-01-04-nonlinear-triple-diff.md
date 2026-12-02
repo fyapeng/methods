@@ -4,16 +4,14 @@ date: "2024-01-04"
 target: "methods"
 themes: []
 source_url: "https://mp.weixin.qq.com/s/-RCbUAR9JtBuDer82R6WPQ"
-summary: "梳理广义非线性三重差分模型（DDD）的识别假设、函数形式选择与标准误计算要点。"
 ---
-
 # 分享一篇SSRN工作论文
 
 > 原文信息：Glynn, Adam and Ichino, Nahomi, Generalized Nonlinear Difference-in-Difference-in-Differences (June 1, 2019). V-Dem Working Paper 2019:90, Available at SSRN:https://ssrn.com/abstract=3410888
 
 ## Abstract
 
-Difference-in-difference-in-differences (DiDiD) allow for the correction of unmeasured confounding and function as a robustness check for difference-in-differences (DiD) techniques. However, this technique is not scale invariant and requires that the outcome variable be measured on units for which the treatment could have had no effect in either the pretreatment or post-treatment periods. Athey and Imbens (2006) provides a scale invariant, nonlinear DiD approach known as Changes-in-Changes (CiC). Sofer et al. (2016) extends CiC by showing that pre-treatment outcome measures are a special case of placebo (negative) outcomes and proposes a generalization of CiC called Negative Outcome Control (NOC). We develop a generalized nonlinear DiDiD approach we call NOCNOC that can be used either in the traditional DiDiD setting or when a placebo outcome is available in the pre and post-treatment data. We show that NOCNOC can correct for bias in DiDiD, CiC, and NOC. We apply this method to a study of whether exposure to candidate debates affected Nepalese citizens’ sense of political efficacy.
+Difference-in-difference-in-differences (DiDiD) allow for the correction of unmeasured confounding and function as a robustness check for difference-in-differences (DiD) techniques. However, this technique is not scale invariant and requires that the outcome variable be measured on units for which the treatment could have had no effect in either the pretreatment or post-treatment periods. Athey and Imbens (2006) provides a scale invariant, nonlinear DiD approach known as Changes-in-Changes (CiC). Sofer et al. (2016) extends CiC by showing that pre-treatment outcome measures are a special case of placebo (negative) outcomes and proposes a generalization of CiC called Negative Outcome Control (NOC). We develop a generalized nonlinear DiDiD approach we call NOCNOC that can be used either in the traditional DiDiD setting or when a placebo outcome is available in the pre and post-treatment data. We show that NOCNOC can correct for bias in DiDiD, CiC, and NOC. We apply this method to a study of whether exposure to candidate debates affected Nepalese citizens' sense of political efficacy.
 
 三重差分方法（Difference-in-difference-in-differences，DiDiD）允许校正不可观测的误差，并可作为双重差分方法（difference-in-differences，DiD）的稳健性检验方法，然而常规的三重查分并不是标度不变性的，并且需要被观测结果变量的单位在治疗前或者治疗后都没有变化才行。Athey和Imbens（2006）提供了一种标度不变性的非线性DiD方法——即双重变换法（Changes-in-Changes，CiC），Sofer等（2016）对 CiC 进行了扩展，指出治疗前的结果测量是安慰剂（阴性）结果的一种特殊情况，并提出了CiC的一种广义方法，称为阴性结果控制法（Negative Outcome Control，NOC）。本文开发了一种称为NOCNOC的广义非线性三重差分方法，既可用于传统三重差分方法，也可用于处理前后数据中存在安慰剂结果的情况。我们的研究表明，NOCNOC 可以纠正DDD、CiC 和NOC中的偏差。我们将这一方法应用于一项研究，探讨参加候选人辩论是否会影响尼泊尔公民的政治效能感。
 
@@ -56,7 +54,7 @@ $$\begin{aligned}\end{aligned}$$
 图2
 
 > 
-> Sofer, Tamar, David B. Richardson, Elena Colicino, Joel Schwartz & Eric J. Tchetgen Tchetgen. 2016. “On Negative Outcome Control of Unobserved Confounding as a Generalization of Difference-in-Differences.” Statistical Science 31(3):348 – 361.
+> Sofer, Tamar, David B. Richardson, Elena Colicino, Joel Schwartz & Eric J. Tchetgen Tchetgen. 2016. “On Negative Outcome Control of Unobserved Confounding as a Generalization of Difference-in-Differences.” Statistical Science 31(3):348 - 361.
 
 这里NOC方法，在我看来也是求潜在结果 $y_{11}(0)$ 的一种方法，与DID不同的在于：DID假设对照组和处理组之间的差异是不随时间变化的(假如没有政策冲击的话)，即：
 
@@ -90,7 +88,7 @@ $$\begin{aligned}\end{aligned}$$
 
 $$F_{N_{11}}(F_{-1}^{N_{01}}(F_{Y_{11}}(F_{-1}^{Y_{11}(0)}(q))))=F_{N_{10}}(F_{-1}^{N_{00}}(F_{Y_{00}}(F_{-1}^{Y_{10}}(q)))) ,q\in[0,1]$$
 
-假设1a 意味着NOC处理前后安慰剂变量在分位数尺度上是相等的（即安慰剂变量在组内的分位数水平，在政策处理前后是保持不变的），在图3中意味着 $N_{10}$ 和 $N_{11}$ 对应的分位数水平相等（ $q^{''''}=q^{'}$ ）
+假设1a 意味着NOC处理前后安慰剂变量在分位数尺度上是相等的（即安慰剂变量在组内的分位数水平，在政策处理前后是保持不变的），在图3中意味着 $N_{10}$ 和 $N_{11}$ 对应的分位数水平相等（ $q^{″''}=q^{'}$ ）
 
 ![](/article-assets/wx-0dfd73230508.png)
 
@@ -110,6 +108,6 @@ $$\begin{aligned}if 0<f_{Y_{10}}(y_{10}), \\\\ then & 0<F_{Y_{00}}(y_{10})<1, \\
 
 ![](/article-assets/wx-9c4a06a39067.png)
 
-表1中发现，政策处理后处理组和对照组的平均差异有0.0733，政策处理前二者差异为0.0324，意味着DID估计的ATT为0.0408（标准误0.0231）在90%置信水平上还是显著的，表2给出了几个统计量的结果，使用CIC模型估计的ATT为0.0448（标准误0.0245，标准误由1000次bootstrap抽样得到），知识水平这个变量也通过了安慰剂检验，利用NOC方法估计的ATT为0.004（0.0287）并不显著，这说明DID估计的政策效应中有一部分是自选择误差（样本分组误差）和时变误差引起的，那么选举辩论对于选民的政治敏感性并没有提升。NOCNOC方法估计的ATT为0.0258（0.0387）也不显著，再次表明参加选举辩论对于选民政治敏感度没有影响。
+表1中发现，政策处理后处理组和对照组的平均差异有0.0733，政策处理前二者差异为0.0324，意味着DID估计的ATT为0.0408（标准误0.0231）在90\%置信水平上还是显著的，表2给出了几个统计量的结果，使用CIC模型估计的ATT为0.0448（标准误0.0245，标准误由1000次bootstrap抽样得到），知识水平这个变量也通过了安慰剂检验，利用NOC方法估计的ATT为0.004（0.0287）并不显著，这说明DID估计的政策效应中有一部分是自选择误差（样本分组误差）和时变误差引起的，那么选举辩论对于选民的政治敏感性并没有提升。NOCNOC方法估计的ATT为0.0258（0.0387）也不显著，再次表明参加选举辩论对于选民政治敏感度没有影响。
 
 ![](/article-assets/wx-c53495bf717d.png)

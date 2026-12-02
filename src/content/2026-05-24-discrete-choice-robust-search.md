@@ -4,12 +4,14 @@ date: "2026-05-24"
 target: "methods"
 themes: []
 source_url: "https://mp.weixin.qq.com/s/Cs3nESYDQdxn_g8zj2MClQ"
-summary: "解读 Abaluck 等 (JPE 2026) 提出的离散选择估计新方法：在消费者存在序贯搜索与不完全信息时稳健识别真实偏好。"
 ---
+![](/article-assets/wx-ab20dd1c7dc0.jpg)
+
+### 封图：2026世界新闻摄影大赛（“荷赛”）获奖作品《Extramuros》，摄影师 William Keo。法国 banlieues，也就是大城市边缘的移民，他们面对失业、歧视和被忽视的城市空间，同时也在朋友、家庭和社区中寻找归属、尊严与力量。这张照片中的屋顶像一个临时舞台，让被主流社会看不见的年轻人短暂地站到城市的高处。
 
 这篇文章给出一组充分条件，说明即使消费者并不完全知道产品属性，仅凭选择数据也可以识别消费者偏好。其方法可用于检验完全信息假设，预测消费者在获得更多信息后会如何选择，并在消费者信息不完全时进行福利分析。在一个实验室实验中，作者成功预测了消费者面对有成本搜索时，获得新信息后的平均选择反应。在 Expedia 酒店选择数据中，该方法识别出搜索结果中没有立即展示给消费者的属性，并据此计算额外信息的价值。
 
-![](/article-assets/wx-097a39aea65b.png)
+![](/article-assets/wx-097a39aea65b.png "null")
 
   
 
@@ -106,13 +108,13 @@ $$\tilde{z}_{j}=z_{j}-(\gamma_{0}+\gamma_{1}x_{j}).$$
 
 标准完全信息模型中，研究者通常用一阶导数比值来恢复属性之间的边际替代率，例如：
 
-$$\frac{\partial s_{j}/\partial z_{k}}{\partial s_{j}/\partial x_{k}}.$$
+$$\frac{𝜕s_{j}/𝜕z_{k}}{𝜕s_{j}/𝜕x_{k}}.$$
 
 但在消费者不完全知情时，这个比值会被衰减。原因是很多消费者没有搜索产品  $k$ ，所以即使  $z_{k}$  变好，他们也不会改变选择。
 
 本文的核心识别式改用二阶导数比值。若产品 1 是  $\tilde{z}$  最高的产品，则在适当可微条件下：
 
-$$\frac{\partial ^{2}s_{1}/\partial z_{1}\partial z_{j}}{\partial ^{2}s_{1}/\partial z_{1}\partial x_{j}}=\frac{\beta}{\alpha}.$$
+$$\frac{𝜕^{2}s_{1}/𝜕z_{1}𝜕z_{j}}{𝜕^{2}s_{1}/𝜕z_{1}𝜕x_{j}}=\frac{\beta}{\alpha}.$$
 
 在标准化  $\alpha=1$  时，该比值直接识别  $\beta$ 。
 
@@ -122,7 +124,7 @@ $$\frac{\partial ^{2}s_{1}/\partial z_{1}\partial z_{j}}{\partial ^{2}s_{1}/\par
 
 文章证明，在一类自然条件下，标准一阶导数比值的绝对值不超过真实偏好比值：
 
-$$\mid \frac{\partial s_{j}/\partial z_{k}}{\partial s_{j}/\partial x_{k}} \mid \le|\beta|.$$
+$$\mid \frac{𝜕s_{j}/𝜕z_{k}}{𝜕s_{j}/𝜕x_{k}} \mid \le|\beta|.$$
 
 也就是说，如果  $z$  是隐藏属性，标准 logit 或其他完全信息模型往往会低估消费者对  $z$  的重视程度。它把“没有看到”解释成“不重视”。
 
@@ -132,7 +134,7 @@ $$\mid \frac{\partial s_{j}/\partial z_{k}}{\partial s_{j}/\partial x_{k}} \mid 
 
 若消费者完全知情，则一阶导数比值和二阶导数比值应当相等：
 
-$$\frac{\partial s_{j}/\partial z_{k}}{\partial s_{j}/\partial x_{k}}=\frac{\partial ^{2}s_{1}/\partial z_{1}\partial z_{j}}{\partial ^{2}s_{1}/\partial z_{1}\partial x_{j}}.$$
+$$\frac{𝜕s_{j}/𝜕z_{k}}{𝜕s_{j}/𝜕x_{k}}=\frac{𝜕^{2}s_{1}/𝜕z_{1}𝜕z_{j}}{𝜕^{2}s_{1}/𝜕z_{1}𝜕x_{j}}.$$
 
 若标准一阶导数比值明显小于二阶导数比值，说明该属性可能没有被消费者充分观察到。
 
@@ -238,7 +240,7 @@ $$U_{ij}=price_{j}\cdot\alpha_{1}+rating_{j}\cdot\alpha_{2}-discount_{j}\cdot\be
 
 如果消费者完全理性且完全知情，他们对价格和折扣的权重应相等，因为最终支付价格才重要。
 
-![](/article-assets/wx-1cabd94db75f.png)
+![](/article-assets/wx-1cabd94db75f.png "null")
 
   
 
@@ -250,7 +252,7 @@ $$U_{ij}=price_{j}\cdot\alpha_{1}+rating_{j}\cdot\alpha_{2}-discount_{j}\cdot\be
 
 本文方法用有成本信息组数据估计得到折扣/价格比值为 1.185，置信区间包含完全信息组估计和理论值 1，并排除标准有成本信息 logit 估计。
 
-![](/article-assets/wx-f614c57a7724.png)
+![](/article-assets/wx-f614c57a7724.png "null")
 
   
 
@@ -266,13 +268,13 @@ $$U_{ij}=price_{j}\cdot\alpha_{1}+rating_{j}\cdot\alpha_{2}-discount_{j}\cdot\be
 
 搜索结果页直接展示的属性包括价格、是否促销、是否连锁、星级、评论分等。位置属性则需要点击酒店或打开地图才能更好判断。数据中有 Expedia 构造的位置吸引力分数，但该分数不直接展示给消费者。
 
-![](/article-assets/wx-76d5b2ee731c.png)
+![](/article-assets/wx-76d5b2ee731c.png "null")
 
   
 
-样本统计显示，平均每晚价格约 162 美元，平均星级 3.42，平均评论分 4.01，64% 为连锁酒店，34% 有促销，位置分数均值为 3.26。
+样本统计显示，平均每晚价格约 162 美元，平均星级 3.42，平均评论分 4.01，64\% 为连锁酒店，34\% 有促销，位置分数均值为 3.26。
 
-![](/article-assets/wx-e9a017db464b.png)
+![](/article-assets/wx-e9a017db464b.png "null")
 
   
 
@@ -280,71 +282,11 @@ $$U_{ij}=price_{j}\cdot\alpha_{1}+rating_{j}\cdot\alpha_{2}-discount_{j}\cdot\be
 
 作者分别把四个属性当作候选隐藏属性：
 
-| 
-模型
-
- | 
-
-可见属性  $x_{j}$
-
- | 
-
-候选隐藏属性  $z_{j}$
-
- |
-| --- | --- | --- |
-| 
-
-I
-
- | 
-
-价格、星级、评论分
-
- | 
-
-位置分数
-
- |
-| 
-
-II
-
- | 
-
-星级、评论分、位置分数
-
- | 
-
-价格
-
- |
-| 
-
-III
-
- | 
-
-价格、星级、位置分数
-
- | 
-
-评论分
-
- |
-| 
-
-IV
-
- | 
-
-价格、评论分、位置分数
-
- | 
-
-星级
-
- |
+|模型 | 可见属性 $x_{j}$ | 候选隐藏属性 $z_{j}$ |
+|I | 价格、星级、评论分 | 位置分数 |
+|II | 星级、评论分、位置分数 | 价格 |
+|III | 价格、星级、位置分数 | 评论分 |
+|IV | 价格、评论分、位置分数 | 星级 |
 
 如果本文方法有效，应当发现位置分数的标准 logit 估计被衰减，而价格、评论分、星级这些直接可见属性不应出现同样的衰减。
 
@@ -352,19 +294,19 @@ IV
 
 结果正是如此。只有位置分数表现出明显的“标准 logit 相对于 flexible logit 被衰减”。对价格、评论分和星级，搜索稳健估计的置信区间基本包含标准 logit 估计。
 
-![](/article-assets/wx-86fa5775e9a3.png)
+![](/article-assets/wx-86fa5775e9a3.png "null")
 
   
 
-![](/article-assets/wx-c3b3d6b2fc56.png)
+![](/article-assets/wx-c3b3d6b2fc56.png "null")
 
   
 
-基于位置是隐藏属性的结论，作者模拟如果消费者完全知道位置分数会怎样选择。结果显示，成交酒店的平均位置分数从 3.32 上升到 3.41，平均每次选择福利提高 2.20 美元，约为平均交易价格的 1.5%。
+基于位置是隐藏属性的结论，作者模拟如果消费者完全知道位置分数会怎样选择。结果显示，成交酒店的平均位置分数从 3.32 上升到 3.41，平均每次选择福利提高 2.20 美元，约为平均交易价格的 1.5\%。
 
 有意思的是，完全信息反事实下平均支付价格从 143.52 美元降到 137.06 美元。这暗示平台可能从消费者对位置的不完全信息中获益：消费者因为没有充分看到位置，反而选择了更贵但位置未必更好的酒店。
 
-![](/article-assets/wx-1853c82b9a4b.png)
+![](/article-assets/wx-1853c82b9a4b.png "null")
 
   
 

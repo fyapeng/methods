@@ -4,9 +4,7 @@ date: "2026-07-10"
 target: "methods"
 themes: []
 source_url: "https://mp.weixin.qq.com/s/yCOhpO-Y6g0hfCDdVyH99A"
-summary: "以八章篇幅系统梳理交错政策与异质性处理效应下的现代双重差分法：从目标参数、洁净对比到现代估计量与灵敏度检验。"
 ---
-
 > 现代 DID 的任务，是先说明要估计什么，再说明哪些比较能够识别它，最后选择实现该参数的估计和推断方法。
 
 ## 为什么现代 DID 必须从估计对象开始
@@ -19,11 +17,11 @@ $$Y_{it}=\alpha_{i}+\lambda_{t}+\beta D_{it}+\varepsilon_{it}.$$
 
 交错采用改变了这一点。不同单位在不同日期进入政策，政策效应可能随处理批次、日历时间和暴露期变化；处理可能是连续剂量，也可能退出、反复切换或与其他政策重叠；远期事件时间只剩少数早期处理批次；重复截面的观测总体还可能随时间改变。在这样的数据中，回归仍然能够给出一个数，但这个数是否对应研究者关心的政策效应，已经不能由回归式本身保证。
 
-现代 DID 文献因此完成了一次概念上的转向。研究不再从“应该运行哪一个命令”开始，而是从处理路径和潜在结果开始：先定义最细的局部因果参数，再说明相对于哪些未处理或尚未处理单位可以识别这些参数，随后界定可识别的支持集合，最后按事先声明的总体权重聚合并进行推断。Callaway–Sant’Anna、Sun–Abraham、Borusyak–Jaravel–Spiess、扩展型 TWFE（ETWFE）、状态改变组 DID 和堆叠式 DID 并不是互相排斥的品牌，而是这套逻辑的不同实现。
+现代 DID 文献因此完成了一次概念上的转向。研究不再从“应该运行哪一个命令”开始，而是从处理路径和潜在结果开始：先定义最细的局部因果参数，再说明相对于哪些未处理或尚未处理单位可以识别这些参数，随后界定可识别的支持集合，最后按事先声明的总体权重聚合并进行推断。Callaway-Sant'Anna、Sun-Abraham、Borusyak-Jaravel-Spiess、扩展型 TWFE（ETWFE）、状态改变组 DID 和堆叠式 DID 并不是互相排斥的品牌，而是这套逻辑的不同实现。
 
 本文把这条逻辑组织为八章。前两章建立潜在结果、估计对象和识别条件；第三章用加权投影解释传统 TWFE 的权重与禁止对比；第四章讨论事件研究、协变量和多个政策；第五章将框架扩展到连续、多值和非吸收型处理；第六章比较现代估计路线；第七章处理预趋势、敏感性和推断；最后一章讨论研究前沿和完整的实证工作流。方法选择表、权重审计和证明集中放在附录。
 
-![图 1　现代双重差分的分析顺序](/article-assets/wx-1db3536a853b.png)
+![图 1　现代双重差分的分析顺序](/article-assets/wx-1db3536a853b.png "null")
 
 图 1　现代双重差分的分析顺序
 
@@ -149,7 +147,7 @@ $$\theta_{bal}^{\ell}=\sum_{g\in G^{∗}}a_{g}\tau_{g,g+\ell}, \ell\in L,$$
 
 其中  $a_{g}$  不随  $\ell$  改变。代价是缩短窗口或减少处理批次，但参数解释更稳定。
 
-![图 2　相对处理时间上的处理批次构成变化](/article-assets/wx-0bd4d07aaf5f.png)
+![图 2　相对处理时间上的处理批次构成变化](/article-assets/wx-0bd4d07aaf5f.png "null")
 
 图 2　相对处理时间上的处理批次构成变化
 
@@ -186,7 +184,7 @@ $$\theta_{coℎort}^{t}=\frac{1}{|G_{t}|}\sum_{g\in G_{t}}\tau_{g,t}$$
 -   • **精度权重**：在 GMM、最小二乘或元分析中为提高效率使用的权重。
     
 
-软件默认聚合权重不一定等于研究者以为的“处理期样本量权重”。例如某些 Callaway–Sant’Anna 实现的总体聚合还会通过局部 DID 的参考期样本进入实际权重。严格报告应同时给出目标  $a_{g,t}$  和软件实际实现的线性权重。
+软件默认聚合权重不一定等于研究者以为的“处理期样本量权重”。例如某些 Callaway-Sant'Anna 实现的总体聚合还会通过局部 DID 的参考期样本进入实际权重。严格报告应同时给出目标  $a_{g,t}$  和软件实际实现的线性权重。
 
 * * *
 
@@ -213,7 +211,7 @@ $$C_{g,t,i}=1{G_{i}\in C_{g,t}}$$
 
 已在  $t$  前处理的处理批次不属于  $C_{g,t}$ 。这不是估计器偏好，而是反事实定义的要求。
 
-![图 3　交错处理中的干净控制与污染比较](/article-assets/wx-325508514588.png)
+![图 3　交错处理中的干净控制与污染比较](/article-assets/wx-325508514588.png "null")
 
 图 3　交错处理中的干净控制与污染比较
 
@@ -221,7 +219,7 @@ $$C_{g,t,i}=1{G_{i}\in C_{g,t}}$$
 
 **无条件平行趋势。**
 
-**假设 1（相对于给定控制组的 group–time 平行趋势）。** 以  $g-1$  为基期，要求：
+**假设 1（相对于给定控制组的 group-time 平行趋势）。** 以  $g-1$  为基期，要求：
 
 $$E [Y_{it}(\infty)-Y_{i,g-1}(\infty) \mid G_{i}=g]=E [Y_{it}(\infty)-Y_{i,g-1}(\infty) \mid C_{g,t,i}=1].$$
 
@@ -283,7 +281,7 @@ $$A={(g,t):t\ge g,C_{g,t}\neq\emptyset,}.$$
 
 **平行趋势的经验含义。**
 
-事前趋势相似不是平行趋势成立的证明。平行趋势是关于未处理潜在结果的反事实限制，而处理前数据只能检验其某些可观察含义。Ghanem、Sant’Anna 和 Wüthrich 从处理选择机制出发说明，平行趋势对应选择到处理与潜在结果变化之间的特定限制；不同选择机制下，合理的处理前趋势形状不一定是机械的“完全平行”。因此，理论机制、政策选择过程和敏感性分析应与图形检验共同使用。
+事前趋势相似不是平行趋势成立的证明。平行趋势是关于未处理潜在结果的反事实限制，而处理前数据只能检验其某些可观察含义。Ghanem、Sant'Anna 和 Wüthrich 从处理选择机制出发说明，平行趋势对应选择到处理与潜在结果变化之间的特定限制；不同选择机制下，合理的处理前趋势形状不一定是机械的“完全平行”。因此，理论机制、政策选择过程和敏感性分析应与图形检验共同使用。
 
 * * *
 
@@ -303,7 +301,7 @@ $$\tau^{post}=\int[m_{1,1}(x)-m_{1,0}(x)-m_{0,1}(x)+m_{0,0}(x)] dF_{X \mid A=1,R
 
 **构成平稳性不是无害的技术条件。**
 
-传统重复截面 DID 常假设组内协变量或潜在结果分布跨期稳定。Sant’Anna 和 Xu 表明，可以在允许构成变化的框架下推导 ATT 的有效影响函数、半参数效率界和具有速率双重稳健性质的估计量，并比较“错误地假设构成稳定”产生的偏差与“在构成实际稳定时仍使用一般稳健估计量”造成的效率损失。
+传统重复截面 DID 常假设组内协变量或潜在结果分布跨期稳定。Sant'Anna 和 Xu 表明，可以在允许构成变化的框架下推导 ATT 的有效影响函数、半参数效率界和具有速率双重稳健性质的估计量，并比较“错误地假设构成稳定”产生的偏差与“在构成实际稳定时仍使用一般稳健估计量”造成的效率损失。
 
 应用中应报告：
 
@@ -336,7 +334,7 @@ $$Y_{it}-Y_{i,g-1}=\sum_{s=g}^{t}(Y_{is}-Y_{i,s-1}).$$
 
 **一般加权投影。**
 
-把所有有效 unit–time 或 group–time 观察堆叠为向量：
+把所有有效 unit-time 或 group-time 观察堆叠为向量：
 
 $$y=(Y_{1},\dots,Y_{n})^{'}, d=(D_{1},\dots,D_{n})^{'}.$$
 
@@ -362,7 +360,7 @@ $$\hat{\beta}^{TWFE}=\frac{d^{'}WM_{W}^{X}y}{d^{'}WM_{W}^{X}d}=\frac{\tilde{d}^{
 
 **为什么不平衡面板不能简单“双向去均值”。**
 
-在平衡、等权 group–time 面板中：
+在平衡、等权 group-time 面板中：
 
 $$\tilde{D}_{gt}=D_{gt}-\bar{D}_{g\cdot}-\bar{D}_{\cdot t}+\bar{D}.$$
 
@@ -404,23 +402,19 @@ $$\sum_{j:d_{j}=1}\omega_{j}=1.$$
 
 设四组四期，组 1、2、3 分别在第 2、3、4 期首次处理，组 4 从未处理。等权平衡面板中的处理单元残差和权重为：
 
-| 
-处理单元
-
- | $\tilde{D}_{gt}$ | $\omega_{gt}$ |
-| --- | --- | --- |
-| $(1,2)$ | $3/8$ | $0.30$ |
-| $(1,3)$ | $1/8$ | $0.10$ |
-| $(1,4)$ | $-1/8$ | $-0.10$ |
-| $(2,3)$ | $3/8$ | $0.30$ |
-| $(2,4)$ | $1/8$ | $0.10$ |
-| $(3,4)$ | $3/8$ | $0.30$ |
+|处理单元 | $\tilde{D}_{gt}$ | $\omega_{gt}$ |
+|$(1,2)$ | $3/8$ | $0.30$ |
+|$(1,3)$ | $1/8$ | $0.10$ |
+|$(1,4)$ | $-1/8$ | $-0.10$ |
+|$(2,3)$ | $3/8$ | $0.30$ |
+|$(2,4)$ | $1/8$ | $0.10$ |
+|$(3,4)$ | $3/8$ | $0.30$ |
 
 因此：
 
 $$\begin{aligned}\beta^{TWFE}= & 0.30\tau_{1,2}+0.10\tau_{1,3}-0.10\tau_{1,4} \\\\ & +0.30\tau_{2,3}+0.10\tau_{2,4}+0.30\tau_{3,4}.\end{aligned}$$
 
-![图 4　四组四期例子中的 TWFE 净权重](/article-assets/wx-dbfa44b99999.png)
+![图 4　四组四期例子中的 TWFE 净权重](/article-assets/wx-dbfa44b99999.png "null")
 
 图 4　四组四期例子中的 TWFE 净权重
 
@@ -438,11 +432,11 @@ $$\begin{aligned}\beta^{TWFE}= & 0.30\tau_{1,2}+0.10\tau_{1,3}-0.10\tau_{1,4} \\
 
 * * *
 
-加权投影解释处理单元如何进入最终系数；Goodman–Bacon 分解则进一步解释回归在组别和时期层面使用了哪些 2×2 比较。两种分解回答的问题不同，不能把 Bacon 比较权重与处理单元权重混为一谈。
+加权投影解释处理单元如何进入最终系数；Goodman-Bacon 分解则进一步解释回归在组别和时期层面使用了哪些 2×2 比较。两种分解回答的问题不同，不能把 Bacon 比较权重与处理单元权重混为一谈。
 
 **两种权重。**
 
-标准吸收型二元交错处理设计中的 Goodman–Bacon 分解将 TWFE 写成多个 2×2 DID 的加权平均：
+标准吸收型二元交错处理设计中的 Goodman-Bacon 分解将 TWFE 写成多个 2×2 DID 的加权平均：
 
 $$\beta^{TWFE}=\sum_{k}\lambda_{k}DID_{k}, \lambda_{k}\ge0, \sum_{k}\lambda_{k}=1.$$
 
@@ -454,37 +448,9 @@ $$\beta^{TWFE}=\sum_{k}\lambda_{k}DID_{k}, \lambda_{k}\ge0, \sum_{k}\lambda_{k}=
 
 两个组、三个时期：组 1 在  $t=2$  处理，组 2 在  $t=3$  处理。
 
-| 
-组别
-
- | $t=1$ | $t=2$ | $t=3$ |
-| --- | --- | --- | --- |
-| $g=1$ | 
-
-0
-
- | 
-
-1
-
- | 
-
-1
-
- |
-| $g=2$ | 
-
-0
-
- | 
-
-0
-
- | 
-
-1
-
- |
+|组别 | $t=1$ | $t=2$ | $t=3$ |
+|$g=1$ | 0 | 1 | 1 |
+|$g=2$ | 0 | 0 | 1 |
 
 使用  $t=1,2$  的 DID 是干净比较，可识别  $\tau_{1,2}$ 。使用  $t=2,3$  时，晚处理组相对于早处理组的 DID 为：
 
@@ -533,7 +499,7 @@ $$E[y]=X\gamma+H\tau \tau.$$
 
 剔除  $X$  后，事件研究回归的系数向量为：
 
-$$\mu \mu^{TWFE}=(Z^{'}WM_{W}^{X}Z)^{-1}Z^{'}WM_{W}^{X}m_{0, b_0}+(Z^{'}WM_{W}^{X}Z)^{-1}Z^{'}WM_{W}^{X}H_{A}\tau \tau.$$
+$$\mu \mu^{TWFE}=(Z^{'}WM_{W}^{X}Z)^{-1}Z^{'}WM_{W}^{X}m_{0}_{b b_{0}}+(Z^{'}WM_{W}^{X}Z)^{-1}Z^{'}WM_{W}^{X}H_{A}\tau \tau.$$
 
 其中  $A$  是污染矩阵。理想情况下，第  $\ell$  行只在真实相对时期也等于  $\ell$  的列上有非零元素，并形成研究者声明的处理批次权重。传统 TWFE 中， $A$  的第  $\ell$  行一般会在其他相对时期  $\ell^{'}\neq\ell$  上产生载荷：
 
@@ -666,9 +632,9 @@ $$E[Y_{t}(0)-Y_{s}(0) \mid G=g]=E[Y_{t}(0)-Y_{s}(0) \mid C=1],$$
 
 通常不能推出对数结果满足：
 
-$$E[\operatorname{log}Y_{t}(0)-\operatorname{log}Y_{s}(0) \mid G=g]=E[\operatorname{log}Y_{t}(0)-\operatorname{log}Y_{s}(0) \mid C=1].$$
+$$E[\operatorname{log}⁡Y_{t}(0)-\operatorname{log}⁡Y_{s}(0) \mid G=g]=E[\operatorname{log}⁡Y_{t}(0)-\operatorname{log}⁡Y_{s}(0) \mid C=1].$$
 
-Roth 和 Sant’Anna 说明，平行趋势对所有单调变换都稳定需要很强的分布限制。选择水平值、对数、比例、增长率或反双曲正弦变换不只是改变展示单位，也改变识别假设和目标参数。
+Roth 和 Sant'Anna 说明，平行趋势对所有单调变换都稳定需要很强的分布限制。选择水平值、对数、比例、增长率或反双曲正弦变换不只是改变展示单位，也改变识别假设和目标参数。
 
 对于二元、计数、非负或大量零值结果，可考虑非线性 DID。Wooldridge 的框架使用适合结果分布的条件均值模型，并通过平均离散变化或平均响应定义处理批次—时期 ATT，而不是直接把非线性模型中的交互项系数解释为处理效应。
 
@@ -755,15 +721,15 @@ $$q(d)=\mu(d,d).$$
 
 由链式法则：
 
-$$q^{'}(d)=\frac{\partial \mu(a,ℎ)}{\partial a} \mid _{a=ℎ=d}+\frac{\partial \mu(a,ℎ)}{\partial ℎ} \mid _{a=ℎ=d}.$$
+$$q^{'}(d)=\frac{𝜕\mu(a,ℎ)}{𝜕a} \mid _{a=ℎ=d}+\frac{𝜕\mu(a,ℎ)}{𝜕ℎ} \mid _{a=ℎ=d}.$$
 
 第一项是剂量组  $d$  在剂量  $d$  处的平均因果响应：
 
-$$ACR(d \mid d)=\frac{\partial \mu(a,ℎ)}{\partial a} \mid _{a=ℎ=d}.$$
+$$ACR(d \mid d)=\frac{𝜕\mu(a,ℎ)}{𝜕a} \mid _{a=ℎ=d}.$$
 
 第二项是选择于收益或效应异质性项：
 
-$$S(d)=\frac{\partial \mu(a,ℎ)}{\partial ℎ} \mid _{a=ℎ=d}.$$
+$$S(d)=\frac{𝜕\mu(a,ℎ)}{𝜕ℎ} \mid _{a=ℎ=d}.$$
 
 因此：
 
@@ -829,7 +795,7 @@ $$\beta^{TWFE}=\int_{\bar{d}}^{0}w(u)ACR(u \mid u) du+\int_{\bar{d}}^{0}w(u)S(u)
 4.  4\. 报告剂量和相对处理时间的二维支持。
     
 
-Callaway、Goodman-Bacon 和 Sant’Anna 给出连续处理 DID 的识别与分解；其事件研究扩展讨论如何在剂量和相对处理时间之间做部分聚合。Zhang 的连续处理 DID 的双重/去偏机器学习（DML） 使用正交得分、交叉拟合和乘子自助法，对连续剂量下的无限维辅助函数进行稳健估计，并构造统一置信带。
+Callaway、Goodman-Bacon 和 Sant'Anna 给出连续处理 DID 的识别与分解；其事件研究扩展讨论如何在剂量和相对处理时间之间做部分聚合。Zhang 的连续处理 DID 的双重/去偏机器学习（DML） 使用正交得分、交叉拟合和乘子自助法，对连续剂量下的无限维辅助函数进行稳健估计，并构造统一置信带。
 
 * * *
 
@@ -850,7 +816,7 @@ Callaway、Goodman-Bacon 和 Sant’Anna 给出连续处理 DID 的识别与分�
 
 差异在于反事实如何估计、允许何种协变量结构、效率目标和回归实现。
 
-### Callaway–Sant’Anna：先估计处理批次—时期 ATT
+### Callaway-Sant'Anna：先估计处理批次—时期 ATT
 
 CS 对每个  $(g,t)$  构造局部 DID，并允许结果回归、IPW 和双重稳健估计。其优势是：
 
@@ -865,7 +831,7 @@ CS 对每个  $(g,t)$  构造局部 DID，并允许结果回归、IPW 和双重�
 
 需要注意：事件研究的处理前系数默认可能使用变化基期短差分，而处理后使用相对于  $g-1$  的长差分。若目的是与传统相对水平图比较，应使用统一基期或清楚说明归一化。
 
-### Sun–Abraham：处理批次与相对处理时间交互
+### Sun-Abraham：处理批次与相对处理时间交互
 
 SA 估计：
 
@@ -873,7 +839,7 @@ $$Y_{it}=\alpha_{i}+\lambda_{t}+\sum_{g\in G}\sum_{\ell\neq-1}\delta_{g,\ell}1{G
 
 并使用干净处理批次作为比较组，再将  $\delta_{g,\ell}$  按相对处理时间聚合。核心不是“加入更多交互项”本身，而是避免将其他相对时期的效应加载到  $\ell$  的系数上。
 
-### Borusyak–Jaravel–Spiess：未处理结果插补
+### Borusyak-Jaravel-Spiess：未处理结果插补
 
 BJS 先仅使用未处理观测估计未处理结果模型，例如：
 
@@ -904,13 +870,13 @@ $$\begin{aligned}E[Y_{it} \mid G_{i},X_{i}]= & \alpha_{t}+\eta_{G_{i}}+X_{'}^{i}
 
 “不要使用 TWFE”不是精确规则；精确规则是不要把一个受强同质性限制的全局处理系数解释为异质 ATT 的自然平均。
 
-### Roth–Sant’Anna：效率取决于采用时间设计
+### Roth-Sant'Anna：效率取决于采用时间设计
 
 在采用时间具有随机或设计型结构的交错推广中，可以利用采用时间分布与潜在结果之间的限制提高效率。效率最优估计不必等于简单的处理批次—时期 DID 平均。效率权重与目标参数权重仍须区分：前者选择如何最精确地估计给定参数，后者定义参数本身。
 
 ### dCDH / did\_multiplegt：状态改变组与跨期处理效应
 
-当处理可以改变多次、退出或采用多值状态时，de Chaisemartin–D’Haultfœuille 方法比较本期发生处理变化的状态改变组与同期处理保持不变的状态保持组，并构造多期跨期效应。优势是处理路径更一般；代价是每个局部比较的支持、处理变化方向和“状态保持组”含义必须单独检查。
+当处理可以改变多次、退出或采用多值状态时，de Chaisemartin-D'Haultfœuille 方法比较本期发生处理变化的状态改变组与同期处理保持不变的状态保持组，并构造多期跨期效应。优势是处理路径更一般；代价是每个局部比较的支持、处理变化方向和“状态保持组”含义必须单独检查。
 
 ### FLEX 与重复截面
 
@@ -998,7 +964,7 @@ Roth 进一步说明，在通过处理前趋势检验后才报告估计值，会
 
 ### 平行趋势偏离的稳健区间：HonestDiD
 
-令  $\delta_{t}$  表示处理组与控制组在未处理潜在结果趋势上的偏离。Rambachan–Roth 不要求  $\delta_{t}=0$ ，而对处理后的偏离施加相对于处理前偏离的平滑或相对幅度限制。例如：
+令  $\delta_{t}$  表示处理组与控制组在未处理潜在结果趋势上的偏离。Rambachan-Roth 不要求  $\delta_{t}=0$ ，而对处理后的偏离施加相对于处理前偏离的平滑或相对幅度限制。例如：
 
 $$|\delta_{t+1}-\delta_{t}|\le M\cdot max_{s<0}|\delta_{s+1}-\delta_{s}|.$$
 
@@ -1032,7 +998,7 @@ $$\Psi_{c}=\sum_{i\in c}\psi_{i},$$
     
 -   • 随机化推断，在处理分配机制可辩护时；
     
--   • Conley–Taber 型少量处理组推断；
+-   • Conley-Taber 型少量处理组推断；
     
 -   • 基于处理批次或处理事件重新定义独立抽样单位；
     
@@ -1043,7 +1009,7 @@ $$\Psi_{c}=\sum_{i\in c}\psi_{i},$$
 
 **同时置信带。**
 
-事件研究报告一组参数  ${\theta_{\ell}}_{\ell\in L}$ 。逐点 95% 区间不能保证整条曲线的联合覆盖率。应使用乘子自助法或其他方法构造：
+事件研究报告一组参数  ${\theta_{\ell}}_{\ell\in L}$ 。逐点 95\% 区间不能保证整条曲线的联合覆盖率。应使用乘子自助法或其他方法构造：
 
 $$P(\theta_{\ell}\in[\hat{\theta}_{\ell}\pm c_{1-\alpha}\hat{\sigma}_{\ell}]\forall\ell\in L)\approx1-\alpha.$$
 
@@ -1053,7 +1019,7 @@ $$P(\theta_{\ell}\in[\hat{\theta}_{\ell}\pm c_{1-\alpha}\hat{\sigma}_{\ell}]\for
 
 机器学习可灵活估计结果回归、倾向得分或连续剂量密度，但直接代入容易产生正则化偏差。正交得分与交叉拟合的目的，是使目标参数对辅助函数估计误差的一阶导数为零：
 
-$$\frac{\partial }{\partial r}E[\psi(O;\theta,\eta_{0}+r(\eta-\eta_{0}))] \mid _{r=0}=0.$$
+$$\frac{𝜕}{𝜕r}E[\psi(O;\theta,\eta_{0}+r(\eta-\eta_{0}))] \mid _{r=0}=0.$$
 
 这允许辅助函数以较慢速度收敛，同时保持  $\hat{\theta}$  的根号  $n$  推断。DML 不能修复错误的平行趋势、处理定义或支持缺失。
 
@@ -1084,7 +1050,7 @@ $$\frac{\partial }{\partial r}E[\psi(O;\theta,\eta_{0}+r(\eta-\eta_{0}))] \mid _
 
 对传统 TWFE：
 
--   • Goodman–Bacon 的 2×2 比较权重；
+-   • Goodman-Bacon 的 2×2 比较权重；
     
 -   • 处理单元权重及负权重总量；
     
@@ -1193,7 +1159,7 @@ $$\tau^{spill}=E[Y(d,e^{'})-Y(d,e)].$$
 
 $$D_{t-1}\to X_{t}\to D_{t},Y_{t},$$
 
-普通“控制所有时变协变量”会产生处理–混杂反馈问题。结构嵌套均值模型、 $g$  估计和纵向因果模型可在平行趋势型限制下处理更一般的动态路径，但其目标参数和假设已超出标准交错处理 DID。
+普通“控制所有时变协变量”会产生处理-混杂反馈问题。结构嵌套均值模型、 $g$  估计和纵向因果模型可在平行趋势型限制下处理更一般的动态路径，但其目标参数和假设已超出标准交错处理 DID。
 
 **设计型与模型型 DID 的结合。**
 
@@ -1392,128 +1358,16 @@ $$W_{neg}^{\ell}=\sum_{g}|A_{\ell,(g,\ell)}|1{A_{\ell,(g,\ell)}<0}.$$
 
 ## 附录 C　容易混淆的参数
 
-| 
-参数
-
- | 
-
-定义
-
- | 
-
-主要额外要求
-
- |
-| --- | --- | --- |
-| $ATT(g,t)$ | 
-
-处理批次  $g$  在  $t$  的处理效应
-
- | 
-
-对相应控制组的平行趋势
-
- |
-| 
-
-相对处理时间 ATT
-
- | 
-
-对  $ATT(g,g+\ell)$  聚合
-
- | 
-
-明确处理批次构成和权重
-
- |
-| 
-
-固定批次构成的动态 ATT
-
- | 
-
-固定处理批次集合下的动态效应
-
- | 
-
-缩短窗口或减少处理批次
-
- |
-| 
-
-平均个体 ATT
-
- | 
-
-按个体或人口加权
-
- | 
-
-明确基期或事后人口
-
- |
-| 
-
-平均地区 ATT
-
- | 
-
-地区等权
-
- | 
-
-处理批次内先形成地区等权效应
-
- |
-| 
-
-连续剂量水平 ATT
-
- | $ATT(d \mid d)$ | 
-
-剂量组相对于零剂量组的平行趋势
-
- |
-| 
-
-因果剂量响应
-
- | 
-
-同一总体改变剂量的响应
-
- | 
-
-跨剂量选择限制或更强的平行趋势限制
-
- |
-| 
-
-DID-IV 局部平均处理效应
-
- | 
-
-政策工具诱导的顺从者局部效应
-
- | 
-
-排除限制、单调性与第一阶段平行趋势
-
- |
-| 
-
-外溢效应
-
- | 
-
-邻居处理改变本单位结果
-
- | 
-
-暴露映射与干扰支持
-
- |
+|参数 | 定义 | 主要额外要求 |
+|$ATT(g,t)$ | 处理批次 $g$ 在 $t$ 的处理效应 | 对相应控制组的平行趋势 |
+|相对处理时间 ATT | 对 $ATT(g,g+\ell)$ 聚合 | 明确处理批次构成和权重 |
+|固定批次构成的动态 ATT | 固定处理批次集合下的动态效应 | 缩短窗口或减少处理批次 |
+|平均个体 ATT | 按个体或人口加权 | 明确基期或事后人口 |
+|平均地区 ATT | 地区等权 | 处理批次内先形成地区等权效应 |
+|连续剂量水平 ATT | $ATT(d \mid d)$ | 剂量组相对于零剂量组的平行趋势 |
+|因果剂量响应 | 同一总体改变剂量的响应 | 跨剂量选择限制或更强的平行趋势限制 |
+|DID-IV 局部平均处理效应 | 政策工具诱导的顺从者局部效应 | 排除限制、单调性与第一阶段平行趋势 |
+|外溢效应 | 邻居处理改变本单位结果 | 暴露映射与干扰支持 |
 
 * * *
 
@@ -1521,210 +1375,18 @@ DID-IV 局部平均处理效应
 
 正文的原则可以压缩成下面的映射表。它不是软件排名，而是从设计结构和目标参数倒推可用估计路线。
 
-| 
-设计结构
-
- | 
-
-首要参数问题
-
- | 
-
-合适的主方法
-
- | 
-
-主要风险
-
- |
-| --- | --- | --- | --- |
-| 
-
-标准 2×2、清楚未处理组
-
- | 
-
-处理组的处理后 ATT
-
- | 
-
-手工 DID、饱和回归、双重稳健 DID
-
- | 
-
-平行趋势、尺度、外溢、少量聚类
-
- |
-| 
-
-二元吸收型交错处理
-
- | $ATT(g,t)$
-
- 及显式聚合
-
- | 
-
-CS、SA、BJS、did2s、ETWFE/TWM
-
- | 
-
-支持消失、相对处理时间构成变化
-
- |
-| 
-
-关注动态路径
-
- | 
-
-固定或变化处理批次构成下的  $\theta_{\ell}$
-
- | 
-
-SA、BJS、CS 统一基期、did2s、平衡聚合
-
- | 
-
-归一化不对称、同时推断
-
- |
-| 
-
-多个局部事件
-
- | 
-
-事件加权动态 ATT
-
- | 
-
-完全饱和或重新加权的堆叠式 DID
-
- | 
-
-事件子样本差异权重、重复单位推断
-
- |
-| 
-
-非吸收型、多次切换
-
- | 
-
-路径或跨期效应
-
- | 
-
-dCDH / did\_multiplegt、状态改变组设计
-
- | 
-
-状态保持组支持和历史依赖
-
- |
-| 
-
-连续或多值剂量
-
- | 
-
-水平 ATT、因果剂量响应或政策剂量聚合
-
- | 
-
-连续处理 DID、DML、分剂量事件研究
-
- | 
-
-选择于收益、剂量支持、隐含权重
-
- |
-| 
-
-条件平行趋势
-
- | 
-
-给定处理前协变量的 ATT
-
- | 
-
-结果回归、逆概率加权、双重稳健估计与交叉拟合
-
- | 
-
-隐含线性偏误、重叠不足、坏控制
-
- |
-| 
-
-重复截面
-
- | 
-
-某一目标构成下的 ATT
-
- | 
-
-构成变化稳健的双重稳健估计、FLEX
-
- | 
-
-构成平稳性、四个组—时期单元的支持
-
- |
-| 
-
-严重非平衡面板
-
- | 
-
-长期 ATT
-
- | 
-
-链式 DID、短差分 GMM
-
- | 
-
-缺失选择和路径可连接性
-
- |
-| 
-
-多个政策重叠
-
- | 
-
-主政策路径效应
-
- | 
-
-多处理 DID、联合状态、分政策事件子样本
-
- | 
-
-异质副政策污染
-
- |
-| 
-
-内生实际处理、外生政策工具
-
- | 
-
-顺从者局部效应
-
- | 
-
-交错处理 DID-IV
-
- | 
-
-第一阶段动态异质和 TWFE-IV 权重
-
- |
+|设计结构 | 首要参数问题 | 合适的主方法 | 主要风险 |
+|标准 2×2、清楚未处理组 | 处理组的处理后 ATT | 手工 DID、饱和回归、双重稳健 DID | 平行趋势、尺度、外溢、少量聚类 |
+|二元吸收型交错处理 | $ATT(g,t)$ 及显式聚合 | CS、SA、BJS、did2s、ETWFE/TWM | 支持消失、相对处理时间构成变化 |
+|关注动态路径 | 固定或变化处理批次构成下的 $\theta_{\ell}$ | SA、BJS、CS 统一基期、did2s、平衡聚合 | 归一化不对称、同时推断 |
+|多个局部事件 | 事件加权动态 ATT | 完全饱和或重新加权的堆叠式 DID | 事件子样本差异权重、重复单位推断 |
+|非吸收型、多次切换 | 路径或跨期效应 | dCDH / did\_multiplegt、状态改变组设计 | 状态保持组支持和历史依赖 |
+|连续或多值剂量 | 水平 ATT、因果剂量响应或政策剂量聚合 | 连续处理 DID、DML、分剂量事件研究 | 选择于收益、剂量支持、隐含权重 |
+|条件平行趋势 | 给定处理前协变量的 ATT | 结果回归、逆概率加权、双重稳健估计与交叉拟合 | 隐含线性偏误、重叠不足、坏控制 |
+|重复截面 | 某一目标构成下的 ATT | 构成变化稳健的双重稳健估计、FLEX | 构成平稳性、四个组—时期单元的支持 |
+|严重非平衡面板 | 长期 ATT | 链式 DID、短差分 GMM | 缺失选择和路径可连接性 |
+|多个政策重叠 | 主政策路径效应 | 多处理 DID、联合状态、分政策事件子样本 | 异质副政策污染 |
+|内生实际处理、外生政策工具 | 顺从者局部效应 | 交错处理 DID-IV | 第一阶段动态异质和 TWFE-IV 权重 |
 
 传统 TWFE 可以保留为描述性基准和权重诊断，但不应成为复杂设计中唯一具有因果解释的结果。
 
@@ -1736,19 +1398,19 @@ dCDH / did\_multiplegt、状态改变组设计
 
 ### E.1 R：先估计处理批次—时期效应，再聚合
 
-Callaway–Sant’Anna 方法在 `did` 包中由 `att_gt()` 估计  $ATT(g,t)$ ，再由 `aggte()` 按总体、处理批次、日历时间或相对处理时间聚合：
+Callaway-Sant'Anna 方法在 `did` 包中由 `att_gt()` 估计  $ATT(g,t)$ ，再由 `aggte()` 按总体、处理批次、日历时间或相对处理时间聚合：
 
 `library(did)      gt <- att_gt(     yname = "y",     tname = "t",     idname = "id",     gname = "g",     xformla = ~ x1 + x2,     data = df,     control_group = "notyettreated",     est_method = "dr",     base_period = "universal",     clustervars = "id"   )      dyn <- aggte(     gt,     type = "dynamic",     min_e = -4,     max_e = 6,     balance_e = 6   )      ggdid(dyn)`
 
 `control_group` 决定使用从未处理组还是尚未处理组；`base_period` 决定处理前系数采用变化基期还是统一基期；`balance_e` 可限制进入动态聚合的处理批次。例如，`balance_e = 6` 要求被纳入的处理批次至少能够观察到处理后第 6 期，从而使相对处理时间  $0$  至  $6$  的批次构成保持稳定；它不会自动保证全部处理前时期也具有相同批次构成。若需要在完整的  $[-4,6]$  窗口内固定批次，应进一步手工限制处理批次。命令返回结果并不替代对这些参数含义的说明。
 
-Sun–Abraham 交互加权事件研究可通过 `fixest::sunab()` 进入固定效应回归：
+Sun-Abraham 交互加权事件研究可通过 `fixest::sunab()` 进入固定效应回归：
 
 `library(fixest)      sa <- feols(     y ~ sunab(g, t, ref.p = -1) | id + t,     cluster = ~ id,     data = df   )      iplot(sa)`
 
 `sunab(g, t)` 生成处理批次与相对处理时间交互并按相对处理时间聚合。必须确认 `g`、`t` 与固定效应时间尺度一致，并明确从未处理批次和基准期的编码。
 
-Borusyak–Jaravel–Spiess 插补法在 R 中可由 `didimputation::did_imputation()` 实现；Gardner 两阶段法由 `did2s::did2s()` 实现。二者都先利用未处理观察估计反事实结构，但第二阶段聚合、协变量进入方式和标准误计算并不相同：
+Borusyak-Jaravel-Spiess 插补法在 R 中可由 `didimputation::did_imputation()` 实现；Gardner 两阶段法由 `did2s::did2s()` 实现。二者都先利用未处理观察估计反事实结构，但第二阶段聚合、协变量进入方式和标准误计算并不相同：
 
 `library(did2s)      two_stage <- did2s(     data = df,     yname = "y",     first_stage = ~ 0 | id + t,     second_stage = ~ i(rel_time, ref = -1),     treatment = "D",     cluster_var = "id"   )`
 
@@ -1766,101 +1428,13 @@ Stata 的 `hdidregress` 用于重复截面，`xthdidregress` 用于面板数据�
 
 常用用户命令的定位如下：
 
-| 
-命令
-
- | 
-
-对应方法
-
- | 
-
-主要用途
-
- | 
-
-使用时首先核对
-
- |
-| --- | --- | --- | --- |
-| `csdid` | 
-
-Callaway–Sant’Anna
-
- | 
-
-估计并聚合  $ATT(g,t)$ ，可采用回归调整、IPW 或双重稳健 DID
-
- | 
-
-控制组、基期、处理时间编码、聚合权重
-
- |
-| `eventstudyinteract` | 
-
-Sun–Abraham
-
- | 
-
-处理批次与相对处理时间交互加权事件研究
-
- | 
-
-对照批次、基准相对时期、端点合并
-
- |
-| `did_imputation` | 
-
-Borusyak–Jaravel–Spiess
-
- | 
-
-仅用未处理观察拟合  $Y(0)$ ，再插补处理单元效应
-
- | 
-
-未处理结果模型、事件时间窗口、有效样本量
-
- |
-| `did2s` | 
-
-Gardner 两阶段 DID
-
- | 
-
-第一阶段仅用未处理样本估计固定效应，第二阶段估计处理效应
-
- | 
-
-第一阶段样本、第二阶段指标、聚类层级
-
- |
-| `did_multiplegt_dyn` | 
-
-de Chaisemartin–D’Haultfœuille
-
- | 
-
-非二元、非吸收和多次变化处理的动态效应
-
- | 
-
-首次变化设计、状态保持组支持、标准化含义
-
- |
-| `honestdid` | 
-
-Rambachan–Roth
-
- | 
-
-在平行趋势可能偏离时进行敏感性分析
-
- | 
-
-输入系数的归一化、协方差矩阵、偏离集合
-
- |
+|命令 | 对应方法 | 主要用途 | 使用时首先核对 |
+|`csdid` | Callaway-Sant'Anna | 估计并聚合 $ATT(g,t)$ ，可采用回归调整、IPW 或双重稳健 DID | 控制组、基期、处理时间编码、聚合权重 |
+|`eventstudyinteract` | Sun-Abraham | 处理批次与相对处理时间交互加权事件研究 | 对照批次、基准相对时期、端点合并 |
+|`did_imputation` | Borusyak-Jaravel-Spiess | 仅用未处理观察拟合 $Y(0)$ ，再插补处理单元效应 | 未处理结果模型、事件时间窗口、有效样本量 |
+|`did2s` | Gardner 两阶段 DID | 第一阶段仅用未处理样本估计固定效应，第二阶段估计处理效应 | 第一阶段样本、第二阶段指标、聚类层级 |
+|`did_multiplegt_dyn` | de Chaisemartin-D'Haultfœuille | 非二元、非吸收和多次变化处理的动态效应 | 首次变化设计、状态保持组支持、标准化含义 |
+|`honestdid` | Rambachan-Roth | 在平行趋势可能偏离时进行敏感性分析 | 输入系数的归一化、协方差矩阵、偏离集合 |
 
 命令之间的点估计不一致并不自动意味着某一个命令错误。首先应检查它们是否使用了相同的控制组、基期、相对处理时间窗口、处理批次集合、协变量、抽样权重和目标聚合。只有目标参数一致时，数值比较才具有诊断意义。
 
@@ -1870,19 +1444,19 @@ Rambachan–Roth
 
 ### E.4 软件与实现资料
 
--   • Callaway–Sant’Anna 的 R 包 `did`：核心函数为 `att_gt()`、`aggte()` 和 `ggdid()`。
+-   • Callaway-Sant'Anna 的 R 包 `did`：核心函数为 `att_gt()`、`aggte()` 和 `ggdid()`。
     
 -   • StataCorp 的异质性 DID：`hdidregress`、`xthdidregress`、`estat atetplot` 和 `estat aggregation`。
     
--   • Sun–Abraham 的 Stata 实现：`eventstudyinteract`；R 中常用 `fixest::sunab()`。
+-   • Sun-Abraham 的 Stata 实现：`eventstudyinteract`；R 中常用 `fixest::sunab()`。
     
--   • Borusyak–Jaravel–Spiess 的 Stata 实现：`did_imputation`。
+-   • Borusyak-Jaravel-Spiess 的 Stata 实现：`did_imputation`。
     
 -   • Gardner 两阶段法：R/Stata 的 `did2s`。
     
--   • de Chaisemartin–D’Haultfœuille 的复杂处理路径实现：R/Stata/Python 的 `did_multiplegt_dyn`。
+-   • de Chaisemartin-D'Haultfœuille 的复杂处理路径实现：R/Stata/Python 的 `did_multiplegt_dyn`。
     
--   • Rambachan–Roth 的敏感性分析：R 的 `HonestDiD` 与 Stata 的 `honestdid`。
+-   • Rambachan-Roth 的敏感性分析：R 的 `HonestDiD` 与 Stata 的 `honestdid`。
     
 
 上述列表是方法入口，不是软件排名。对一个具体设计而言，参数定义和支持条件始终先于命令选择。
@@ -1891,15 +1465,15 @@ Rambachan–Roth
 
 ## 参考文献
 
-Abadie, A. 2005. “Semiparametric Difference-in-Differences Estimators.” Review of Economic Studies, 72(1), 1–19.
+Abadie, A. 2005. “Semiparametric Difference-in-Differences Estimators.” Review of Economic Studies, 72(1), 1-19.
 
-Baker, A., Callaway, B., Cunningham, S., Goodman-Bacon, A., and Sant’Anna, P. H. C. 2026. “Difference-in-Differences Designs: A Practitioner’s Guide.” Journal of Economic Literature, 64(2), 498–557.
+Baker, A., Callaway, B., Cunningham, S., Goodman-Bacon, A., and Sant'Anna, P. H. C. 2026. “Difference-in-Differences Designs: A Practitioner's Guide.” Journal of Economic Literature, 64(2), 498-557.
 
 Bellégo, C., Benatia, D., and Dortet-Bernadet, V. 2025. “The Chained Difference-in-Differences.” Journal of Econometrics, 248, 105783.
 
-Borusyak, K., and Hull, P. 2024. “Negative Weights Are No Concern in Design-Based Specifications.” AEA Papers and Proceedings, 114, 597–600.
+Borusyak, K., and Hull, P. 2024. “Negative Weights Are No Concern in Design-Based Specifications.” AEA Papers and Proceedings, 114, 597-600.
 
-Borusyak, K., Jaravel, X., and Spiess, J. 2024. “Revisiting Event-Study Designs: Robust and Efficient Estimation.” Review of Economic Studies, 91(6), 3253–3285.
+Borusyak, K., Jaravel, X., and Spiess, J. 2024. “Revisiting Event-Study Designs: Robust and Efficient Estimation.” Review of Economic Studies, 91(6), 3253-3285.
 
 Butts, K. 2021. “Difference-in-Differences Estimation with Spatial Spillovers.” arXiv:2105.03737.
 
@@ -1907,23 +1481,23 @@ Caetano, C., and Callaway, B. 2026. “Difference-in-Differences When Parallel T
 
 Caetano, C., Callaway, B., Payne, S., and Rodrigues, H. S. 2022. “Difference in Differences with Time-Varying Covariates.” arXiv:2202.02903.
 
-Callaway, B., Goodman-Bacon, A., and Sant’Anna, P. H. C. 2025. “Difference-in-Differences with a Continuous Treatment.” NBER Working Paper 32117, revised December 2025.
+Callaway, B., Goodman-Bacon, A., and Sant'Anna, P. H. C. 2025. “Difference-in-Differences with a Continuous Treatment.” NBER Working Paper 32117, revised December 2025.
 
-Callaway, B., Goodman-Bacon, A., and Sant’Anna, P. H. C. 2024. “Event Studies with a Continuous Treatment.” AEA Papers and Proceedings, 114, 601–605.
+Callaway, B., Goodman-Bacon, A., and Sant'Anna, P. H. C. 2024. “Event Studies with a Continuous Treatment.” AEA Papers and Proceedings, 114, 601-605.
 
-Callaway, B., and Sant’Anna, P. H. C. 2021. “Difference-in-Differences with Multiple Time Periods.” Journal of Econometrics, 225(2), 200–230.
+Callaway, B., and Sant'Anna, P. H. C. 2021. “Difference-in-Differences with Multiple Time Periods.” Journal of Econometrics, 225(2), 200-230.
 
-Cengiz, D., Dube, A., Lindner, A., and Zipperer, B. 2019. “The Effect of Minimum Wages on Low-Wage Jobs.” Quarterly Journal of Economics, 134(3), 1405–1454.
+Cengiz, D., Dube, A., Lindner, A., and Zipperer, B. 2019. “The Effect of Minimum Wages on Low-Wage Jobs.” Quarterly Journal of Economics, 134(3), 1405-1454.
 
-Chang, N.-C. 2020. “Double/Debiased Machine Learning for Difference-in-Differences Models.” The Econometrics Journal, 23(2), 177–191.
+Chang, N.-C. 2020. “Double/Debiased Machine Learning for Difference-in-Differences Models.” The Econometrics Journal, 23(2), 177-191.
 
-de Chaisemartin, C., and D’Haultfœuille, X. 2020. “Two-Way Fixed Effects Estimators with Heterogeneous Treatment Effects.” American Economic Review, 110(9), 2964–2996.
+de Chaisemartin, C., and D'Haultfœuille, X. 2020. “Two-Way Fixed Effects Estimators with Heterogeneous Treatment Effects.” American Economic Review, 110(9), 2964-2996.
 
-de Chaisemartin, C., and D’Haultfœuille, X. 2023. “Two-Way Fixed Effects and Differences-in-Differences with Heterogeneous Treatment Effects: A Survey.” The Econometrics Journal, 26(3), C1–C30.
+de Chaisemartin, C., and D'Haultfœuille, X. 2023. “Two-Way Fixed Effects and Differences-in-Differences with Heterogeneous Treatment Effects: A Survey.” The Econometrics Journal, 26(3), C1-C30.
 
-de Chaisemartin, C., and D’Haultfœuille, X. 2023. “Two-Way Fixed Effects and Differences-in-Differences Estimators with Several Treatments.” Journal of Econometrics, 236(2), 105480.
+de Chaisemartin, C., and D'Haultfœuille, X. 2023. “Two-Way Fixed Effects and Differences-in-Differences Estimators with Several Treatments.” Journal of Econometrics, 236(2), 105480.
 
-de Chaisemartin, C., and D’Haultfœuille, X. 2024. “Difference-in-Differences Estimators of Intertemporal Treatment Effects.” Review of Economics and Statistics. DOI: 10.1162/rest\_a\_01414.
+de Chaisemartin, C., and D'Haultfœuille, X. 2024. “Difference-in-Differences Estimators of Intertemporal Treatment Effects.” Review of Economics and Statistics. DOI: 10.1162/rest\_a\_01414.
 
 Deb, P., Norton, E. C., Wooldridge, J. M., and Zabel, J. E. 2025. “A Flexible, Heterogeneous Treatment Effects Difference-in-Differences Estimator for Repeated Cross-Sections.” NBER Working Paper 33026, revised May 2025.
 
@@ -1931,41 +1505,41 @@ Deb, P., Norton, E. C., Wooldridge, J. M., and Zabel, J. E. 2025. “Aggregating
 
 Gardner, J. 2022. “Two-Stage Differences in Differences.” arXiv:2207.05943.
 
-Ghanem, D., Sant’Anna, P. H. C., and Wüthrich, K. 2026. “Selection and Parallel Trends.” arXiv:2203.09001, revised 2026.
+Ghanem, D., Sant'Anna, P. H. C., and Wüthrich, K. 2026. “Selection and Parallel Trends.” arXiv:2203.09001, revised 2026.
 
-Ghanem, D., Sant’Anna, P. H. C., and Wüthrich, K. 2026. “When Should Pre-Trends Be Parallel?” AEA Papers and Proceedings, 116, 64–69.
+Ghanem, D., Sant'Anna, P. H. C., and Wüthrich, K. 2026. “When Should Pre-Trends Be Parallel?” AEA Papers and Proceedings, 116, 64-69.
 
-Goodman-Bacon, A. 2021. “Difference-in-Differences with Variation in Treatment Timing.” Journal of Econometrics, 225(2), 254–277.
+Goodman-Bacon, A. 2021. “Difference-in-Differences with Variation in Treatment Timing.” Journal of Econometrics, 225(2), 254-277.
 
 Miyaji, S. 2026. “Instrumented Difference-in-Differences with Heterogeneous Treatment Effects.” arXiv:2405.12083, revised February 2026.
 
 Miyaji, S. 2024. “Two-Way Fixed Effects Instrumental Variable Regressions in Staggered DID-IV Designs.” arXiv:2405.16467.
 
-Rambachan, A., and Roth, J. 2023. “A More Credible Approach to Parallel Trends.” Review of Economic Studies, 90(5), 2555–2591.
+Rambachan, A., and Roth, J. 2023. “A More Credible Approach to Parallel Trends.” Review of Economic Studies, 90(5), 2555-2591.
 
-Roth, J. 2022. “Pretest with Caution: Event-Study Estimates after Testing for Parallel Trends.” American Economic Review: Insights, 4(3), 305–322.
+Roth, J. 2022. “Pretest with Caution: Event-Study Estimates after Testing for Parallel Trends.” American Economic Review: Insights, 4(3), 305-322.
 
-Roth, J. 2026. “Interpreting Event-Studies from Recent Difference-in-Differences Methods.” The Japanese Economic Review, 77, 275–288.
+Roth, J. 2026. “Interpreting Event-Studies from Recent Difference-in-Differences Methods.” The Japanese Economic Review, 77, 275-288.
 
-Roth, J., and Sant’Anna, P. H. C. 2023. “Efficient Estimation for Staggered Rollout Designs.” Journal of Political Economy Microeconomics, 1(4), 669–709.
+Roth, J., and Sant'Anna, P. H. C. 2023. “Efficient Estimation for Staggered Rollout Designs.” Journal of Political Economy Microeconomics, 1(4), 669-709.
 
-Roth, J., and Sant’Anna, P. H. C. 2023. “When Is Parallel Trends Sensitive to Functional Form?” Econometrica, 91(2), 737–747.
+Roth, J., and Sant'Anna, P. H. C. 2023. “When Is Parallel Trends Sensitive to Functional Form?” Econometrica, 91(2), 737-747.
 
-Roth, J., Sant’Anna, P. H. C., Bilinski, A., and Poe, J. 2023. “What’s Trending in Difference-in-Differences? A Synthesis of the Recent Econometrics Literature.” Journal of Econometrics, 235(2), 2218–2244.
+Roth, J., Sant'Anna, P. H. C., Bilinski, A., and Poe, J. 2023. “What's Trending in Difference-in-Differences? A Synthesis of the Recent Econometrics Literature.” Journal of Econometrics, 235(2), 2218-2244.
 
-Sant’Anna, P. H. C., and Xu, Q. 2026. “Difference-in-Differences with Compositional Changes.” Journal of Econometrics, 253, 106147.
+Sant'Anna, P. H. C., and Xu, Q. 2026. “Difference-in-Differences with Compositional Changes.” Journal of Econometrics, 253, 106147.
 
-Sant’Anna, P. H. C., and Zhao, J. 2020. “Doubly Robust Difference-in-Differences Estimators.” Journal of Econometrics, 219(1), 101–122.
+Sant'Anna, P. H. C., and Zhao, J. 2020. “Doubly Robust Difference-in-Differences Estimators.” Journal of Econometrics, 219(1), 101-122.
 
-Sun, L., and Abraham, S. 2021. “Estimating Dynamic Treatment Effects in Event Studies with Heterogeneous Treatment Effects.” Journal of Econometrics, 225(2), 175–199.
+Sun, L., and Abraham, S. 2021. “Estimating Dynamic Treatment Effects in Event Studies with Heterogeneous Treatment Effects.” Journal of Econometrics, 225(2), 175-199.
 
 Wing, C., Freedman, S., and Hollingsworth, A. 2024. “Stacked Difference-in-Differences.” NBER Working Paper 32054.
 
-Wooldridge, J. M. 2023. “Simple Approaches to Nonlinear Difference-in-Differences with Panel Data and Other Applications.” The Econometrics Journal, 26(3), C31–C66.
+Wooldridge, J. M. 2023. “Simple Approaches to Nonlinear Difference-in-Differences with Panel Data and Other Applications.” The Econometrics Journal, 26(3), C31-C66.
 
-Wooldridge, J. M. 2025. “Two-Way Fixed Effects, the Two-Way Mundlak Regression, and Difference-in-Differences Estimators.” Empirical Economics, 69, 2545–2587.
+Wooldridge, J. M. 2025. “Two-Way Fixed Effects, the Two-Way Mundlak Regression, and Difference-in-Differences Estimators.” Empirical Economics, 69, 2545-2587.
 
-Zhang, L. Z. 2026. “Continuous Difference-in-Differences with Double/Debiased Machine Learning.” The Econometrics Journal, 29(2), 256–276.
+Zhang, L. Z. 2026. “Continuous Difference-in-Differences with Double/Debiased Machine Learning.” The Econometrics Journal, 29(2), 256-276.
 
 林梦芸、徐阳、郭汝飞、易君健，2025，《在模型误设的统一框架下理解双重差分方法的最新发展》，《管理世界》第 6 期。
 

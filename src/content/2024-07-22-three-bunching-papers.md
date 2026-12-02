@@ -4,9 +4,7 @@ date: "2024-07-22"
 target: "methods"
 themes: []
 source_url: "https://mp.weixin.qq.com/s/l8EPtcxVU1wS4SSFGCjd8w"
-summary: "串讲三篇代表性 Bunching 实证论文，演示税制、补贴与门槛设计下集聚识别的适用条件。"
 ---
-
 # 最近的几篇关于Bunching的文章，翻译：Zotero插件
 
 1.  _**Diffuse Bunching with Frictions: Theory and Estimation**_  
@@ -23,7 +21,7 @@ ABSTRACT: We incorporate a general model of frictions into the bunching-based el
 
 ![](/article-assets/wx-195310532a1d.png)
 
--   在使用南非税收数据进行拟合时，发现在最低一档税收扭结点（低于75,000部分不交税，高于75,000部分边际税率为7%）的分布更像是一种notch型分布，因为具有明显的非对称性。不过作者似乎并没有解释这一分布形成的原因。
+-   在使用南非税收数据进行拟合时，发现在最低一档税收扭结点（低于75,000部分不交税，高于75,000部分边际税率为7\%）的分布更像是一种notch型分布，因为具有明显的非对称性。不过作者似乎并没有解释这一分布形成的原因。
     
 
 ![](/article-assets/wx-ce13cfdead52.png)
@@ -34,7 +32,7 @@ ABSTRACT: We incorporate a general model of frictions into the bunching-based el
   
 
 2.  _**A data‑driven procedure to determine the bunching window: an application to the Netherlands**_  
-    Nicole Bosch, Vincent Dekker, Kristina Strohmaier, _International Tax and Public Finance_ (2020) 27:951–979
+    Nicole Bosch, Vincent Dekker, Kristina Strohmaier, _International Tax and Public Finance_ (2020) 27:951-979
     
 
 Abstract: We extend the bunching approach introduced by Saez (2010) by proposing an intuitive, data-driven procedure to determine the bunching window. By choosing the bunching window ad hoc, researchers throw away informative data points for estimating the counterfactual income distribution in the absence of the kink. Assuming a descending bunching mass to both sides of the threshold, the proposed algorithm produces a distribution of lower and upper bounds for the bunching window. In each iteration, the bunching window is defined as all contiguous bin midpoints around the threshold that lie outside of the confidence band resulting from running a local regression through all data points outside of the excluded region. Monte Carlo simulations provide evidence that our data-driven procedure outperforms larger bunching windows in terms of bias and efficiency. In our application for the Netherlands, we find clear evidence of bunching behaviour at all three thresholds of the Dutch tax schedule with a precisely estimated elasticity of 0.023 at the upper threshold, which is driven by self-employed, women and joint tax filers.  
@@ -45,7 +43,7 @@ Abstract: We extend the bunching approach introduced by Saez (2010) by proposing
 
 ![](/article-assets/wx-9a9eae6005b4.png)
 
--   Bosch et.al(2020)提出一种新的确定观测窗口上下界的方法，不过并不是基于参数自由排列寻找最优组合的思路，而是利用离群值所在区间确定政策影响范围。具体来说，还是假设迭代边界属于区间 $[-10,10]$ ( $R_{l}\in[-10,0),R_{u}\in(0,10]$ )，通过排列组合得到100个临时区间，每次迭代都利用临时区间以外的样本进行线性回归并得到置信区间（一般为95%置信区间），那么大于置信区间上界的值所在的区间就认为是属于政策影响区间，每次迭代都能得到这样的两个区间边界 $R_{l,j},R_{u,j}$ ，最后根据这100个区间边界的分布来确定最终的两个边界值（建议取中位数或者众数）。另外每次迭代回归时，也可以考虑采用非线性的多项式回归，多项式阶数可以基于MSE或BIC等统计量最小来确定。
+-   Bosch et.al(2020)提出一种新的确定观测窗口上下界的方法，不过并不是基于参数自由排列寻找最优组合的思路，而是利用离群值所在区间确定政策影响范围。具体来说，还是假设迭代边界属于区间 $[-10,10]$ ( $R_{l}\in[-10,0),R_{u}\in(0,10]$ )，通过排列组合得到100个临时区间，每次迭代都利用临时区间以外的样本进行线性回归并得到置信区间（一般为95\%置信区间），那么大于置信区间上界的值所在的区间就认为是属于政策影响区间，每次迭代都能得到这样的两个区间边界 $R_{l,j},R_{u,j}$ ，最后根据这100个区间边界的分布来确定最终的两个边界值（建议取中位数或者众数）。另外每次迭代回归时，也可以考虑采用非线性的多项式回归，多项式阶数可以基于MSE或BIC等统计量最小来确定。
     
 
 ![](/article-assets/wx-de9deffa7a94.png)
@@ -78,11 +76,11 @@ Abstract: I present a new method for evaluating proposed reforms of progressive 
 
 > 文中提到的其他参考文献：
 > 
-> -   Saez, Emmanuel. 2010. "Do Taxpayers Bunch at Kink Points?" American Economic Journal: Economic Policy, 2 (3): 180–212.
+> -   Saez, Emmanuel. 2010. "Do Taxpayers Bunch at Kink Points?" American Economic Journal: Economic Policy, 2 (3): 180-212.
 >     
-> -   Chetty, Raj, John N. Friedman, Tore Olsen and Luigi Pistaferri. 2011. "Adjustment Costs, Firm Responses, and Micro vs. Macro Labor Supply Elasticities: Evidence from Danish Tax Records." The Quarterly Journal of Economics 126(2):749–804.
+> -   Chetty, Raj, John N. Friedman, Tore Olsen and Luigi Pistaferri. 2011. "Adjustment Costs, Firm Responses, and Micro vs. Macro Labor Supply Elasticities: Evidence from Danish Tax Records." The Quarterly Journal of Economics 126(2):749-804.
 >     
-> -   Kleven, Henrik J. and Mazhar Waseem. 2013. "Using Notches to Uncover Optimization Frictions and Structural Elasticities: Theory and Evidence from Pakistan." The Quarterly Journal of Economics 128(2):669–723.
+> -   Kleven, Henrik J. and Mazhar Waseem. 2013. "Using Notches to Uncover Optimization Frictions and Structural Elasticities: Theory and Evidence from Pakistan." The Quarterly Journal of Economics 128(2):669-723.
 >     
 > -   Blomquist, Soren and Newey, Whitney K., The Bunching Estimator Cannot Identify the Taxable Income Elasticity (November 21, 2017). CESifo Working Paper Series No. 6736
 >     

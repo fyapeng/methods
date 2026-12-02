@@ -4,10 +4,8 @@ date: "2025-12-25"
 target: "methods"
 themes: []
 source_url: "https://mp.weixin.qq.com/s/wDOPY9aUeF164OLec3aRCA"
-summary: "辨析经验研究中组间系数差异检验的常见误用，并对比渐进 DID 偏误与高维固定效应估计表现。"
 ---
-
-![](/article-assets/wx-7fa3daa448ba.png)
+![](/article-assets/wx-7fa3daa448ba.png "null")
 
 #### 封图‖索尼世界摄影大赛获奖作品
 
@@ -31,11 +29,11 @@ Stata 也内置了`python`命令，并且在 R 中写 Python 命令相对来说�
 
 这篇文章中，我首先使用一组模拟数据，来说明组间系数差异检验时可能存在的模型误设问题，并比较 Stata 中`reghdfe`和`areg`两个命令以及和 R 中`fixest`、Python 中 `pyfixest`、Julia 中`FixedEffectModels`的估计速度。最后补充了前几天还能正常使用的`reghdfejl`命令的速度表现。
 
-![](/article-assets/wx-e30db1862952.png)
+![](/article-assets/wx-e30db1862952.png "null")
 
   
 
-![](/article-assets/wx-64d2d1c7b3e5.png)
+![](/article-assets/wx-64d2d1c7b3e5.png "null")
 
   
 
@@ -87,214 +85,22 @@ $$+\delta\cdot group_{it}\cdot\Phi_{FEs}+\epsilon_{it} (3)$$
 
 首先，分别使用 Stata 19.5 版本中的 `areg` 和 `reghefe` 、R 4.5.2版本和 Python 3.13 版本的 `feols` 、Julia 1.11版本的 `reg` 估计方程(2)和方程(3)，标准误是聚类到个体层面的。估计结果如表1所示。
 
-五个命令的估计结果是一致的，不会因为平台或者命令不同而得到错误估计值。并且结果表明，方程(2)中的 $\hat{\beta_{G}}$  = 2.5437，且在1%显著性水平上显著不为0，这显然是偏离真实值的。而方程(3)中的 $\hat{\beta_{1,G}}$  = -0.008，不具有统计显著性。
+五个命令的估计结果是一致的，不会因为平台或者命令不同而得到错误估计值。并且结果表明，方程(2)中的 $\hat{\beta_{G}}$  = 2.5437，且在1\%显著性水平上显著不为0，这显然是偏离真实值的。而方程(3)中的 $\hat{\beta_{1,G}}$  = -0.008，不具有统计显著性。
 
 ### 表1：线性回归模型对比 (OLS)
 
-| 
-任务
-
- | 
-
-命令
-
- | 
-
-系数
-
- | 
-
-标准误
-
- | 
-
-时间 (秒)
-
- |
-| --- | --- | --- | --- | --- |
-| **单交互** | 
-
-Stata: `areg`
-
- | 
-
-2.5437
-
- | 
-
-0.0156
-
- | 
-
-2.71
-
- |
-| **单交互** | 
-
-Stata: `reghdfe`
-
- | 
-
-2.5437
-
- | 
-
-0.0152
-
- | 
-
-8.62
-
- |
-| **单交互** | 
-
-R: `feols`
-
- | 
-
-2.5437
-
- | 
-
-0.0091
-
- | **0.97** |
-| **单交互** | 
-
-Python: `feols`
-
- | 
-
-2.5437
-
- | 
-
-0.0091
-
- | 
-
-6.44
-
- |
-| **单交互** | 
-
-Julia: `FixedEffectModels`
-
- | 
-
-2.5437
-
- | 
-
-0.0152
-
- | 
-
-11.56
-
- |
-| 
-
-  
-
- | 
-
-  
-
- | 
-
-  
-
- | 
-
-  
-
- | 
-
-  
-
- |
-| **全交互** | 
-
-Stata: `areg`
-
- | 
-
-\-0.0080
-
- | 
-
-0.0061
-
- | 
-
-3.25
-
- |
-| **全交互** | 
-
-Stata: `reghdfe`
-
- | 
-
-\-0.0080
-
- | 
-
-0.0058
-
- | 
-
-12.96
-
- |
-| **全交互** | 
-
-R: `feols`
-
- | 
-
-\-0.0080
-
- | 
-
-0.0058
-
- | **1.21** |
-| **全交互** | 
-
-Python: `feols`
-
- | 
-
-\-0.0080
-
- | 
-
-0.0058
-
- | 
-
-3.06
-
- |
-| **全交互** | 
-
-Julia: `FixedEffectModels`
-
- | 
-
-\-0.0080
-
- | 
-
-0.0058
-
- | 
-
-4.00
-
- |
+|任务 | 命令 | 系数 | 标准误 | 时间 (秒) |
+|**单交互** | Stata: `areg` | 2.5437 | 0.0156 | 2.71 |
+|**单交互** | Stata: `reghdfe` | 2.5437 | 0.0152 | 8.62 |
+|**单交互** | R: `feols` | 2.5437 | 0.0091 | **0.97** |
+|**单交互** | Python: `feols` | 2.5437 | 0.0091 | 6.44 |
+|**单交互** | Julia: `FixedEffectModels` | 2.5437 | 0.0152 | 11.56 |
+|  |  |  |  |
+|**全交互** | Stata: `areg` | \-0.0080 | 0.0061 | 3.25 |
+|**全交互** | Stata: `reghdfe` | \-0.0080 | 0.0058 | 12.96 |
+|**全交互** | R: `feols` | \-0.0080 | 0.0058 | **1.21** |
+|**全交互** | Python: `feols` | \-0.0080 | 0.0058 | 3.06 |
+|**全交互** | Julia: `FixedEffectModels` | \-0.0080 | 0.0058 | 4.00 |
 
 另外，注意到，R 和 Python 的估计标准误小于 Stata ，这好像是由于两个命令对于自由度的校正方法存在差异，Stata 将所有被吸收的固定效应都视为消耗了自由度，因此标准误较大，是一个更加保守的结果。R 则认为聚类层级与固定效应重叠时，这部分不消耗自由度，因此标准误会更小。
 
@@ -306,198 +112,22 @@ Julia: `FixedEffectModels`
 
 ### 表2：Bootstrap 速度对比 (100次循环)
 
-| 
-任务
-
- | 
-
-命令
-
- | 
-
-系数 (差值)
-
- | 
-
-标准误
-
- | 
-
-时间 (秒)
-
- |
-| --- | --- | --- | --- | --- |
-| **Boot** | 
-
-Stata: `areg`
-
- | 
-
-\-0.0080
-
- | 
-
-0.0065
-
- | 
-
-220.91
-
- |
-| **Boot** | 
-
-Stata: `reghdfe`
-
- | 
-
-\-0.0080
-
- | 
-
-0.0065
-
- | 
-
-1022.71
-
- |
-| **Boot** | 
-
-R: `feols`
-
- | 
-
-\-0.0080
-
- | 
-
-0.0049
-
- | **51.52** |
-| **Boot** | 
-
-Python: `feols`
-
- | 
-
-\-0.0081
-
- | 
-
-0.0062
-
- | 
-
-154.08
-
- |
-| **Boot** | 
-
-Julia: `FixedEffectModels`
-
- | 
-
-\-0.0087
-
- | 
-
-0.0058
-
- | 
-
-111.75
-
- |
+|任务 | 命令 | 系数 (差值) | 标准误 | 时间 (秒) |
+|**Boot** | Stata: `areg` | \-0.0080 | 0.0065 | 220.91 |
+|**Boot** | Stata: `reghdfe` | \-0.0080 | 0.0065 | 1022.71 |
+|**Boot** | R: `feols` | \-0.0080 | 0.0049 | **51.52** |
+|**Boot** | Python: `feols` | \-0.0081 | 0.0062 | 154.08 |
+|**Boot** | Julia: `FixedEffectModels` | \-0.0087 | 0.0058 | 111.75 |
 
 另外，还考虑了一种非线性估计的场景。在针对计数类型的数据时，常用的是泊松回归，`reghdfe` 的作者还编写了 `ppmlhdfe` 来支持泊松回归中加入HDFE，但非线性估计速度就更慢了，需要40多秒，而 R 仅需要 6 秒，Python 速度较慢可能是由于首次调用`fepois`需要花费时间，通常来说，Python 的估计速度是略微慢于 R 但不会差太多，因为二者用的都是同一估计框架和实现方法。另外 R 这个对于标准误的估计是没有Stata保守的，这个应该也可以设置R中 `ssc()`选项来统一自由度校正方式。
 
 ### 表3：泊松回归 (PPML) 速度对比
 
-| 
-任务
-
- | 
-
-命令
-
- | 
-
-系数
-
- | 
-
-标准误
-
- | 
-
-时间 (秒)
-
- |
-| --- | --- | --- | --- | --- |
-| **PPML** | 
-
-Stata: `ppmlhdfe`
-
- | 
-
-1.2862
-
- | 
-
-0.0122
-
- | 
-
-46.72
-
- |
-| **PPML** | 
-
-R: `fepois`
-
- | 
-
-1.2862
-
- | 
-
-0.0010
-
- | **5.98** |
-| **PPML** | 
-
-Python: `fepois`
-
- | 
-
-1.2862
-
- | 
-
-0.0010
-
- | 
-
-24.36
-
- |
-| **PPML** | 
-
-Julia: `GLFixedEffectModels`
-
- | 
-
-NaN
-
- | 
-
-NaN
-
- | 
-
-NaN
-
- |
+|任务 | 命令 | 系数 | 标准误 | 时间 (秒) |
+|**PPML** | Stata: `ppmlhdfe` | 1.2862 | 0.0122 | 46.72 |
+|**PPML** | R: `fepois` | 1.2862 | 0.0010 | **5.98** |
+|**PPML** | Python: `fepois` | 1.2862 | 0.0010 | 24.36 |
+|**PPML** | Julia: `GLFixedEffectModels` | NaN | NaN | NaN |
 
 ## 关于 reghdfejl
 
@@ -509,202 +139,26 @@ NaN
 
 ### 1\. 线性回归 (OLS) 速度对比
 
-| 
-方法
-
- | 
-
-时间 (秒)
-
- | 
-
-相对时间 (vs R)
-
- | 
-
-x1 系数
-
- |
-| --- | --- | --- | --- |
-| **R (fixest)** | 
-
-4.480
-
- | 
-
-1.000
-
- | 
-
-0.597411
-
- |
-| **reghdfe** | 
-
-29.345
-
- | 
-
-6.550
-
- | 
-
-0.597411
-
- |
-| **areg** | 
-
-9.364
-
- | 
-
-2.090
-
- | 
-
-0.597411
-
- |
-| **reghdfejl** | 
-
-11.460
-
- | 
-
-2.558
-
- | 
-
-0.597411
-
- |
+|方法 | 时间 (秒) | 相对时间 (vs R) | x1 系数 |
+|**R (fixest)** | 4.480 | 1.000 | 0.597411 |
+|**reghdfe** | 29.345 | 6.550 | 0.597411 |
+|**areg** | 9.364 | 2.090 | 0.597411 |
+|**reghdfejl** | 11.460 | 2.558 | 0.597411 |
 
 ### 2\. 泊松回归 (PPML) 速度对比
 
-| 
-方法
-
- | 
-
-时间 (秒)
-
- | 
-
-相对时间 (vs R)
-
- | 
-
-x1 系数
-
- |
-| --- | --- | --- | --- |
-| **R (fixest)** | 
-
-54.503
-
- | 
-
-1.000
-
- | 
-
-0.303477
-
- |
-| **ppmlhdfe** | 
-
-145.792
-
- | 
-
-2.675
-
- | 
-
-0.303477
-
- |
-| **reghdfejl** | 
-
-46.667
-
- | **0.856** | 
-
-0.303477
-
- |
+|方法 | 时间 (秒) | 相对时间 (vs R) | x1 系数 |
+|**R (fixest)** | 54.503 | 1.000 | 0.303477 |
+|**ppmlhdfe** | 145.792 | 2.675 | 0.303477 |
+|**reghdfejl** | 46.667 | **0.856** | 0.303477 |
 
 ### 3\. Bootstrap (5次循环) 速度对比
 
-| 
-方法
-
- | 
-
-时间 (秒)
-
- | 
-
-相对时间 (vs R)
-
- | 
-
-SE (标准误)
-
- |
-| --- | --- | --- | --- |
-| **R (fixest)** | 
-
-15.410
-
- | 
-
-1.000
-
- | 
-
-0.000992
-
- |
-| **reghdfe** | 
-
-175.075
-
- | 
-
-11.361
-
- | 
-
-0.001790
-
- |
-| **areg** | 
-
-78.510
-
- | 
-
-5.095
-
- | 
-
-0.001790
-
- |
-| **reghdfejl** | 
-
-57.877
-
- | 
-
-3.756
-
- | 
-
-0.001790
-
- |
+|方法 | 时间 (秒) | 相对时间 (vs R) | SE (标准误) |
+|**R (fixest)** | 15.410 | 1.000 | 0.000992 |
+|**reghdfe** | 175.075 | 11.361 | 0.001790 |
+|**areg** | 78.510 | 5.095 | 0.001790 |
+|**reghdfejl** | 57.877 | 3.756 | 0.001790 |
 
 **注**：相对速度越低越好（<1 表示比 R 更快）。可以看到 `reghdfejl` 在 PPML 任务中甚至超越了 `fixest`，而 Stata 原生的新版 `areg` 在线性回归中也表现出了极具竞争力的速度（仅约为 R 的 2 倍耗时，远快于 `reghdfe`）。
 
@@ -716,13 +170,13 @@ SE (标准误)
 
 当然对于不太熟悉或者不想花精力配置 R 、Julia、Python的同学，可以使用 Stata 18.5之后版本的 `areg`命令，整体性价比还是非常高的。如果是需要非线性的泊松HDFE，那还是优先考虑 R 吧。
 
-![](/article-assets/wx-64d2d1c7b3e5.png)
+![](/article-assets/wx-64d2d1c7b3e5.png "null")
 
   
 
 ``clear all   set more off   set seed 20251224      * ===================================================================   * 1. PARAMETERS   * ===================================================================      * Panel Dimensions   local N_total   1000000   // 总样本量   local T_years   20        // 时间跨度   local year0     2000      // 起始年份      * Fixed Effect Dimensions   local N_ind     3000      // 行业数量   local N_region  400       // 地区数量   local N_owner   5         // 所有制类型数量      * Switching Probabilities (Time-Varying Characteristics)   local p_switch_ind   0.10 // 行业切换概率   local p_switch_reg   0.05 // 地区切换概率   local p_switch_own   0.02 // 所有制切换概率   local p_switch_group 0.10 // Group 切换概率      * --- True Coefficients for Y ---   scalar b_x1 = 0.20        // [真实] X1 主效应 (不随 group 变化)   scalar b_x2 = 0.50        // [真实] X2 主效应      * FE Structural Parameters   scalar beta_fe_base   = 1.0 // [真实] 特征的基准回报系数   scalar beta_fe_bonus  = 3.0 // [真实] Group=1 时，特征的额外回报系数 (制造陷阱)      * --- Selection Bias Parameter for X1 ---   scalar gamma_x1_selection = 2.0 // X1 与 (Group*FE) 的相关强度 (制造内生性)         * ===================================================================   * 2. DATA GENERATION   * ===================================================================   quietly {       noisily display "Generating Panel Data..."              * --- Basic Structure ---       local N_id = `N_total'/`T_years'       set obs `N_id'       gen long id = _n       gen double fe_id = rnormal(0, 0.5)       expand `T_years'       bys id: gen int year = `year0' + _n - 1       sort id year       gen double fe_year = sin((year - `year0')/5) * 0.5          * --- Time-Varying Characteristics ---       gen int industry = runiformint(1, `N_ind')       gen byte sw = (runiform() < `p_switch_ind')        bys id (year): replace industry = industry[_n-1] if sw == 0 & _n > 1          gen int region = runiformint(1, `N_region')       replace sw = (runiform() < `p_switch_reg')       bys id (year): replace region = region[_n-1] if sw == 0 & _n > 1          gen byte ownership = runiformint(1, `N_owner')       replace sw = (runiform() < `p_switch_own')       bys id (year): replace ownership = ownership[_n-1] if sw == 0 & _n > 1          * --- Group Generation ---       bysort id (year): gen byte g0 = (runiform() < 0.5) if _n==1       replace sw = (runiform() < `p_switch_group') if _n > 1       bysort id (year): replace sw = 0 if _n==1       bysort id (year): gen int cumsw = sum(sw)       bysort id (year): gen byte group = mod(g0[1] + cumsw, 2)              * --- Core Calculations ---       gen double val_ind = sin(industry)       gen double val_reg = cos(region/10)       gen double val_own = (ownership - 3) / 2       gen double fe_total_base = val_ind + val_reg + val_own          gen double x1_score = -1.5 + gamma_x1_selection * group * fe_total_base       gen byte x1 = (runiform() < (1 / (1 + exp(-x1_score))))              gen double x2 = rnormal() + 0.2 * fe_total_base          gen double y = b_x1*x1 + b_x2*x2 + fe_id + fe_year ///                    + (beta_fe_base + beta_fe_bonus * group) * fe_total_base ///                    + rnormal(0, 1)       gen int y_count = rpoisson(exp(y/2))          * --- Interaction Codes for Method 2 ---       noisily display "Generating Group-Specific FE codes..."       egen long id_g = group(group id)       egen long year_g = group(group year)       egen long ind_g  = group(group industry)       egen long reg_g  = group(group region)       egen int  own_g  = group(group ownership)              drop g0 sw cumsw val_* fe_total_base x1_score       compress   }``
 
-![](/article-assets/wx-64d2d1c7b3e5.png)
+![](/article-assets/wx-64d2d1c7b3e5.png "null")
 
   
 
