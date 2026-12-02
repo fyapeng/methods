@@ -7,15 +7,7 @@ source_url: "https://mp.weixin.qq.com/s/AL8C0HDhtgxd5KRHKxSPkA"
 ---
 # 可以吸收高维固定效应的areg、xtreg能与reghdfe、reghdfejl匹敌吗？
 
-# ▌本文来源：芾椿YA微信公众号（ID：feichunya）  
-
 * * *
-
-编辑/ YAPO   技术支持/ StataNow
-
-封面/微信AI配图     排版/ MpMd编辑器
-
-****©芾椿YA****
 
 最近刚更新了StataNow（也称为 Stata18.5），主要是提前上线了一些 Stata19 的新功能，原本是以为旧版Stata中安装的外部命令需要重新安装，不过目前来看，之前安装的外部命令还是可以直接使用的，也就不需要我再麻烦地安装julia和`reghdfejl`命令了，感兴趣的朋友可以看之前这篇文章——[使用julia实现更快的高维固定效应回归](https://methods.sencium.org/article/2024-02-07-julia-reghdfejl)。
 

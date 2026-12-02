@@ -7,8 +7,6 @@ source_url: "https://mp.weixin.qq.com/s/wDOPY9aUeF164OLec3aRCA"
 ---
 ![](/article-assets/wx-7fa3daa448ba.png "null")
 
-#### 封图‖索尼世界摄影大赛获奖作品
-
 #### 内容提要
 
 在做异质性检验时，只考虑核心解释变量与组别 Group 交互往往是不够的，可能得到有偏的结果，因为这假设了其他变量以及固定效应的效应在不同组别间是相同的。特别地，这种同质性假设引致的估计偏误，还存在于渐进双重差分设计中。

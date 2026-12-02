@@ -5,11 +5,7 @@ target: "methods"
 themes: []
 source_url: "https://mp.weixin.qq.com/s/5QL7bI-dWrnKNKqBZmrC5g"
 ---
-**![](/article-assets/wx-21dc313c677f.png)
-
-  ◉▦◆
-
-封图︱DailyBing
+◉▦◆
 
   
 

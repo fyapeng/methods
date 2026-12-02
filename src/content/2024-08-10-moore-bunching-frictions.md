@@ -5,8 +5,6 @@ target: "methods"
 themes: []
 source_url: "https://mp.weixin.qq.com/s/bwuXFyrb7XnItENBOES1HA"
 ---
-封图丨DailyBing
-
 部分翻译丨Kimi 
 
   
