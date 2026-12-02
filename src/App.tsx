@@ -6,6 +6,7 @@ import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import { SenciumMark } from './components/SenciumMark';
+import { EmpiricalToolbox } from './components/EmpiricalToolbox';
 import { ARTICLES, slugifyHeading } from './articles';
 import CROSS_SITE_INDEX from './crossSiteSearch.json';
 
@@ -274,13 +275,13 @@ function HomeView() {
             <div className="lg:col-span-7 space-y-5 animate-rise">
               <div className="inline-flex items-center gap-2 font-mono-tab text-[12px] tracking-[0.18em] uppercase" style={{ color: '#C96442' }}>
                 <span className="w-6 h-[1.5px] inline-block" style={{ backgroundColor: '#C96442' }} />
-                EMPIRICAL METHODS & TOOLS · 测度与识别
+                EMPIRICAL TOOLBOX · 方法趋势与研究工具
               </div>
               <h1 className="font-editorial text-[28px] sm:text-[36px] font-bold leading-[1.28] tracking-[-0.02em] [text-wrap:balance]">
-                测度、识别、估计与推断
+                实证研究方法与计算工具箱
               </h1>
               <p className="text-[16px] leading-[1.82]" style={{ color: '#575652' }}>
-                异质性 DID、Bunching、机制设计、AI 辅助计量与高维面板实证工具的完整札记。
+                追踪 NBER 与顶刊实证方法趋势，整理测度、识别、估计与推断核心指南，以及 Stata / R / Python / Julia 实证计算与经济学写作参考。
               </p>
             </div>
             <div className="lg:col-span-5 animate-rise" style={{ animationDelay: '0.08s' }}>
@@ -292,10 +293,14 @@ function HomeView() {
         </div>
       </section>
 
+      <section className="max-w-[1200px] mx-auto px-6 pt-16 pb-6">
+        <EmpiricalToolbox />
+      </section>
+
       <section className="max-w-[1200px] mx-auto px-6 py-16">
         <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-8">
-          <h2 className="font-editorial text-[24px] font-bold">全部文稿</h2>
-          <span className="font-mono-tab text-[12px] opacity-60">阅读全文、公式推导与目录导航</span>
+          <h2 className="font-editorial text-[24px] font-bold">方法论专题与技术笔记</h2>
+          <span className="font-mono-tab text-[12px] opacity-60">计量原理、写作规范与算法推导</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
