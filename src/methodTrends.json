@@ -1,0 +1,988 @@
+{
+  "source": "https://paulgp.com/econlit-pipeline/dashboard_data.json",
+  "sha256": "cbd4dafedc6ede43e70fd8ef3581a9608f1cc5f692c46fb89e531754fe51a227",
+  "retrieved": "2026-12-02",
+  "firstYear": 2000,
+  "lastYear": 2024,
+  "methods": {
+    "did": {
+      "label": "双重差分",
+      "query": "\"difference-in-difference\""
+    },
+    "event": {
+      "label": "事件研究",
+      "query": "\"event study\" OR \"event studies\""
+    },
+    "rd": {
+      "label": "断点回归",
+      "query": "\"regression discontinuity\""
+    },
+    "iv": {
+      "label": "工具变量",
+      "query": "\"instrumental variable\" OR \"instrumental variables\" OR \"2SLS\" OR \"TSLS\" OR \"two stage least squares\""
+    },
+    "rct": {
+      "label": "随机对照试验",
+      "query": "\"randomized controlled trial\""
+    },
+    "ml": {
+      "label": "机器学习",
+      "query": "\"machine learning\" OR \"lasso\" OR \"random forest\""
+    }
+  },
+  "samples": {
+    "nber": {
+      "label": "NBER 工作论文",
+      "journals": [
+        "NBER Working Papers"
+      ]
+    },
+    "econ": {
+      "label": "经济学期刊",
+      "journals": [
+        "American Economic Review",
+        "American Economic Journal: Applied Economics",
+        "American Economic Journal: Economic Policy",
+        "American Economic Journal: Macroeconomics",
+        "American Economic Journal: Microeconomics",
+        "Econometrica",
+        "The Quarterly Journal of Economics",
+        "Journal of Political Economy"
+      ]
+    },
+    "econometrics": {
+      "label": "计量经济学期刊",
+      "journals": [
+        "Journal of Econometrics"
+      ]
+    },
+    "finance": {
+      "label": "金融学期刊",
+      "journals": [
+        "The Journal of Finance",
+        "Journal of Financial Economics",
+        "The Review of Financial Studies"
+      ]
+    }
+  },
+  "series": {
+    "nber": [
+      {
+        "year": 2000,
+        "total": 603,
+        "sources": 1,
+        "hits": {
+          "did": 16,
+          "event": 10,
+          "rd": 0,
+          "iv": 89,
+          "rct": 0,
+          "ml": 0
+        }
+      },
+      {
+        "year": 2001,
+        "total": 631,
+        "sources": 1,
+        "hits": {
+          "did": 14,
+          "event": 18,
+          "rd": 2,
+          "iv": 82,
+          "rct": 0,
+          "ml": 0
+        }
+      },
+      {
+        "year": 2002,
+        "total": 710,
+        "sources": 1,
+        "hits": {
+          "did": 31,
+          "event": 24,
+          "rd": 12,
+          "iv": 148,
+          "rct": 3,
+          "ml": 0
+        }
+      },
+      {
+        "year": 2003,
+        "total": 790,
+        "sources": 1,
+        "hits": {
+          "did": 30,
+          "event": 18,
+          "rd": 7,
+          "iv": 143,
+          "rct": 6,
+          "ml": 0
+        }
+      },
+      {
+        "year": 2004,
+        "total": 819,
+        "sources": 1,
+        "hits": {
+          "did": 30,
+          "event": 27,
+          "rd": 14,
+          "iv": 156,
+          "rct": 2,
+          "ml": 0
+        }
+      },
+      {
+        "year": 2005,
+        "total": 883,
+        "sources": 1,
+        "hits": {
+          "did": 28,
+          "event": 32,
+          "rd": 9,
+          "iv": 176,
+          "rct": 11,
+          "ml": 0
+        }
+      },
+      {
+        "year": 2006,
+        "total": 903,
+        "sources": 1,
+        "hits": {
+          "did": 48,
+          "event": 41,
+          "rd": 14,
+          "iv": 189,
+          "rct": 6,
+          "ml": 2
+        }
+      },
+      {
+        "year": 2007,
+        "total": 903,
+        "sources": 1,
+        "hits": {
+          "did": 50,
+          "event": 20,
+          "rd": 23,
+          "iv": 189,
+          "rct": 10,
+          "ml": 0
+        }
+      },
+      {
+        "year": 2008,
+        "total": 911,
+        "sources": 1,
+        "hits": {
+          "did": 48,
+          "event": 17,
+          "rd": 29,
+          "iv": 187,
+          "rct": 10,
+          "ml": 1
+        }
+      },
+      {
+        "year": 2009,
+        "total": 999,
+        "sources": 1,
+        "hits": {
+          "did": 58,
+          "event": 34,
+          "rd": 39,
+          "iv": 224,
+          "rct": 19,
+          "ml": 3
+        }
+      },
+      {
+        "year": 2010,
+        "total": 1025,
+        "sources": 1,
+        "hits": {
+          "did": 60,
+          "event": 38,
+          "rd": 43,
+          "iv": 227,
+          "rct": 21,
+          "ml": 4
+        }
+      },
+      {
+        "year": 2011,
+        "total": 1065,
+        "sources": 1,
+        "hits": {
+          "did": 70,
+          "event": 42,
+          "rd": 62,
+          "iv": 234,
+          "rct": 22,
+          "ml": 4
+        }
+      },
+      {
+        "year": 2012,
+        "total": 945,
+        "sources": 1,
+        "hits": {
+          "did": 69,
+          "event": 47,
+          "rd": 55,
+          "iv": 176,
+          "rct": 33,
+          "ml": 2
+        }
+      },
+      {
+        "year": 2013,
+        "total": 1108,
+        "sources": 1,
+        "hits": {
+          "did": 91,
+          "event": 56,
+          "rd": 66,
+          "iv": 241,
+          "rct": 46,
+          "ml": 15
+        }
+      },
+      {
+        "year": 2014,
+        "total": 1023,
+        "sources": 1,
+        "hits": {
+          "did": 83,
+          "event": 55,
+          "rd": 77,
+          "iv": 215,
+          "rct": 47,
+          "ml": 15
+        }
+      },
+      {
+        "year": 2015,
+        "total": 1030,
+        "sources": 1,
+        "hits": {
+          "did": 84,
+          "event": 75,
+          "rd": 75,
+          "iv": 240,
+          "rct": 86,
+          "ml": 25
+        }
+      },
+      {
+        "year": 2016,
+        "total": 1159,
+        "sources": 1,
+        "hits": {
+          "did": 117,
+          "event": 84,
+          "rd": 96,
+          "iv": 228,
+          "rct": 79,
+          "ml": 40
+        }
+      },
+      {
+        "year": 2017,
+        "total": 1161,
+        "sources": 1,
+        "hits": {
+          "did": 111,
+          "event": 121,
+          "rd": 86,
+          "iv": 248,
+          "rct": 81,
+          "ml": 53
+        }
+      },
+      {
+        "year": 2018,
+        "total": 1259,
+        "sources": 1,
+        "hits": {
+          "did": 132,
+          "event": 146,
+          "rd": 97,
+          "iv": 279,
+          "rct": 101,
+          "ml": 105
+        }
+      },
+      {
+        "year": 2019,
+        "total": 1179,
+        "sources": 1,
+        "hits": {
+          "did": 144,
+          "event": 155,
+          "rd": 99,
+          "iv": 235,
+          "rct": 120,
+          "ml": 129
+        }
+      },
+      {
+        "year": 2020,
+        "total": 1686,
+        "sources": 1,
+        "hits": {
+          "did": 186,
+          "event": 250,
+          "rd": 120,
+          "iv": 288,
+          "rct": 167,
+          "ml": 158
+        }
+      },
+      {
+        "year": 2021,
+        "total": 1319,
+        "sources": 1,
+        "hits": {
+          "did": 155,
+          "event": 218,
+          "rd": 98,
+          "iv": 269,
+          "rct": 110,
+          "ml": 170
+        }
+      },
+      {
+        "year": 2022,
+        "total": 1195,
+        "sources": 1,
+        "hits": {
+          "did": 185,
+          "event": 211,
+          "rd": 112,
+          "iv": 263,
+          "rct": 125,
+          "ml": 159
+        }
+      },
+      {
+        "year": 2023,
+        "total": 1191,
+        "sources": 1,
+        "hits": {
+          "did": 218,
+          "event": 215,
+          "rd": 106,
+          "iv": 259,
+          "rct": 138,
+          "ml": 180
+        }
+      },
+      {
+        "year": 2024,
+        "total": 1325,
+        "sources": 1,
+        "hits": {
+          "did": 244,
+          "event": 274,
+          "rd": 95,
+          "iv": 271,
+          "rct": 158,
+          "ml": 233
+        }
+      }
+    ],
+    "econ": [
+      {
+        "year": 2010,
+        "total": 51,
+        "sources": 2,
+        "hits": {
+          "did": 7,
+          "event": 1,
+          "rd": 4,
+          "iv": 12,
+          "rct": 0,
+          "ml": 0
+        }
+      },
+      {
+        "year": 2011,
+        "total": 345,
+        "sources": 8,
+        "hits": {
+          "did": 37,
+          "event": 7,
+          "rd": 22,
+          "iv": 67,
+          "rct": 3,
+          "ml": 1
+        }
+      },
+      {
+        "year": 2012,
+        "total": 385,
+        "sources": 7,
+        "hits": {
+          "did": 35,
+          "event": 17,
+          "rd": 15,
+          "iv": 74,
+          "rct": 4,
+          "ml": 0
+        }
+      },
+      {
+        "year": 2013,
+        "total": 384,
+        "sources": 7,
+        "hits": {
+          "did": 49,
+          "event": 16,
+          "rd": 27,
+          "iv": 89,
+          "rct": 8,
+          "ml": 0
+        }
+      },
+      {
+        "year": 2014,
+        "total": 376,
+        "sources": 7,
+        "hits": {
+          "did": 51,
+          "event": 23,
+          "rd": 31,
+          "iv": 75,
+          "rct": 13,
+          "ml": 3
+        }
+      },
+      {
+        "year": 2015,
+        "total": 491,
+        "sources": 8,
+        "hits": {
+          "did": 53,
+          "event": 16,
+          "rd": 34,
+          "iv": 80,
+          "rct": 20,
+          "ml": 2
+        }
+      },
+      {
+        "year": 2016,
+        "total": 480,
+        "sources": 8,
+        "hits": {
+          "did": 60,
+          "event": 24,
+          "rd": 32,
+          "iv": 85,
+          "rct": 16,
+          "ml": 5
+        }
+      },
+      {
+        "year": 2017,
+        "total": 502,
+        "sources": 8,
+        "hits": {
+          "did": 61,
+          "event": 29,
+          "rd": 35,
+          "iv": 89,
+          "rct": 21,
+          "ml": 11
+        }
+      },
+      {
+        "year": 2018,
+        "total": 496,
+        "sources": 8,
+        "hits": {
+          "did": 71,
+          "event": 49,
+          "rd": 31,
+          "iv": 97,
+          "rct": 26,
+          "ml": 9
+        }
+      },
+      {
+        "year": 2019,
+        "total": 513,
+        "sources": 8,
+        "hits": {
+          "did": 84,
+          "event": 50,
+          "rd": 31,
+          "iv": 96,
+          "rct": 41,
+          "ml": 27
+        }
+      },
+      {
+        "year": 2020,
+        "total": 563,
+        "sources": 8,
+        "hits": {
+          "did": 86,
+          "event": 60,
+          "rd": 38,
+          "iv": 104,
+          "rct": 33,
+          "ml": 39
+        }
+      },
+      {
+        "year": 2021,
+        "total": 568,
+        "sources": 8,
+        "hits": {
+          "did": 92,
+          "event": 69,
+          "rd": 39,
+          "iv": 117,
+          "rct": 37,
+          "ml": 54
+        }
+      },
+      {
+        "year": 2022,
+        "total": 644,
+        "sources": 8,
+        "hits": {
+          "did": 100,
+          "event": 69,
+          "rd": 55,
+          "iv": 130,
+          "rct": 45,
+          "ml": 66
+        }
+      },
+      {
+        "year": 2023,
+        "total": 583,
+        "sources": 8,
+        "hits": {
+          "did": 114,
+          "event": 99,
+          "rd": 44,
+          "iv": 117,
+          "rct": 37,
+          "ml": 59
+        }
+      },
+      {
+        "year": 2024,
+        "total": 560,
+        "sources": 8,
+        "hits": {
+          "did": 133,
+          "event": 113,
+          "rd": 54,
+          "iv": 113,
+          "rct": 44,
+          "ml": 64
+        }
+      }
+    ],
+    "econometrics": [
+      {
+        "year": 2010,
+        "total": 95,
+        "sources": 1,
+        "hits": {
+          "did": 0,
+          "event": 0,
+          "rd": 1,
+          "iv": 19,
+          "rct": 0,
+          "ml": 1
+        }
+      },
+      {
+        "year": 2011,
+        "total": 119,
+        "sources": 1,
+        "hits": {
+          "did": 0,
+          "event": 0,
+          "rd": 2,
+          "iv": 43,
+          "rct": 0,
+          "ml": 4
+        }
+      },
+      {
+        "year": 2012,
+        "total": 105,
+        "sources": 1,
+        "hits": {
+          "did": 0,
+          "event": 3,
+          "rd": 2,
+          "iv": 31,
+          "rct": 0,
+          "ml": 5
+        }
+      },
+      {
+        "year": 2013,
+        "total": 105,
+        "sources": 1,
+        "hits": {
+          "did": 1,
+          "event": 0,
+          "rd": 2,
+          "iv": 20,
+          "rct": 0,
+          "ml": 6
+        }
+      },
+      {
+        "year": 2014,
+        "total": 104,
+        "sources": 1,
+        "hits": {
+          "did": 2,
+          "event": 1,
+          "rd": 2,
+          "iv": 36,
+          "rct": 0,
+          "ml": 4
+        }
+      },
+      {
+        "year": 2015,
+        "total": 157,
+        "sources": 1,
+        "hits": {
+          "did": 1,
+          "event": 1,
+          "rd": 2,
+          "iv": 53,
+          "rct": 0,
+          "ml": 24
+        }
+      },
+      {
+        "year": 2016,
+        "total": 99,
+        "sources": 1,
+        "hits": {
+          "did": 2,
+          "event": 0,
+          "rd": 0,
+          "iv": 21,
+          "rct": 0,
+          "ml": 16
+        }
+      },
+      {
+        "year": 2017,
+        "total": 93,
+        "sources": 1,
+        "hits": {
+          "did": 1,
+          "event": 1,
+          "rd": 3,
+          "iv": 42,
+          "rct": 0,
+          "ml": 8
+        }
+      },
+      {
+        "year": 2018,
+        "total": 113,
+        "sources": 1,
+        "hits": {
+          "did": 3,
+          "event": 1,
+          "rd": 4,
+          "iv": 35,
+          "rct": 4,
+          "ml": 25
+        }
+      },
+      {
+        "year": 2019,
+        "total": 124,
+        "sources": 1,
+        "hits": {
+          "did": 6,
+          "event": 1,
+          "rd": 4,
+          "iv": 33,
+          "rct": 0,
+          "ml": 21
+        }
+      },
+      {
+        "year": 2020,
+        "total": 211,
+        "sources": 1,
+        "hits": {
+          "did": 9,
+          "event": 5,
+          "rd": 7,
+          "iv": 61,
+          "rct": 3,
+          "ml": 52
+        }
+      },
+      {
+        "year": 2021,
+        "total": 124,
+        "sources": 1,
+        "hits": {
+          "did": 5,
+          "event": 2,
+          "rd": 3,
+          "iv": 37,
+          "rct": 6,
+          "ml": 33
+        }
+      },
+      {
+        "year": 2022,
+        "total": 107,
+        "sources": 1,
+        "hits": {
+          "did": 11,
+          "event": 4,
+          "rd": 1,
+          "iv": 29,
+          "rct": 3,
+          "ml": 27
+        }
+      },
+      {
+        "year": 2023,
+        "total": 146,
+        "sources": 1,
+        "hits": {
+          "did": 9,
+          "event": 5,
+          "rd": 1,
+          "iv": 51,
+          "rct": 3,
+          "ml": 40
+        }
+      },
+      {
+        "year": 2024,
+        "total": 140,
+        "sources": 1,
+        "hits": {
+          "did": 12,
+          "event": 4,
+          "rd": 10,
+          "iv": 48,
+          "rct": 8,
+          "ml": 40
+        }
+      }
+    ],
+    "finance": [
+      {
+        "year": 2010,
+        "total": 255,
+        "sources": 3,
+        "hits": {
+          "did": 20,
+          "event": 33,
+          "rd": 2,
+          "iv": 41,
+          "rct": 0,
+          "ml": 1
+        }
+      },
+      {
+        "year": 2011,
+        "total": 222,
+        "sources": 2,
+        "hits": {
+          "did": 17,
+          "event": 25,
+          "rd": 2,
+          "iv": 43,
+          "rct": 0,
+          "ml": 2
+        }
+      },
+      {
+        "year": 2012,
+        "total": 373,
+        "sources": 3,
+        "hits": {
+          "did": 28,
+          "event": 31,
+          "rd": 5,
+          "iv": 45,
+          "rct": 1,
+          "ml": 1
+        }
+      },
+      {
+        "year": 2013,
+        "total": 393,
+        "sources": 3,
+        "hits": {
+          "did": 47,
+          "event": 33,
+          "rd": 5,
+          "iv": 60,
+          "rct": 1,
+          "ml": 4
+        }
+      },
+      {
+        "year": 2014,
+        "total": 357,
+        "sources": 3,
+        "hits": {
+          "did": 41,
+          "event": 24,
+          "rd": 9,
+          "iv": 40,
+          "rct": 0,
+          "ml": 0
+        }
+      },
+      {
+        "year": 2015,
+        "total": 349,
+        "sources": 3,
+        "hits": {
+          "did": 34,
+          "event": 37,
+          "rd": 12,
+          "iv": 45,
+          "rct": 0,
+          "ml": 1
+        }
+      },
+      {
+        "year": 2016,
+        "total": 359,
+        "sources": 3,
+        "hits": {
+          "did": 55,
+          "event": 23,
+          "rd": 22,
+          "iv": 52,
+          "rct": 1,
+          "ml": 1
+        }
+      },
+      {
+        "year": 2017,
+        "total": 349,
+        "sources": 3,
+        "hits": {
+          "did": 74,
+          "event": 28,
+          "rd": 18,
+          "iv": 56,
+          "rct": 1,
+          "ml": 5
+        }
+      },
+      {
+        "year": 2018,
+        "total": 402,
+        "sources": 3,
+        "hits": {
+          "did": 67,
+          "event": 44,
+          "rd": 14,
+          "iv": 50,
+          "rct": 0,
+          "ml": 14
+        }
+      },
+      {
+        "year": 2019,
+        "total": 384,
+        "sources": 3,
+        "hits": {
+          "did": 68,
+          "event": 34,
+          "rd": 11,
+          "iv": 56,
+          "rct": 3,
+          "ml": 21
+        }
+      },
+      {
+        "year": 2020,
+        "total": 392,
+        "sources": 3,
+        "hits": {
+          "did": 70,
+          "event": 36,
+          "rd": 12,
+          "iv": 62,
+          "rct": 4,
+          "ml": 22
+        }
+      },
+      {
+        "year": 2021,
+        "total": 504,
+        "sources": 3,
+        "hits": {
+          "did": 95,
+          "event": 47,
+          "rd": 26,
+          "iv": 83,
+          "rct": 5,
+          "ml": 38
+        }
+      },
+      {
+        "year": 2022,
+        "total": 278,
+        "sources": 3,
+        "hits": {
+          "did": 44,
+          "event": 28,
+          "rd": 14,
+          "iv": 45,
+          "rct": 2,
+          "ml": 24
+        }
+      },
+      {
+        "year": 2023,
+        "total": 287,
+        "sources": 3,
+        "hits": {
+          "did": 56,
+          "event": 46,
+          "rd": 8,
+          "iv": 37,
+          "rct": 4,
+          "ml": 38
+        }
+      },
+      {
+        "year": 2024,
+        "total": 318,
+        "sources": 3,
+        "hits": {
+          "did": 49,
+          "event": 46,
+          "rd": 15,
+          "iv": 48,
+          "rct": 5,
+          "ml": 35
+        }
+      }
+    ]
+  }
+}
