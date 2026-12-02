@@ -17,7 +17,7 @@ source_url: "https://mp.weixin.qq.com/s/AL8C0HDhtgxd5KRHKxSPkA"
 
 ****©芾椿YA****
 
-最近刚更新了StataNow（也称为 Stata18.5），主要是提前上线了一些 Stata19 的新功能，原本是以为旧版Stata中安装的外部命令需要重新安装，不过目前来看，之前安装的外部命令还是可以直接使用的，也就不需要我再麻烦地安装julia和`reghdfejl`命令了，感兴趣的朋友可以看之前这篇文章——[使用julia实现更快的高维固定效应回归](https://mp.weixin.qq.com/s?__biz=Mzg4MDc1ODY1MQ==&mid=2247484036&idx=1&sn=d01cc4bd55a1f7ce970e09a97f91edce&scene=21#wechat_redirect)。
+最近刚更新了StataNow（也称为 Stata18.5），主要是提前上线了一些 Stata19 的新功能，原本是以为旧版Stata中安装的外部命令需要重新安装，不过目前来看，之前安装的外部命令还是可以直接使用的，也就不需要我再麻烦地安装julia和`reghdfejl`命令了，感兴趣的朋友可以看之前这篇文章——[使用julia实现更快的高维固定效应回归](https://methods.sencium.org/article/2024-02-07-julia-reghdfejl)。
 
 目前来看StataNow最有用的功能或许是更新了高维固定效应（HDFE），现在的内部命令`areg`、`xtreg`添加了`absorb`选项，可以吸收多个固定效应。最近又试了一下`reghdfe`和`reghdfejl`在处理大样本时的估计速度，偶然发现`areg`、`xtreg`的速度也还是挺快的。
 
