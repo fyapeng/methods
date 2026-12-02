@@ -994,5 +994,3 @@ Sala-I-Martin, Xavier. 1997. “I Just Ran Two Million Regressions.” _American
 Vaswani, Ashish, et al. 2017. “Attention Is All You Need.” _Advances in Neural Information Processing Systems_, 30.
 
 Vafa, Keyon, Ashesh Rambachan, and Sendhil Mullainathan. 2024. “Do Large Language Models Perform the Way People Expect?” Working paper.
-
-![](/article-assets/wx-ae4980155629.png)

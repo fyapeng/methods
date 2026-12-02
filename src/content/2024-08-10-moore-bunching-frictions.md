@@ -49,7 +49,7 @@ source_url: "https://mp.weixin.qq.com/s/bwuXFyrb7XnItENBOES1HA"
 
 对于任何给定的多项式参数化，以及误差的标准差 $\sigma$ ，我们可以模拟出在对数收入 $\operatorname{log}⁡(z_{i})$ 处观察到的累积分布函数（CDF）：
 
-注意，对于任何 $\operatorname{log}⁡(z_{i})$ 的值， 的值是使用标准正态分布的 $S$ 次抽样来数值模拟的。第 $s$ 次抽样对于观察 $i$ 表示为 $\epsilon_{i,s}$ 。让 $\tilde{H}_{z}^{Emp}(\cdot)$ 是应税收入的经验累积分布函数,使用在kink点附近的样本 $N(z^{∗})$ ，通过约束最小化模拟最小二乘法来估计这些多项式的系数（ $\beta,\alpha$ ），以及误差的标准差 $\sigma$ ：
+注意，对于任何 $\operatorname{log}⁡(z_{i})$ 的值， 的值是使用标准正态分布的 $S$ 次抽样来数值模拟的。第 $s$ 次抽样对于观察 $i$ 表示为 $\epsilon_{i,s}$ 。让 $\tilde{H}_{z}^{\text{Emp}}(\cdot)$ 是应税收入的经验累积分布函数,使用在kink点附近的样本 $N(z^{∗})$ ，通过约束最小化模拟最小二乘法来估计这些多项式的系数（ $\beta,\alpha$ ），以及误差的标准差 $\sigma$ ：
 
 受到以下约束：
 
@@ -62,8 +62,3 @@ source_url: "https://mp.weixin.qq.com/s/bwuXFyrb7XnItENBOES1HA"
 -   _**Adjustment Costs, Firm Responses, and Micro vs. Macro Labor Supply Elasticities: Evidence from Danish Tax Records.**_ Chetty, Raj, John N. Friedman, Tore Olsen and Luigi Pistaferri. 2011. _Quarterly Journal of Economics_ 126(2):749-804.
     
 -   _**Do Taxpayers Bunch at Kink Points?**_ Saez, Emmanuel. 2010. _American Economic Journal: Economic Policy_, 2 (3): 180-212.
-    
-
-  
-
-![](/article-assets/wx-5da8920610dc.gif)

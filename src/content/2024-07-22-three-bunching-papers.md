@@ -87,8 +87,4 @@ Abstract: I present a new method for evaluating proposed reforms of progressive 
 > -   Marinho Bertanha, Andrew H. McCallum and Nathan Seegert. 2023 "Better Bunching, Nicer Notching." Journal of Econometrics 237(2):105512.
 >     
 > -   张航、范子英，2019：《群聚分析法：原理、争议及应用前景》，《数量经济技术经济研究》第9期。
->     
-
-  
-
-![](/article-assets/wx-5da8920610dc.gif)
+>
