@@ -39,17 +39,17 @@ DID 的第一步不是选择控制变量，而是说明“处理”在潜在结�
 
 先考虑平衡或非平衡面板。单位为  $i=1,\dots,N$ ，时期为  $t=1,\dots,T$ 。令首次处理时间为：
 
-$$G_{i}\in G\cup{\in fty},$$
+$$G_{i}\in G\cup{\infty},$$
 
-其中  $G_{i}=\in fty$  表示样本期内从未处理。吸收型处理状态为：
+其中  $G_{i}=\infty$  表示样本期内从未处理。吸收型处理状态为：
 
 $$D_{it}=1{t\ge G_{i}}.$$
 
 与仅写  $Y_{it}(0)$  和  $Y_{it}(1)$  相比，更严格的潜在结果应按采用时间索引：
 
-$$Y_{it}(g), g\in G\cup{\in fty}.$$
+$$Y_{it}(g), g\in G\cup{\infty}.$$
 
-$Y_{it}(g)$  表示单位  $i$  若从时期  $g$  开始接受处理时在  $t$  的结果； $Y_{it}(\in fty)$  表示其始终未处理的结果。观测结果满足一致性：
+$Y_{it}(g)$  表示单位  $i$  若从时期  $g$  开始接受处理时在  $t$  的结果； $Y_{it}(\infty)$  表示其始终未处理的结果。观测结果满足一致性：
 
 $$Y_{it}=Y_{it}(G_{i}).$$
 
@@ -57,11 +57,11 @@ $$Y_{it}=Y_{it}(G_{i}).$$
 
 **定义 1（处理批次—时期平均处理效应）。** 对首次处理时间为  $g$  的处理批次，在评价期  $t\ge g$ ，定义：
 
-$$\tau_{g,t}=ATT(g,t)=E [Y_{it}(g)-Y_{it}(\in fty) \mid G_{i}=g], t\ge g.$$
+$$\tau_{g,t}=ATT(g,t)=E [Y_{it}(g)-Y_{it}(\infty) \mid G_{i}=g], t\ge g.$$
 
 用相对处理时间  $\ell=t-g$  表示：
 
-$$\tau_{g,\ell}=E [Y_{i,g+\ell}(g)-Y_{i,g+\ell}(\in fty) \mid G_{i}=g].$$
+$$\tau_{g,\ell}=E [Y_{i,g+\ell}(g)-Y_{i,g+\ell}(\infty) \mid G_{i}=g].$$
 
 因此“处理效应异质”不是误差项中的附带现象，而是参数向量本身：
 
@@ -99,11 +99,11 @@ $$Y_{it}(\bar{d}_{i,t},\bar{e}_{i,t}),$$
 
 **无预期效应。** 最强形式为：
 
-$$Y_{it}(g)=Y_{it}(\in fty), t<g.$$
+$$Y_{it}(g)=Y_{it}(\infty), t<g.$$
 
 若允许提前  $A$  期反应，应改为：
 
-$$Y_{it}(g)=Y_{it}(\in fty), t<g-A.$$
+$$Y_{it}(g)=Y_{it}(\infty), t<g-A.$$
 
 公告日、立法日、实施日和执法日不一致时， $G_{i}$  的定义本身就是识别假设的一部分。
 
@@ -115,7 +115,7 @@ $$Y_{it}(g)=Y_{it}(\in fty), t<g-A.$$
 
 $$\theta(a)=a^{'}\tau \tau=\sum_{(g,t)\in A}a_{g,t}\tau_{g,t}.$$
 
-若  $a_{g,t}\ge 0$  且  $\sum a_{g,t}=1$ ， $\theta(a)$  是局部 ATT 的凸组合。若参数本身是两个政策状态、两个剂量或两个时间区间的对比， $a$  也可以包含负元素；关键是这些符号由研究问题显式决定，而不是由回归残差化过程隐式产生。
+若  $a_{g,t}\ge0$  且  $\sum a_{g,t}=1$ ， $\theta(a)$  是局部 ATT 的凸组合。若参数本身是两个政策状态、两个剂量或两个时间区间的对比， $a$  也可以包含负元素；关键是这些符号由研究问题显式决定，而不是由回归残差化过程隐式产生。
 
 ### 日历时间、处理批次与相对处理时间聚合
 
@@ -202,7 +202,7 @@ $$C_{g,t,i}=1{G_{i}\in C_{g,t}}$$
 
 表示可用控制组。常见选择为：
 
--   • 从未处理组： $C_{g,t}={\in fty}$ ；
+-   • 从未处理组： $C_{g,t}={\infty}$ ；
     
 -   • 尚未处理组： $C_{g,t}={c:c>t}$ ；
     
@@ -221,7 +221,7 @@ $$C_{g,t,i}=1{G_{i}\in C_{g,t}}$$
 
 **假设 1（相对于给定控制组的 group–time 平行趋势）。** 以  $g-1$  为基期，要求：
 
-$$E [Y_{it}(\in fty)-Y_{i,g-1}(\in fty) \mid G_{i}=g]=E [Y_{it}(\in fty)-Y_{i,g-1}(\in fty) \mid C_{g,t,i}=1].$$
+$$E [Y_{it}(\infty)-Y_{i,g-1}(\infty) \mid G_{i}=g]=E [Y_{it}(\infty)-Y_{i,g-1}(\infty) \mid C_{g,t,i}=1].$$
 
 **命题 1（局部 DID 的识别）。** 在一致性、无干扰、无预期效应和假设 1 下，有：
 
@@ -231,13 +231,13 @@ $$\tau_{g,t}=E[\Delta_{g-1,t}Y_{i} \mid G_{i}=g]-E[\Delta_{g-1,t}Y_{i} \mid C_{g
 
 $$\Delta_{s,t}Y_{i}=Y_{it}-Y_{is}.$$
 
-该条件只限制未处理潜在结果  $Y(\in fty)$ ，不要求处理效应跨处理批次或时间相同。
+该条件只限制未处理潜在结果  $Y(\infty)$ ，不要求处理效应跨处理批次或时间相同。
 
 **条件平行趋势与共同支持。**
 
 令  $X_{i}$  为处理前协变量或允许进入识别条件的协变量历史。条件平行趋势为：
 
-$$E[\Delta_{g-1,t}Y_{i}(\in fty) \mid G_{i}=g,X_{i}=x]=E[\Delta_{g-1,t}Y_{i}(\in fty) \mid C_{g,t,i}=1,X_{i}=x].$$
+$$E[\Delta_{g-1,t}Y_{i}(\infty) \mid G_{i}=g,X_{i}=x]=E[\Delta_{g-1,t}Y_{i}(\infty) \mid C_{g,t,i}=1,X_{i}=x].$$
 
 它必须与重叠条件同时使用。令在局部样本  $Q_{g,t,i}=1{G_{i}=g}+C_{g,t,i}$  中：
 
@@ -245,7 +245,7 @@ $$p_{g,t}(x)=P(G_{i}=g \mid X_{i}=x,Q_{g,t,i}=1).$$
 
 需要存在  $\epsilon>0$  使：
 
-$$\epsilon\le p_{g,t}(X_{i})\le 1-\epsilon$$
+$$\epsilon\le p_{g,t}(X_{i})\le1-\epsilon$$
 
 在目标处理总体的支持上成立。没有共同支持时，回归调整只能依靠函数形式外推，现代 DID 估计器也不能非参数地恢复缺失反事实。
 
@@ -295,7 +295,7 @@ $$m_{a,r}(x)=E[Y \mid A=a,R=r,X=x].$$
 
 若目标是处理后实际处理总体  ${A=1,R=1}$  的 ATT，在条件平行趋势、无预期效应和给定  $X$  的跨期均值可运输条件下，可以写成：
 
-$$\tau^{post}=\in t[m_{1,1}(x)-m_{1,0}(x)-m_{0,1}(x)+m_{0,0}(x)] dF_{X \mid A=1,R=1}(x).$$
+$$\tau^{post}=\int[m_{1,1}(x)-m_{1,0}(x)-m_{0,1}(x)+m_{0,0}(x)] dF_{X \mid A=1,R=1}(x).$$
 
 该表达式揭示重复截面与面板的区别：四个组—时期单元的条件均值必须被运输到同一个目标协变量分布。若处理组或控制组的样本构成随时间变化，直接比较四个无条件均值会把构成变化误认为结果变化。
 
@@ -374,7 +374,7 @@ $$y=m_{0}+d⊙\tau+\varepsilon,$$
 
 其中  $m_{0}$  是未处理潜在结果的条件均值向量， $\tau$  是每个观察对应的处理效应， $⊙$  表示逐元素乘积。则总体线性投影系数为：
 
-$$\beta^{TWFE}=\frac{d^{'}WM_{W}^{X}m_{0}}{d^{'}WM_{W}^{X}d}_{}_{B_{0}}+\frac{d^{'}WM_{W}^{X}(d⊙\tau)}{d^{'}WM_{W}^{X}d}.$$
+$$\beta^{TWFE}=\frac{d^{'}WM_{W}^{X}m_{0}}{d^{'}WM_{W}^{X}d}_{B_{0}}+\frac{d^{'}WM_{W}^{X}(d⊙\tau)}{d^{'}WM_{W}^{X}d}.$$
 
 若未处理结果均值属于控制变量张成的空间，即：
 
@@ -442,7 +442,7 @@ $$\begin{aligned}\beta^{TWFE}= & 0.30\tau_{1,2}+0.10\tau_{1,3}-0.10\tau_{1,4} \\
 
 标准吸收型二元交错处理设计中的 Goodman–Bacon 分解将 TWFE 写成多个 2×2 DID 的加权平均：
 
-$$\beta^{TWFE}=\sum_{k}\lambda_{k}DID_{k}, \lambda_{k}\ge 0, \sum_{k}\lambda_{k}=1.$$
+$$\beta^{TWFE}=\sum_{k}\lambda_{k}DID_{k}, \lambda_{k}\ge0, \sum_{k}\lambda_{k}=1.$$
 
 这些  $\lambda_{k}$  是 2×2 比较的权重。在标准分解中它们可以非负，但某个  $DID_{k}$  自身可能包含其他时期处理效应的负项。上一节的  $\omega_{g,t}$  则是将所有 2×2 比较完全展开后，最终落到处理单元效应上的权重，可以为负。
 
@@ -531,7 +531,7 @@ $$E[y]=X\gamma+H\tau \tau.$$
 
 剔除  $X$  后，事件研究回归的系数向量为：
 
-$$\mu \mu^{TWFE}=(Z^{'}WM_{W}^{X}Z)^{-1}Z^{'}WM_{W}^{X}m_{0}_{}_{b b_{0}}+(Z^{'}WM_{W}^{X}Z)^{-1}Z^{'}WM_{W}^{X}H_{}_{A}\tau \tau.$$
+$$\mu \mu^{TWFE}=(Z^{'}WM_{W}^{X}Z)^{-1}Z^{'}WM_{W}^{X}m_{0}_{b b_{0}}+(Z^{'}WM_{W}^{X}Z)^{-1}Z^{'}WM_{W}^{X}H_{A}\tau \tau.$$
 
 其中  $A$  是污染矩阵。理想情况下，第  $\ell$  行只在真实相对时期也等于  $\ell$  的列上有非零元素，并形成研究者声明的处理批次权重。传统 TWFE 中， $A$  的第  $\ell$  行一般会在其他相对时期  $\ell^{'}\neq\ell$  上产生载荷：
 
@@ -690,7 +690,7 @@ $$\beta_{1}=\frac{r_{'}^{1}Wm_{0}}{r_{'}^{1}WD^{(1)}}+\frac{r_{'}^{1}W(D^{(1)}�
 
 由于  $r_{'}^{1}WD^{(2)}=0$ ，第二政策的**常数效应**会被剔除；但一般有：
 
-$$r_{'}^{1}W(D^{(2)}⊙\tau^{(2)})\neq 0$$
+$$r_{'}^{1}W(D^{(2)}⊙\tau^{(2)})\neq0$$
 
 当  $\tau^{(2)}$  随组和时间变化时，主政策系数受到第二政策效应污染。这解释了为什么“把并行政策放进回归”并不必然解决遗漏变量问题，甚至在某些设计中删除一个异质处理变量可能减少总体偏差。
 
@@ -781,9 +781,9 @@ $$\beta^{TWFE}=\frac{\operatorname{Cov}(D_{i},\Delta Y_{i})}{\operatorname{Var}(
 
 $$m(d)=E[\Delta Y_{i} \mid D_{i}=d].$$
 
-若  $D\ge 0$ 、支持为  $[0,\bar{d}]$ ，且  $m$  绝对连续，则：
+若  $D\ge0$ 、支持为  $[0,\bar{d}]$ ，且  $m$  绝对连续，则：
 
-$$\beta^{TWFE}=\in t_{\bar{d}}^{0}w(u)m^{'}(u) du,$$
+$$\beta^{TWFE}=\int_{\bar{d}}^{0}w(u)m^{'}(u) du,$$
 
 其中：
 
@@ -791,7 +791,7 @@ $$w(u)=\frac{E[(D_{i}-E[D_{i}])1{D_{i}\ge u}]}{\operatorname{Var}(D_{i})}.$$
 
 该权重满足：
 
-$$w(u)\ge 0, \in t_{\bar{d}}^{0}w(u) du=1.$$
+$$w(u)\ge0, \int_{\bar{d}}^{0}w(u) du=1.$$
 
 在普通平行趋势下：
 
@@ -799,7 +799,7 @@ $$m^{'}(u)=ACR(u \mid u)+S(u),$$
 
 因此：
 
-$$\beta^{TWFE}=\in t_{\bar{d}}^{0}w(u)ACR(u \mid u) du+\in t_{\bar{d}}^{0}w(u)S(u) du.$$
+$$\beta^{TWFE}=\int_{\bar{d}}^{0}w(u)ACR(u \mid u) du+\int_{\bar{d}}^{0}w(u)S(u) du.$$
 
 这给出一个重要结论：**连续处理 TWFE 即使拥有完全非负且积分为 1 的权重，也可能因剂量选择项而没有纯粹的因果斜率解释。**
 
@@ -875,11 +875,11 @@ $$Y_{it}=\alpha_{i}+\lambda_{t}+\sum_{g\in G}\sum_{\ell\neq-1}\delta_{g,\ell}1{G
 
 BJS 先仅使用未处理观测估计未处理结果模型，例如：
 
-$$Y_{it}(\in fty)=\alpha_{i}+\lambda_{t}+X_{'}^{it}\gamma+u_{it},$$
+$$Y_{it}(\infty)=\alpha_{i}+\lambda_{t}+X_{'}^{it}\gamma+u_{it},$$
 
 再对已处理观测构造：
 
-$$\overset{ˆ}{\tau}_{it}=Y_{it}-\overset{ˆ}{Y}_{it}(\in fty).$$
+$$\overset{ˆ}{\tau}_{it}=Y_{it}-\overset{ˆ}{Y}_{it}(\infty).$$
 
 最后对  $\overset{ˆ}{\tau}_{it}$  按目标权重聚合。它避免让已处理结果用于估计未处理趋势，并在其模型和正则条件下具有效率性质。必须强调：插补不是无模型方法；若未处理结果结构过度刚性，仍会产生  $m_{0}$  误设偏差。
 
@@ -891,7 +891,7 @@ $$\overset{ˆ}{\tau}_{it}=Y_{it}-\overset{ˆ}{Y}_{it}(\in fty).$$
 
 Wooldridge 证明 TWFE 与双向 Mundlak 合并最小二乘的代数等价，并给出扩展型 TWFE（ETWFE）。一个足够灵活的条件均值模型可以写成：
 
-$$\begin{aligned}E[Y_{it} \mid G_{i},X_{i}]= & \alpha_{t}+\eta_{G_{i}}+X_{'}^{i}\beta_{t} \\\\ & +\sum_{g<\in fty}\sum_{s\ge g}1{G_{i}=g}1{t=s}[\tau_{g,s}+(X_{i}-\mu_{g})^{'}\rho_{g,s}].\end{aligned}$$
+$$\begin{aligned}E[Y_{it} \mid G_{i},X_{i}]= & \alpha_{t}+\eta_{G_{i}}+X_{'}^{i}\beta_{t} \\\\ & +\sum_{g<\infty}\sum_{s\ge g}1{G_{i}=g}1{t=s}[\tau_{g,s}+(X_{i}-\mu_{g})^{'}\rho_{g,s}].\end{aligned}$$
 
 通过处理批次、时期、处理状态和协变量的充分交互，可以直接恢复处理批次—时期 ATT，并与一类插补估计器数值等价。因此应区分：
 
@@ -1043,7 +1043,7 @@ $$\Psi_{c}=\sum_{i\in c}\psi_{i},$$
 
 事件研究报告一组参数  ${\theta_{\ell}}_{\ell\in L}$ 。逐点 95% 区间不能保证整条曲线的联合覆盖率。应使用乘子自助法或其他方法构造：
 
-$$P(\theta_{\ell}\in[\overset{ˆ}{\theta}_{\ell}\pm c_{1-\alpha}\overset{ˆ}{\sigma}_{\ell}]\forall\ell\in L)\approx 1-\alpha.$$
+$$P(\theta_{\ell}\in[\overset{ˆ}{\theta}_{\ell}\pm c_{1-\alpha}\overset{ˆ}{\sigma}_{\ell}]\forall\ell\in L)\approx1-\alpha.$$
 
 窗口选择、端点合并、多个结果变量和多个权重方案还会产生额外的多重检验与选择后推断问题。
 
@@ -1231,7 +1231,7 @@ $$D_{t-1}\to X_{t}\to D_{t},Y_{t},$$
 
 例如：
 
-$$\tau_{g,t}=E[Y_{it}(g)-Y_{it}(\in fty) \mid G_{i}=g].$$
+$$\tau_{g,t}=E[Y_{it}(g)-Y_{it}(\infty) \mid G_{i}=g].$$
 
 连续处理则写明  $ATT(d \mid d)$ 、 $ACR(d \mid d)$  或路径对比，不使用含糊的“边际政策效应”。
 
@@ -1377,7 +1377,7 @@ $$W_{off}^{\ell}=\sum_{\ell^{'}\neq\ell}\sum_{g}|A_{\ell,(g,\ell^{'})}|;$$
 1.  3. **处理后对处理前的污染**，对  $\ell<0$ ：
     
 
-$$W_{post}^{\ell}=\sum_{\ell^{'}\ge 0}\sum_{g}|A_{\ell,(g,\ell^{'})}|;$$
+$$W_{post}^{\ell}=\sum_{\ell^{'}\ge0}\sum_{g}|A_{\ell,(g,\ell^{'})}|;$$
 
 1.  4. **目标期负权重总量**：
     

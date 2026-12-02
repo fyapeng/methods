@@ -431,7 +431,7 @@ $$Y=c^{'}D+bM+\varepsilon_{Y}.$$
 
 即使  $D$  来自随机实验， $M$  通常也不是随机分配的。只要存在某个未观察因素  $U$  同时影响  $M$  和  $Y$ ，就可能有
 
-$$\mathbb{E}[M\varepsilon_{Y} \mid D]\neq 0.$$
+$$\mathbb{E}[M\varepsilon_{Y} \mid D]\neq0.$$
 
 这时第二个方程里的  $b$  并不能简单解释成  $M$  对  $Y$  的因果效应。
 
@@ -541,7 +541,7 @@ $$\overset{ˆ}{\beta}\overset{}{\to}\beta_{0}.$$
 
 极大似然估计（Maximum Likelihood Estimate，MLE）也是同样的逻辑。若模型完整规定密度  $p(w;\theta)$ ，在模型正确设定时，
 
-$$\mathbb{E}_{\theta_{0}}[\operatorname{log}⁡p(W;\theta_{0})]-\mathbb{E}_{\theta_{0}}[\operatorname{log}⁡p(W;\theta)]=D_{\operatorname{KL}}(P_{\theta_{0}}‖P_{\theta})\ge 0.$$
+$$\mathbb{E}_{\theta_{0}}[\operatorname{log}⁡p(W;\theta_{0})]-\mathbb{E}_{\theta_{0}}[\operatorname{log}⁡p(W;\theta)]=D_{\operatorname{KL}}(P_{\theta_{0}}‖P_{\theta})\ge0.$$
 
 如果只有  $\theta_{0}$  能产生真实观测分布，那么它唯一最大化总体期望对数似然。
 
@@ -577,7 +577,7 @@ $$\sqrt{√}(\overset{ˆ}{\theta}-\theta_{0})\overset{}{\to}N(0,V).$$
 
 $$\overset{ˆ}{\beta}=\beta_{0}+B+O_{p}(n^{-1/2}),$$
 
-其中  $B\neq 0$ ，而标准误满足
+其中  $B\neq0$ ，而标准误满足
 
 $$SE(\overset{ˆ}{\beta})=\frac{s}{\sqrt{√}}.$$
 
@@ -737,7 +737,7 @@ $$Y=\tau D+\varepsilon, D⊥\varepsilon.$$
 
 $$R^{2}=\frac{\tau^{2}\operatorname{Var}(D)}{\tau^{2}\operatorname{Var}(D)+\operatorname{Var}(\varepsilon)}.$$
 
-固定一个非零的  $\tau$ ，只要结果中其他个体异质性足够大，即  $\operatorname{Var}(\varepsilon)\to\in fty$ ，就有  $R^{2}\to 0$ 。因果效应没有改变，随机化设计也没有变差。
+固定一个非零的  $\tau$ ，只要结果中其他个体异质性足够大，即  $\operatorname{Var}(\varepsilon)\to\infty$ ，就有  $R^{2}\to0$ 。因果效应没有改变，随机化设计也没有变差。
 
 因此，“这个变量能够解释多少结果方差”和“主动改变这个变量会产生多大因果效应”是不同问题。
 
