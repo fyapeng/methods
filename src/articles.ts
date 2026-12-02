@@ -42,7 +42,7 @@ const META: Array<{ slug: string; title: string; date: string; excerpt: string }
     "slug": "2026-07-10-heterogeneous-did-modern-view",
     "title": "理解异质性 DID：现代观点",
     "date": "2026-07-10",
-    "excerpt": "现代 DID 的任务，是先说明要估计什么，再说明哪些比较能够识别它，最后选择实现该参数的估计和推断方法。 为什么现代 DID 必须从估计对象开始 双重差分最熟悉的表达是 Y_{it}=alpha _{i}+lambda _{t}+beta D_{it}+varepsilon _{…"
+    "excerpt": "现代 DID 的任务，是先说明要估计什么，再说明哪些比较能够识别它，最后选择实现该参数的估计和推断方法。 为什么现代 DID 必须从估计对象开始 双重差分最熟悉的表达是 Y_{it}=alpha_{i}+lambda_{t}+beta D_{it}+varepsilon_{it}…"
   },
   {
     "slug": "2026-05-24-discrete-choice-robust-search",
