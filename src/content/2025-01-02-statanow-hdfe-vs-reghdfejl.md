@@ -4,7 +4,9 @@ date: "2025-01-02"
 target: "methods"
 themes: []
 source_url: "https://mp.weixin.qq.com/s/AL8C0HDhtgxd5KRHKxSPkA"
+summary: "实测对比 StataNow 原生高维固定效应命令与 reghdfe、Julia reghdfejl 在大规模面板回归中的速度与数值精度。"
 ---
+
 # 可以吸收高维固定效应的areg、xtreg能与reghdfe、reghdfejl匹敌吗？
 
 # ▌本文来源：芾椿YA微信公众号（ID：feichunya）  

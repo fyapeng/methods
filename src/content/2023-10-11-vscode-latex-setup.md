@@ -4,7 +4,9 @@ date: "2023-10-11"
 target: "methods"
 themes: []
 source_url: "https://mp.weixin.qq.com/s/j7dLliLlvB9YfkTkTYC3dg"
+summary: "记录在 VS Code 中配置高效 LaTeX 学术写作、双向定位与参考文献补全环境的实用方案。"
 ---
+
 # VS Code中LaTeX的环境配置
 
 ![](/article-assets/wx-09d84c99ee24.jpg)

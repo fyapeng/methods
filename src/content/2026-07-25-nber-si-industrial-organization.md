@@ -4,7 +4,9 @@ date: "2026-07-25"
 target: "methods"
 themes: []
 source_url: "https://mp.weixin.qq.com/s/wzxtfsIEvBSzsUrJ1pTelQ"
+summary: "总结 2026 年 NBER Summer Institute 产业组织专题前沿，聚焦平台定价、垂直整合、研发竞争与反垄断评估。"
 ---
+
 2026 年 NBER Summer Institute 的产业组织（Industrial Organization）专题于 7 月 23—24 日举行，共安排 11 篇论文。7 月 23 日为六篇产业组织专场报告；7 月 24 日上午安排药品市场与页岩油两篇报告；当日下午的三篇平台经济论文与“数字经济学与人工智能”专题联合举行。
 
 本文根据三场 NBER 官方 YouTube 回放的自动字幕整理。

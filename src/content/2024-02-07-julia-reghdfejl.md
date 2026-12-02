@@ -4,7 +4,9 @@ date: "2024-02-07"
 target: "methods"
 themes: []
 source_url: "https://mp.weixin.qq.com/s/AL8C0HDhtgxd5KRHKxSPkA"
+summary: "介绍基于 Julia 的超快高维面板固定效应回归工具 reghdfejl 的安装、语法与大样本实测体验。"
 ---
+
 # 可以吸收高维固定效应的areg、xtreg能与reghdfe、reghdfejl匹敌吗？
 
 # ▌本文来源：芾椿YA微信公众号（ID：feichunya）  

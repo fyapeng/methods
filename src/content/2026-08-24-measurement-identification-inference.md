@@ -4,7 +4,9 @@ date: "2026-08-24"
 target: "methods"
 themes: []
 source_url: "https://mp.weixin.qq.com/s/do8qKJa4I-233-f9sTTHFA"
+summary: "从一项《Science》观鸟研究争议出发，系统剖析实证研究中测度、识别、估计与推断四个层次的常见误区。"
 ---
+
 2026 年 8 月，Zhang 等人在 Science 发表 China’s Solar Expansion Policy Reduces Bird Diversity。论文使用 2014—2023 年中国县级面板数据，根据省、市、县三级政府发布的光伏政策文件构造光伏政策严格程度指数 PSI，同时利用公民科学观鸟记录计算县域鸟类 Shannon 多样性指数。作者希望回答的问题是：推动光伏扩张的政策是否降低了当地鸟类多样性。
 
 > Zhang, Huiming, Aixin Zhang, Kai Wu, Yinyin Cai, Shanjun Li, Shouyang Wang, Yueming (Lucy) Qiu, Shoujun Huang, and Thi Thuc Anh Phan. 2026. “China’s Solar Expansion Policy Reduces Bird Diversity.” Science 393 (6813): 831–836. DOI: 10.1126/science.aee0747.
@@ -263,7 +265,7 @@ Grass
 
  |
 
-完整规格中，PSI 的估计系数为  $-0.0125$ 。作者进一步换算，一个标准差的 PSI 增加对应 Shannon 指数约下降  $2.10%$ 。
+完整规格中，PSI 的估计系数为  $-0.0125$ 。作者进一步换算，一个标准差的 PSI 增加对应 Shannon 指数约下降  $2.10\%$ 。
 
 随后出现的评论文章 [《关于 Science 论文“中国光伏扩张政策降低鸟类多样性”提供的统计结果的关切》](https://mp.weixin.qq.com/s?__biz=Mzg4NTczMzAyNA==&mid=2247486788&idx=1&sn=a3493c92615bd40bdcda380f4d67daea&scene=21#wechat_redirect)从另一组统计量出发提出质疑：表中的  $R^{2}$  包含固定效应和其他协变量的拟合贡献，并不能理解成 PSI 单独的“解释率”；如果进一步计算组内拟合，PSI 带来的增量很小，而观鸟时长 Duration 对结果的拟合贡献大得多。评论还指出，PSI 与其余变量都处在回归方程右侧，将其中一个称为“核心变量”、其余称为“控制变量”，并不能改变它们在线性代数中的地位。
 
@@ -287,7 +289,7 @@ $$Y=X^{'}\beta+u$$
 
 即使完全不谈因果，回归系数也有严格的统计定义。在所有线性函数中寻找使总体平方预测误差最小的系数，
 
-$$\beta^{LP}=\operatorname{arg}⁡min_{b}\mathbb{E}[(Y-X^{'}b)^{2}].$$
+$$\beta^{LP}=\operatorname{arg}min_{b}\mathbb{E}[(Y-X^{'}b)^{2}].$$
 
 一阶条件为
 
@@ -469,7 +471,7 @@ $$P_{\theta_{1}}=P_{\theta_{2}},$$
 
 随机实验是最清楚的例子。若
 
-$$D⊥(Y(1),Y(0)),$$
+$$D\perp (Y(1),Y(0)),$$
 
 则
 
@@ -529,7 +531,7 @@ $$Y(d,z)=Y(d).$$
 
 OLS 可以写成
 
-$$\overset{ˆ}{\beta}=\operatorname{arg}⁡min_{\beta}\frac{1}{n}\sum_{i=1}^{n}(Y_{i}-X_{'}^{i}\beta)^{2}.$$
+$$\overset{^}{\beta}=\operatorname{arg}min_{\beta}\frac{1}{n}\sum_{i=1}^{n}(Y_{i}-X_{'}^{i}\beta)^{2}.$$
 
 它的总体对应物为
 
@@ -537,11 +539,11 @@ $$Q(\beta)=\mathbb{E}[(Y-X^{'}\beta)^{2}].$$
 
 如果样本目标函数一致逼近总体目标函数，而总体目标在  $\beta_{0}$  有唯一最小值，就可以得到
 
-$$\overset{ˆ}{\beta}\overset{}{\to}\beta_{0}.$$
+$$\overset{^}{\beta}\overset{}{\to}\beta_{0}.$$
 
 极大似然估计（Maximum Likelihood Estimate，MLE）也是同样的逻辑。若模型完整规定密度  $p(w;\theta)$ ，在模型正确设定时，
 
-$$\mathbb{E}_{\theta_{0}}[\operatorname{log}⁡p(W;\theta_{0})]-\mathbb{E}_{\theta_{0}}[\operatorname{log}⁡p(W;\theta)]=D_{\operatorname{KL}}(P_{\theta_{0}}‖P_{\theta})\ge0.$$
+$$\mathbb{E}_{\theta_{0}}[\operatorname{log}p(W;\theta_{0})]-\mathbb{E}_{\theta_{0}}[\operatorname{log}p(W;\theta)]=D_{\operatorname{KL}}(P_{\theta_{0}}\|P_{\theta})\ge0.$$
 
 如果只有  $\theta_{0}$  能产生真实观测分布，那么它唯一最大化总体期望对数似然。
 
@@ -569,21 +571,21 @@ $$Q_{n}(\theta)=g_{n}(\theta)^{'}W_{n}g_{n}(\theta),$$
 
 许多常规估计量都具有类似的渐近展开：
 
-$$\sqrt{√}(\overset{ˆ}{\theta}-\theta_{0})\overset{}{\to}N(0,V).$$
+$$\sqrt{\sqrt }(\overset{^}{\theta}-\theta_{0})\overset{}{\to}N(0,V).$$
 
 标准误估计的就是这类重复抽样波动。
 
 它并不回答估计量是不是围绕正确的科学参数波动。假设由于遗漏变量或识别失败，
 
-$$\overset{ˆ}{\beta}=\beta_{0}+B+O_{p}(n^{-1/2}),$$
+$$\overset{^}{\beta}=\beta_{0}+B+O_{p}(n^{-1/2}),$$
 
 其中  $B\neq0$ ，而标准误满足
 
-$$SE(\overset{ˆ}{\beta})=\frac{s}{\sqrt{√}}.$$
+$$SE(\overset{^}{\beta})=\frac{s}{\sqrt{\sqrt }}.$$
 
 检验  $H_{0}:\beta=\beta_{0}$  时，
 
-$$t=\frac{\overset{ˆ}{\beta}-\beta_{0}}{SE(\overset{ˆ}{\beta})}=\frac{\sqrt{√} B}{s}+O_{p}(1).$$
+$$t=\frac{\overset{^}{\beta}-\beta_{0}}{SE(\overset{^}{\beta})}=\frac{\sqrt{\sqrt } B}{s}+O_{p}(1).$$
 
 随着样本增加， $|t|$  反而趋于无穷。
 
@@ -631,13 +633,13 @@ $$Pr(H_{0} \mid ).$$
 
 条件方向已经反了。后一种概率需要先验分布和贝叶斯更新。
 
-因此， $p=0.03$  不意味着零假设只有  $3%$  的概率成立，也不意味着“结果只有  $3%$  的可能来自随机性”。
+因此， $p=0.03$  不意味着零假设只有  $3\%$  的概率成立，也不意味着“结果只有  $3\%$  的可能来自随机性”。
 
 ### 不显著不等于没有效应
 
 另一类常见错误来自“不拒绝零假设”。
 
-假设某项研究得到  $95%$  置信区间  $[-4,8]$ 。因为区间包含零，传统检验可能得到“不显著”。但这个区间同时允许相当大的负效应和正效应。数据没有能力区分零和许多实质上重要的效应，并不能据此宣称“没有作用”。
+假设某项研究得到  $95\%$  置信区间  $[-4,8]$ 。因为区间包含零，传统检验可能得到“不显著”。但这个区间同时允许相当大的负效应和正效应。数据没有能力区分零和许多实质上重要的效应，并不能据此宣称“没有作用”。
 
 所以要区分“没有发现效应的证据”和“得到了效应不存在或小到可以忽略的证据”。
 
@@ -647,7 +649,7 @@ $$|\theta|\ge\delta.$$
 
 这类问题更接近等效性检验，而不是普通的“ $p>0.05$ ”。
 
-频率学派置信区间本身也经常被错误解释。一个  $95%$  置信区间的  $95%$  指的是：如果无限重复抽样并每次按同一规则构造区间，约  $95%$  的区间会覆盖真实参数。得到一个具体区间以后，在纯频率框架里不能再说“真实参数有  $95%$  概率位于这个固定区间里”。
+频率学派置信区间本身也经常被错误解释。一个  $95\%$  置信区间的  $95\%$  指的是：如果无限重复抽样并每次按同一规则构造区间，约  $95\%$  的区间会覆盖真实参数。得到一个具体区间以后，在纯频率框架里不能再说“真实参数有  $95\%$  概率位于这个固定区间里”。
 
 实际研究不必在 Fisher、Neyman–Pearson 和 Bayes 之间选择一个学派宣誓效忠。更重要的是，使用哪种统计量，就要知道它支持哪一种概率陈述。
 
@@ -657,7 +659,7 @@ $$|\theta|\ge\delta.$$
 
 假设某个处理前趋势参数为  $\delta$ ，估计量近似满足
 
-$$\overset{ˆ}{\delta}\sim N(\delta,\sigma^{2}).$$
+$$\overset{^}{\delta}\sim N(\delta,\sigma^{2}).$$
 
 传统检验考察  $H_{0}:\delta=0$ 。如果标准误很大，即使真实的  $\delta$  已经足以让后续 DID 估计产生实质偏误，检验仍然可能很难拒绝零假设。此时检验功效
 
@@ -683,9 +685,9 @@ $$Pr_{\delta}(H_{0})$$
 
 从经典同方差标准误换成异方差稳健标准误，或者进一步使用聚类稳健标准误，主要改变的是
 
-$$\overset{ˆ}{\operatorname{Var}}(\overset{ˆ}{\beta}).$$
+$$\overset{^}{\operatorname{Var}}(\overset{^}{\beta}).$$
 
-只要点估计方法没有改变， $\overset{ˆ}{\beta}$  通常还是原来的那个系数。
+只要点估计方法没有改变， $\overset{^}{\beta}$  通常还是原来的那个系数。
 
 因此，稳健标准误可以放松某些方差结构或组内相关假设，却不会修复遗漏变量、处理内生性、测量误差、错误控制变量或者目标参数误设。
 
@@ -713,7 +715,7 @@ $$Y=\frac{\beta}{100}D^{∗}+u.$$
 
 $$\Delta Y=\beta\Delta D.$$
 
-Science 作者把 PSI 一个标准差的变化换算成约  $2.10%$  的 Shannon 指数下降，比直接比较 PSI 系数和 Duration 系数的绝对值合理得多。不过“一个标准差”仍只是尺度标准化，最终还需要问它对应怎样的现实政策变化，以及这样的 Shannon 指数变化是否具有重要生态意义。
+Science 作者把 PSI 一个标准差的变化换算成约  $2.10\%$  的 Shannon 指数下降，比直接比较 PSI 系数和 Duration 系数的绝对值合理得多。不过“一个标准差”仍只是尺度标准化，最终还需要问它对应怎样的现实政策变化，以及这样的 Shannon 指数变化是否具有重要生态意义。
 
 $R^{2}$  又是另一个概念。含截距的 OLS 中，
 
@@ -725,13 +727,13 @@ $$R^{2}=1-\frac{RSS}{TSS},$$
 
 真正需要区分的是总体  $R^{2}$  和组内  $R^{2}$ 。总体  $R^{2}$  可以大量来自县固定效应和年月固定效应；组内  $R^{2}$  则关注剔除这些固定效应以后剩余解释变量能够拟合多少组内变化。
 
-所以把 Science 表 1 中的  $R^{2}=0.2715$  说成“PSI 解释了  $27.15%$  的鸟类多样性”当然不对。
+所以把 Science 表 1 中的  $R^{2}=0.2715$  说成“PSI 解释了  $27.15\%$  的鸟类多样性”当然不对。
 
 但组内  $R^{2}$  很小，也不能推出政策效应很小。
 
 假设存在一个完全随机分配的处理，
 
-$$Y=\tau D+\varepsilon, D⊥\varepsilon.$$
+$$Y=\tau D+\varepsilon, D\perp \varepsilon.$$
 
 因果效应  $\tau$  被非常清楚地识别，而总体拟合度为
 
@@ -831,7 +833,7 @@ $$\mathbb{E}[Y(0) \mid D=1]=\mathbb{E}[Y(0) \mid D=0],$$
 
 结构模型把主要限制放得更深。设个体在状态  $s$  下选择行动  $a$ ，模型规定
 
-$$a^{∗}(s;\theta,E)=\operatorname{arg}⁡max_{a}U(a,s;\theta,E),$$
+$$a^{∗}(s;\theta,E)=\operatorname{arg}max_{a}U(a,s;\theta,E),$$
 
 其中  $\theta$  包含偏好、技术、成本或信息参数， $E$  表示价格、制度和政策环境。状态可能又按照
 
@@ -879,7 +881,7 @@ $$\psi_{E_{0}},$$
 
 或者识别当前环境附近的局部变化
 
-$$\frac{𝜕\psi_{E}}{𝜕E} \mid _{E=E_{0}}.$$
+$$\frac{\partial \psi_{E}}{\partial E} \mid _{E=E_{0}}.$$
 
 但这个参数本身一般同时包含  $\theta$  和  $E_{0}$ 。
 
@@ -891,7 +893,7 @@ $$\psi_{E_{1}}=ℎ(\theta,E_{1}),$$
 
 这就是结构计量进行政策分析时真正想解决的问题。它不是把历史上的一个回归系数机械外推，而是先利用当前数据恢复被认为相对稳定的  $\theta$ ，再把新的政策环境放进模型重新求解：
 
-$$\overset{ˆ}{\theta} ⟹ ℎ(\overset{ˆ}{\theta},E_{1}).$$
+$$\overset{^}{\theta} ⟹ ℎ(\overset{^}{\theta},E_{1}).$$
 
 Lucas critique 的核心也可以用这个表达式理解。政策规则改变以后，人们的决策规则本身会变化，因此一个在旧制度下估计出来的约简式行为关系未必保持不变。希望跨制度进行反事实，就需要找到比旧政策环境下的回归系数更深一层的稳定对象。
 

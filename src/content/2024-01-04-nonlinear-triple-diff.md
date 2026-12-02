@@ -4,7 +4,9 @@ date: "2024-01-04"
 target: "methods"
 themes: []
 source_url: "https://mp.weixin.qq.com/s/-RCbUAR9JtBuDer82R6WPQ"
+summary: "梳理广义非线性三重差分模型（DDD）的识别假设、函数形式选择与标准误计算要点。"
 ---
+
 # 分享一篇SSRN工作论文
 
 > 原文信息：Glynn, Adam and Ichino, Nahomi, Generalized Nonlinear Difference-in-Difference-in-Differences (June 1, 2019). V-Dem Working Paper 2019:90, Available at SSRN:https://ssrn.com/abstract=3410888
@@ -88,7 +90,7 @@ $$\begin{aligned}\end{aligned}$$
 
 $$F_{N_{11}}(F_{-1}^{N_{01}}(F_{Y_{11}}(F_{-1}^{Y_{11}(0)}(q))))=F_{N_{10}}(F_{-1}^{N_{00}}(F_{Y_{00}}(F_{-1}^{Y_{10}}(q)))) ,q\in[0,1]$$
 
-假设1a 意味着NOC处理前后安慰剂变量在分位数尺度上是相等的（即安慰剂变量在组内的分位数水平，在政策处理前后是保持不变的），在图3中意味着 $N_{10}$ 和 $N_{11}$ 对应的分位数水平相等（ $q^{″''}=q^{'}$ ）
+假设1a 意味着NOC处理前后安慰剂变量在分位数尺度上是相等的（即安慰剂变量在组内的分位数水平，在政策处理前后是保持不变的），在图3中意味着 $N_{10}$ 和 $N_{11}$ 对应的分位数水平相等（ $q^{''''}=q^{'}$ ）
 
 ![](/article-assets/wx-0dfd73230508.png)
 

@@ -3,6 +3,7 @@ title: "动态再分配机制设计：全科医生分配的经验证据（Huitfe
 date: "2026-05-13"
 target: "methods"
 themes: ["病痛"]
+summary: "精读 AER 最新市场设计研究：如何在单方付费医疗排队与全科医生动态重分配中兼顾效率与公平。"
 ---
 
 ## 基本信息
@@ -122,9 +123,7 @@ TTC 把这种双边交换推广到多边循环。例如 A 等 B 的 GP，B 等 C
 
 患者 $i$ 在时间 $t$ 的注意冲击写作：
 
-$$
-\lambda_{it} \sim Bernoulli(p^\lambda(X_{it}))
-$$
+$$\lambda_{it} \sim Bernoulli(p^\lambda(X_{it}))$$
 
 其中 $X_{it}$ 是患者可观测特征，包括年龄、性别、居住身份、慢性病状态、是否近期搬家、搬家距离等。若 $\lambda_{it}=1$，患者主动考虑换 GP；若没有注意冲击，患者维持当前 GP。
 
@@ -134,9 +133,7 @@ $$
 
 当患者注意到换医生问题时，她会对每个 GP 形成流效用：
 
-$$
-v_{ijt} = -d_{ijt} + \delta_j + X_{ijt}\beta + \epsilon_{ijt}
-$$
+$$v_{ijt} = -d_{ijt} + \delta_j + X_{ijt}\beta + \epsilon_{ijt}$$
 
 这里 $d_{ijt}$ 是患者居住地到 GP 诊所的车程时间，系数标准化为 $-1$，因此所有效用都可以用“分钟车程”等价表示。$\delta_j$ 是 GP 固定效应，捕捉所有患者共同看重的 GP 质量或吸引力。$X_{ijt}\beta$ 包括患者与 GP 的匹配特征，例如性别相同、年龄相近等。$\epsilon_{ijt}$ 是患者-GP 特定的个体偏好冲击。
 
@@ -146,24 +143,18 @@ $$
 
 若患者当前 GP 为 $j_0$，申请目标 GP 为 $j$，并需要等待 $T$ 期才能转入，那么请求 GP $j$ 的净现值为：
 
-$$
-NPV_{ijt}
+$$NPV_{ijt}
 = \int_t^{t+T} e^{-\rho(\tau-t)} v_{ij_0t} d\tau
-+ \int_{t+T}^{\infty} e^{-\rho(\tau-t)} v_{ijt} d\tau
-$$
++ \int_{t+T}^{\infty} e^{-\rho(\tau-t)} v_{ijt} d\tau$$
 
 可化简为：
 
-$$
-NPV_{ijt}
-= \frac{1}{\rho}\left[v_{ij_0t} + e^{-\rho T}(v_{ijt}-v_{ij_0t})\right]
-$$
+$$NPV_{ijt}
+= \frac{1}{\rho}\left[v_{ij_0t} + e^{-\rho T}(v_{ijt}-v_{ij_0t})\right]$$
 
 由于第一项对所有目标 GP 相同，患者选择问题可以写成：
 
-$$
-\max_{j\in J} E\left[e^{-\rho T_{ij}}(v_{ijt}-v_{ij_0t})\right]
-$$
+$$\max_{j\in J} E\left[e^{-\rho T_{ij}}(v_{ijt}-v_{ij_0t})\right]$$
 
 这意味着患者不是简单选择流效用最高的 GP，而是权衡“更喜欢的 GP”和“等待更久”的折现损失。等待没有额外心理成本；等待的坏处来自未来收益被折现。
 
@@ -175,42 +166,30 @@ $$
 
 若患者进入 GP $j$ 的等待名单时处于第 $w$ 位，总等待时间是从第 $w$ 位逐步前进到第 1 位再获得名额所需时间之和：
 
-$$
-T_j = \sum_{s=1}^{w} T_{js}
-$$
+$$T_j = \sum_{s=1}^{w} T_{js}$$
 
 患者认为 GP 名册上每个名额以速率 $\eta$ 空出，等待名单上的每个排队者以速率 $\kappa$ 放弃等待。因此，处于第 $s$ 位时前进一步所需时间服从指数分布：
 
-$$
-T_{js} \sim exp(N_j\eta + (s-1)\kappa)
-$$
+$$T_{js} \sim exp(N_j\eta + (s-1)\kappa)$$
 
 其中 $N_j$ 是 GP $j$ 的名册容量上限。于是期望等待时间为：
 
-$$
-E[T_j\mid w]
-= \sum_{s=1}^{w}\frac{1}{N_j\eta+(s-1)\kappa}
-$$
+$$E[T_j\mid w]
+= \sum_{s=1}^{w}\frac{1}{N_j\eta+(s-1)\kappa}$$
 
 期望折现因子为：
 
-$$
-E[e^{-\rho T_j}\mid w]
+$$E[e^{-\rho T_j}\mid w]
 = \prod_{s=1}^{w}
-\frac{N_j\eta+(s-1)\kappa}{\rho+N_j\eta+(s-1)\kappa}
-$$
+\frac{N_j\eta+(s-1)\kappa}{\rho+N_j\eta+(s-1)\kappa}$$
 
 这个信念模型有三个简化：假设分配连续发生，而现实中按月处理；假设患者只看某个 GP 自己的等待名单长度，不使用其他 GP 的等待信息；假设 $\eta$ 和 $\kappa$ 对所有 GP 相同。作者认为这些简化合理，因为患者实际掌握的信息有限。
 
 估计得到的月度信念参数为：
 
-$$
-\eta = 0.00181
-$$
+$$\eta = 0.00181$$
 
-$$
-\kappa = 0.01704
-$$
+$$\kappa = 0.01704$$
 
 在平均等待名单长度 28、平均容量上限 1,084 的情况下，模型推得期望等待时间约 12.8 个月。
 
@@ -283,14 +262,12 @@ GP 固定效应和个人特定偏好差异都很大。加入 GP 固定效应后�
 
 若患者在第 $s$ 位等待 GP $j$，下一步可能发生两类事件：一是等待名单向前推进一位，二是患者通过交易循环直接完成再分配。作者设 $m_{js}=N_j\eta+(s-1)\kappa$ 为正常前进速率，$\chi_{j_0s}$ 为通过循环完成分配的速率，其中 $j_0$ 是患者当前 GP。则期望折现因子的递推式为：
 
-$$
-E[e^{-\rho T_{ij}}\mid j_0,s]
+$$E[e^{-\rho T_{ij}}\mid j_0,s]
 =
 \frac{\chi_{j_0s}}{\rho+m_{js}+\chi_{j_0s}}
 +
 \frac{m_{js}}{\rho+m_{js}+\chi_{j_0s}}
-E[e^{-\rho T_{ij}}\mid j_0,s-1]
-$$
+E[e^{-\rho T_{ij}}\mid j_0,s-1]$$
 
 如果患者当前 GP 未满额，则其当前名额不稀缺，几乎没有通过循环交换的价值，因此 $\chi_{j_0s}=0$。如果当前 GP 超额需求，则 $\chi_{j_0s}$ 随等待位置和容量比例变化。作者通过模拟让这些信念参数与均衡等待结果一致。
 

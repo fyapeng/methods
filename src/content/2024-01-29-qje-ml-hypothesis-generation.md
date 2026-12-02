@@ -4,7 +4,9 @@ date: "2024-01-29"
 target: "methods"
 themes: []
 source_url: "https://mp.weixin.qq.com/s/uSZw1mE2b6v_3jUVgR3kOg"
+summary: "解读 Ludwig & Mullainathan (QJE)：如何借助深度学习从图像和文本等非结构化数据中发现人类忽略的研究假设。"
 ---
+
 # A novel hypothesis is novel exactly because one person noticed it when many others did not.
 
 > 原文信息：Jens Ludwig, Sendhil Mullainathan, Machine Learning as a Tool for Hypothesis Generation, The Quarterly Journal of Economics, 2024; qjad055, https://doi.org/10.1093/qje/qjad055

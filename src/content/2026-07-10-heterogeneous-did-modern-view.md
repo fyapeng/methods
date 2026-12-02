@@ -4,7 +4,9 @@ date: "2026-07-10"
 target: "methods"
 themes: []
 source_url: "https://mp.weixin.qq.com/s/yCOhpO-Y6g0hfCDdVyH99A"
+summary: "以八章篇幅系统梳理交错政策与异质性处理效应下的现代双重差分法：从目标参数、洁净对比到现代估计量与灵敏度检验。"
 ---
+
 > 现代 DID 的任务，是先说明要估计什么，再说明哪些比较能够识别它，最后选择实现该参数的估计和推断方法。
 
 ## 为什么现代 DID 必须从估计对象开始
@@ -21,7 +23,7 @@ $$Y_{it}=\alpha_{i}+\lambda_{t}+\beta D_{it}+\varepsilon_{it}.$$
 
 本文把这条逻辑组织为八章。前两章建立潜在结果、估计对象和识别条件；第三章用加权投影解释传统 TWFE 的权重与禁止对比；第四章讨论事件研究、协变量和多个政策；第五章将框架扩展到连续、多值和非吸收型处理；第六章比较现代估计路线；第七章处理预趋势、敏感性和推断；最后一章讨论研究前沿和完整的实证工作流。方法选择表、权重审计和证明集中放在附录。
 
-![图 1　现代双重差分的分析顺序](/article-assets/wx-1db3536a853b.png "null")
+![图 1　现代双重差分的分析顺序](/article-assets/wx-1db3536a853b.png)
 
 图 1　现代双重差分的分析顺序
 
@@ -147,7 +149,7 @@ $$\theta_{bal}^{\ell}=\sum_{g\in G^{∗}}a_{g}\tau_{g,g+\ell}, \ell\in L,$$
 
 其中  $a_{g}$  不随  $\ell$  改变。代价是缩短窗口或减少处理批次，但参数解释更稳定。
 
-![图 2　相对处理时间上的处理批次构成变化](/article-assets/wx-0bd4d07aaf5f.png "null")
+![图 2　相对处理时间上的处理批次构成变化](/article-assets/wx-0bd4d07aaf5f.png)
 
 图 2　相对处理时间上的处理批次构成变化
 
@@ -211,7 +213,7 @@ $$C_{g,t,i}=1{G_{i}\in C_{g,t}}$$
 
 已在  $t$  前处理的处理批次不属于  $C_{g,t}$ 。这不是估计器偏好，而是反事实定义的要求。
 
-![图 3　交错处理中的干净控制与污染比较](/article-assets/wx-325508514588.png "null")
+![图 3　交错处理中的干净控制与污染比较](/article-assets/wx-325508514588.png)
 
 图 3　交错处理中的干净控制与污染比较
 
@@ -352,17 +354,17 @@ $$(M_{W}^{X})^{2}=M_{W}^{X}, X^{'}WM_{W}^{X}=0, (M_{W}^{X})^{'}W=WM_{W}^{X}.$$
 
 令：
 
-$$\overset{˜}{d}=M_{W}^{X}d.$$
+$$\overset{~}{d}=M_{W}^{X}d.$$
 
 FWL 定理给出：
 
-$$\overset{ˆ}{\beta}^{TWFE}=\frac{d^{'}WM_{W}^{X}y}{d^{'}WM_{W}^{X}d}=\frac{\overset{˜}{d}^{'}Wy}{\overset{˜}{d}^{'}W\overset{˜}{d}}.$$
+$$\overset{^}{\beta}^{TWFE}=\frac{d^{'}WM_{W}^{X}y}{d^{'}WM_{W}^{X}d}=\frac{\overset{~}{d}^{'}Wy}{\overset{~}{d}^{'}W\overset{~}{d}}.$$
 
 **为什么不平衡面板不能简单“双向去均值”。**
 
 在平衡、等权 group–time 面板中：
 
-$$\overset{˜}{D}_{gt}=D_{gt}-\bar{D}_{g\cdot}-\bar{D}_{\cdot t}+\bar{D}.$$
+$$\overset{~}{D}_{gt}=D_{gt}-\bar{D}_{g\cdot}-\bar{D}_{\cdot t}+\bar{D}.$$
 
 但若单元权重  $N_{gt}$  不等、观察缺失或权重结构不可分离，分别减去加权组均值和加权时间均值再加总体均值，一般不等于  $M_{W}^{X}D$ 。原因是组固定效应空间与时间固定效应空间在加权内积下不再简单正交。严格分析应直接使用加权固定效应投影得到的残差。
 
@@ -386,17 +388,17 @@ $$\beta^{TWFE}=\sum_{j:d_{j}=1}\omega_{j}\tau_{j},$$
 
 其中：
 
-$$\omega_{j}=\frac{w_{j}\overset{˜}{d}_{j}}{d^{'}WM_{W}^{X}d}.$$
+$$\omega_{j}=\frac{w_{j}\overset{~}{d}_{j}}{d^{'}WM_{W}^{X}d}.$$
 
 由于：
 
-$$d^{'}WM_{W}^{X}d=\overset{˜}{d}^{'}W\overset{˜}{d}=\sum_{j:d_{j}=1}w_{j}\overset{˜}{d}_{j},$$
+$$d^{'}WM_{W}^{X}d=\overset{~}{d}^{'}W\overset{~}{d}=\sum_{j:d_{j}=1}w_{j}\overset{~}{d}_{j},$$
 
 有：
 
 $$\sum_{j:d_{j}=1}\omega_{j}=1.$$
 
-但  $\overset{˜}{d}_{j}$  可以为负，因此  $\omega_{j}$  不是必然非负。平行趋势或正确的未处理结果模型只消除了  $B_{0}$ ，并不自动把处理效应部分变成凸组合。
+但  $\overset{~}{d}_{j}$  可以为负，因此  $\omega_{j}$  不是必然非负。平行趋势或正确的未处理结果模型只消除了  $B_{0}$ ，并不自动把处理效应部分变成凸组合。
 
 **一个平衡面板例子。**
 
@@ -405,7 +407,7 @@ $$\sum_{j:d_{j}=1}\omega_{j}=1.$$
 | 
 处理单元
 
- | $\overset{˜}{D}_{gt}$ | $\omega_{gt}$ |
+ | $\overset{~}{D}_{gt}$ | $\omega_{gt}$ |
 | --- | --- | --- |
 | $(1,2)$ | $3/8$ | $0.30$ |
 | $(1,3)$ | $1/8$ | $0.10$ |
@@ -418,7 +420,7 @@ $$\sum_{j:d_{j}=1}\omega_{j}=1.$$
 
 $$\begin{aligned}\beta^{TWFE}= & 0.30\tau_{1,2}+0.10\tau_{1,3}-0.10\tau_{1,4} \\\\ & +0.30\tau_{2,3}+0.10\tau_{2,4}+0.30\tau_{3,4}.\end{aligned}$$
 
-![图 4　四组四期例子中的 TWFE 净权重](/article-assets/wx-dbfa44b99999.png "null")
+![图 4　四组四期例子中的 TWFE 净权重](/article-assets/wx-dbfa44b99999.png)
 
 图 4　四组四期例子中的 TWFE 净权重
 
@@ -531,7 +533,7 @@ $$E[y]=X\gamma+H\tau \tau.$$
 
 剔除  $X$  后，事件研究回归的系数向量为：
 
-$$\mu \mu^{TWFE}=(Z^{'}WM_{W}^{X}Z)^{-1}Z^{'}WM_{W}^{X}m_{0}_{b b_{0}}+(Z^{'}WM_{W}^{X}Z)^{-1}Z^{'}WM_{W}^{X}H_{A}\tau \tau.$$
+$$\mu \mu^{TWFE}=(Z^{'}WM_{W}^{X}Z)^{-1}Z^{'}WM_{W}^{X}m_{0, b_0}+(Z^{'}WM_{W}^{X}Z)^{-1}Z^{'}WM_{W}^{X}H_{A}\tau \tau.$$
 
 其中  $A$  是污染矩阵。理想情况下，第  $\ell$  行只在真实相对时期也等于  $\ell$  的列上有非零元素，并形成研究者声明的处理批次权重。传统 TWFE 中， $A$  的第  $\ell$  行一般会在其他相对时期  $\ell^{'}\neq\ell$  上产生载荷：
 
@@ -627,11 +629,11 @@ $$E[\Delta Y_{i}(0) \mid D_{i},X_{i0},X_{i1},Z_{i}]$$
 
 从权重角度，令：
 
-$$\overset{˜}{D}_{i}=D_{i}-\Pi(D_{i} \mid \Delta X_{i}),$$
+$$\overset{~}{D}_{i}=D_{i}-\Pi(D_{i} \mid \Delta X_{i}),$$
 
 则：
 
-$$\beta^{TWFE}=\frac{E[\overset{˜}{D}_{i}\Delta Y_{i}]}{E[\overset{˜}{D}_{i}D_{i}]}.$$
+$$\beta^{TWFE}=\frac{E[\overset{~}{D}_{i}\Delta Y_{i}]}{E[\overset{~}{D}_{i}D_{i}]}.$$
 
 只有当残差化结构同时正确处理了未处理结果趋势和处理效应异质性，系数才对应目标 ATT。加入控制变量不会自动保证这一点。
 
@@ -664,7 +666,7 @@ $$E[Y_{t}(0)-Y_{s}(0) \mid G=g]=E[Y_{t}(0)-Y_{s}(0) \mid C=1],$$
 
 通常不能推出对数结果满足：
 
-$$E[\operatorname{log}⁡Y_{t}(0)-\operatorname{log}⁡Y_{s}(0) \mid G=g]=E[\operatorname{log}⁡Y_{t}(0)-\operatorname{log}⁡Y_{s}(0) \mid C=1].$$
+$$E[\operatorname{log}Y_{t}(0)-\operatorname{log}Y_{s}(0) \mid G=g]=E[\operatorname{log}Y_{t}(0)-\operatorname{log}Y_{s}(0) \mid C=1].$$
 
 Roth 和 Sant’Anna 说明，平行趋势对所有单调变换都稳定需要很强的分布限制。选择水平值、对数、比例、增长率或反双曲正弦变换不只是改变展示单位，也改变识别假设和目标参数。
 
@@ -753,15 +755,15 @@ $$q(d)=\mu(d,d).$$
 
 由链式法则：
 
-$$q^{'}(d)=\frac{𝜕\mu(a,ℎ)}{𝜕a} \mid _{a=ℎ=d}+\frac{𝜕\mu(a,ℎ)}{𝜕ℎ} \mid _{a=ℎ=d}.$$
+$$q^{'}(d)=\frac{\partial \mu(a,ℎ)}{\partial a} \mid _{a=ℎ=d}+\frac{\partial \mu(a,ℎ)}{\partial ℎ} \mid _{a=ℎ=d}.$$
 
 第一项是剂量组  $d$  在剂量  $d$  处的平均因果响应：
 
-$$ACR(d \mid d)=\frac{𝜕\mu(a,ℎ)}{𝜕a} \mid _{a=ℎ=d}.$$
+$$ACR(d \mid d)=\frac{\partial \mu(a,ℎ)}{\partial a} \mid _{a=ℎ=d}.$$
 
 第二项是选择于收益或效应异质性项：
 
-$$S(d)=\frac{𝜕\mu(a,ℎ)}{𝜕ℎ} \mid _{a=ℎ=d}.$$
+$$S(d)=\frac{\partial \mu(a,ℎ)}{\partial ℎ} \mid _{a=ℎ=d}.$$
 
 因此：
 
@@ -879,9 +881,9 @@ $$Y_{it}(\infty)=\alpha_{i}+\lambda_{t}+X_{'}^{it}\gamma+u_{it},$$
 
 再对已处理观测构造：
 
-$$\overset{ˆ}{\tau}_{it}=Y_{it}-\overset{ˆ}{Y}_{it}(\infty).$$
+$$\overset{^}{\tau}_{it}=Y_{it}-\overset{^}{Y}_{it}(\infty).$$
 
-最后对  $\overset{ˆ}{\tau}_{it}$  按目标权重聚合。它避免让已处理结果用于估计未处理趋势，并在其模型和正则条件下具有效率性质。必须强调：插补不是无模型方法；若未处理结果结构过度刚性，仍会产生  $m_{0}$  误设偏差。
+最后对  $\overset{^}{\tau}_{it}$  按目标权重聚合。它避免让已处理结果用于估计未处理趋势，并在其模型和正则条件下具有效率性质。必须强调：插补不是无模型方法；若未处理结果结构过度刚性，仍会产生  $m_{0}$  误设偏差。
 
 ### did2s：两阶段残差化
 
@@ -1014,13 +1016,13 @@ $$|\delta_{t+1}-\delta_{t}|\le M\cdot max_{s<0}|\delta_{s+1}-\delta_{s}|.$$
 
 许多现代估计量具有渐近线性表示：
 
-$$\sqrt{√}(\overset{ˆ}{\theta}-\theta)=\frac{1}{\sqrt{√}}\sum_{i=1}^{n}\psi_{i}+o_{p}(1).$$
+$$\sqrt{\sqrt }(\overset{^}{\theta}-\theta)=\frac{1}{\sqrt{\sqrt }}\sum_{i=1}^{n}\psi_{i}+o_{p}(1).$$
 
 若独立性只在聚类 $c=1,\dots,C$  层面成立，应聚合影响函数：
 
 $$\Psi_{c}=\sum_{i\in c}\psi_{i},$$
 
-并以聚类层面变异估计  $\operatorname{Var}(\overset{ˆ}{\theta})$ 。聚类层级应对应处理赋值、共同冲击或最强相关结构，而不是机械选择最低观察层级。
+并以聚类层面变异估计  $\operatorname{Var}(\overset{^}{\theta})$ 。聚类层级应对应处理赋值、共同冲击或最强相关结构，而不是机械选择最低观察层级。
 
 **少量聚类与少量处理事件。**
 
@@ -1043,7 +1045,7 @@ $$\Psi_{c}=\sum_{i\in c}\psi_{i},$$
 
 事件研究报告一组参数  ${\theta_{\ell}}_{\ell\in L}$ 。逐点 95% 区间不能保证整条曲线的联合覆盖率。应使用乘子自助法或其他方法构造：
 
-$$P(\theta_{\ell}\in[\overset{ˆ}{\theta}_{\ell}\pm c_{1-\alpha}\overset{ˆ}{\sigma}_{\ell}]\forall\ell\in L)\approx1-\alpha.$$
+$$P(\theta_{\ell}\in[\overset{^}{\theta}_{\ell}\pm c_{1-\alpha}\overset{^}{\sigma}_{\ell}]\forall\ell\in L)\approx1-\alpha.$$
 
 窗口选择、端点合并、多个结果变量和多个权重方案还会产生额外的多重检验与选择后推断问题。
 
@@ -1051,9 +1053,9 @@ $$P(\theta_{\ell}\in[\overset{ˆ}{\theta}_{\ell}\pm c_{1-\alpha}\overset{ˆ}{\si
 
 机器学习可灵活估计结果回归、倾向得分或连续剂量密度，但直接代入容易产生正则化偏差。正交得分与交叉拟合的目的，是使目标参数对辅助函数估计误差的一阶导数为零：
 
-$$\frac{𝜕}{𝜕r}E[\psi(O;\theta,\eta_{0}+r(\eta-\eta_{0}))] \mid _{r=0}=0.$$
+$$\frac{\partial }{\partial r}E[\psi(O;\theta,\eta_{0}+r(\eta-\eta_{0}))] \mid _{r=0}=0.$$
 
-这允许辅助函数以较慢速度收敛，同时保持  $\overset{ˆ}{\theta}$  的根号  $n$  推断。DML 不能修复错误的平行趋势、处理定义或支持缺失。
+这允许辅助函数以较慢速度收敛，同时保持  $\overset{^}{\theta}$  的根号  $n$  推断。DML 不能修复错误的平行趋势、处理定义或支持缺失。
 
 * * *
 
@@ -1175,7 +1177,7 @@ $$\tau^{spill}=E[Y(d,e^{'})-Y(d,e)].$$
 
 **处理时点误分类。**
 
-政策公布、法定生效、实际执行和行为响应时点不同。若观测  $\overset{˜}{G}_{i}$  与真实  $G_{i}$  不同，相对处理时间虚拟变量错位会同时污染处理前置项和滞后项。简单将处理时点前后移动一两期只是局部敏感性检查；更严格分析需要误分类模型、验证样本或对未知预期效应窗口的部分识别。
+政策公布、法定生效、实际执行和行为响应时点不同。若观测  $\overset{~}{G}_{i}$  与真实  $G_{i}$  不同，相对处理时间虚拟变量错位会同时污染处理前置项和滞后项。简单将处理时点前后移动一两期只是局部敏感性检查；更严格分析需要误分类模型、验证样本或对未知预期效应窗口的部分识别。
 
 **交错处理 DID-IV。**
 
@@ -1322,7 +1324,7 @@ $$⟶ATT⟶⟶⟶⟶.$$
 
 令：
 
-$$\overset{ˆ}{\beta}=(d^{'}WM_{W}^{X}d)^{-1}d^{'}WM_{W}^{X}y.$$
+$$\overset{^}{\beta}=(d^{'}WM_{W}^{X}d)^{-1}d^{'}WM_{W}^{X}y.$$
 
 代入：
 
@@ -1334,11 +1336,11 @@ $$\beta=\frac{d^{'}WM_{W}^{X}m_{0}}{d^{'}WM_{W}^{X}d}+\frac{d^{'}WM_{W}^{X}(d⊙
 
 若  $m_{0}=X\gamma$ ，由  $M_{W}^{X}X=0$ ，第一项为零。由  $W$ \-自伴性：
 
-$$d^{'}WM_{W}^{X}(d⊙\tau)=(M_{W}^{X}d)^{'}W(d⊙\tau)=\sum_{j}w_{j}\overset{˜}{d}_{j}d_{j}\tau_{j}.$$
+$$d^{'}WM_{W}^{X}(d⊙\tau)=(M_{W}^{X}d)^{'}W(d⊙\tau)=\sum_{j}w_{j}\overset{~}{d}_{j}d_{j}\tau_{j}.$$
 
 二元处理下仅处理观察贡献：
 
-$$\beta=\sum_{j:d_{j}=1}\frac{w_{j}\overset{˜}{d}_{j}}{d^{'}WM_{W}^{X}d}\tau_{j}.$$
+$$\beta=\sum_{j:d_{j}=1}\frac{w_{j}\overset{~}{d}_{j}}{d^{'}WM_{W}^{X}d}\tau_{j}.$$
 
 又因为：
 
@@ -1350,7 +1352,7 @@ $$d^{'}WM_{W}^{X}d=(M_{W}^{X}d)^{'}W(M_{W}^{X}d).$$
 
 同时：
 
-$$d^{'}WM_{W}^{X}d=\sum_{j:d_{j}=1}w_{j}\overset{˜}{d}_{j},$$
+$$d^{'}WM_{W}^{X}d=\sum_{j:d_{j}=1}w_{j}\overset{~}{d}_{j},$$
 
 故处理单元权重和为 1。
 

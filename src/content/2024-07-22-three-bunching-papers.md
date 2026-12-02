@@ -4,7 +4,9 @@ date: "2024-07-22"
 target: "methods"
 themes: []
 source_url: "https://mp.weixin.qq.com/s/l8EPtcxVU1wS4SSFGCjd8w"
+summary: "串讲三篇代表性 Bunching 实证论文，演示税制、补贴与门槛设计下集聚识别的适用条件。"
 ---
+
 # 最近的几篇关于Bunching的文章，翻译：Zotero插件
 
 1.  _**Diffuse Bunching with Frictions: Theory and Estimation**_  

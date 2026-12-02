@@ -4,7 +4,9 @@ date: "2026-07-24"
 target: "methods"
 themes: []
 source_url: "https://mp.weixin.qq.com/s/2o5bVyicdAL995t_7ffeSQ"
+summary: "梳理 2026 年 NBER 数字经济与人工智能专场讨论：生成式 AI 对劳动力、内容生态与市场竞争的实证影响。"
 ---
+
 2026 年 7 月 22—24 日，NBER Summer Institute 的“数字经济学与人工智能”（Digital Economics and Artificial Intelligence）专题会议在马萨诸塞州剑桥举行。7 月 22 日下午，专题组与 Innovation Group 联合讨**论资源产权**、**平台自动执法**和**前沿人工智能人才**；7 月 23 日的全天议程把新技术置于真实劳动市场和组织环境中，讨论**自动驾驶风险**、**企业用工**、**社交媒体治理**、**银行任务重组**、**医疗记录自动化**，以及创业、高等教育、司法、医疗和开源软件生态；7 月 24 日则从多阶段人机决策出发，集中展示**企业与个人如何使用 ChatGPT**，并与产业组织组联合讨论**个性化推荐**、**广告负荷**和**亚马逊自有品牌**等问题。三日直播回放链接为：
 
 **22 日：**https://www.youtube.com/live/6apsgZAG07E
