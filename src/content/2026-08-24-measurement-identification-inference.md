@@ -531,7 +531,7 @@ $$Y(d,z)=Y(d).$$
 
 OLS 可以写成
 
-$$\overset{^}{\beta}=\operatorname{arg}min_{\beta}\frac{1}{n}\sum_{i=1}^{n}(Y_{i}-X_{'}^{i}\beta)^{2}.$$
+$$\hat{\beta}=\operatorname{arg}min_{\beta}\frac{1}{n}\sum_{i=1}^{n}(Y_{i}-X_{'}^{i}\beta)^{2}.$$
 
 它的总体对应物为
 
@@ -539,7 +539,7 @@ $$Q(\beta)=\mathbb{E}[(Y-X^{'}\beta)^{2}].$$
 
 如果样本目标函数一致逼近总体目标函数，而总体目标在  $\beta_{0}$  有唯一最小值，就可以得到
 
-$$\overset{^}{\beta}\overset{}{\to}\beta_{0}.$$
+$$\hat{\beta}\overset{}{\to}\beta_{0}.$$
 
 极大似然估计（Maximum Likelihood Estimate，MLE）也是同样的逻辑。若模型完整规定密度  $p(w;\theta)$ ，在模型正确设定时，
 
@@ -571,21 +571,21 @@ $$Q_{n}(\theta)=g_{n}(\theta)^{'}W_{n}g_{n}(\theta),$$
 
 许多常规估计量都具有类似的渐近展开：
 
-$$\sqrt{\sqrt }(\overset{^}{\theta}-\theta_{0})\overset{}{\to}N(0,V).$$
+$$\sqrt{}(\hat{\theta}-\theta_{0})\overset{}{\to}N(0,V).$$
 
 标准误估计的就是这类重复抽样波动。
 
 它并不回答估计量是不是围绕正确的科学参数波动。假设由于遗漏变量或识别失败，
 
-$$\overset{^}{\beta}=\beta_{0}+B+O_{p}(n^{-1/2}),$$
+$$\hat{\beta}=\beta_{0}+B+O_{p}(n^{-1/2}),$$
 
 其中  $B\neq0$ ，而标准误满足
 
-$$SE(\overset{^}{\beta})=\frac{s}{\sqrt{\sqrt }}.$$
+$$SE(\hat{\beta})=\frac{s}{\sqrt{}}.$$
 
 检验  $H_{0}:\beta=\beta_{0}$  时，
 
-$$t=\frac{\overset{^}{\beta}-\beta_{0}}{SE(\overset{^}{\beta})}=\frac{\sqrt{\sqrt } B}{s}+O_{p}(1).$$
+$$t=\frac{\hat{\beta}-\beta_{0}}{SE(\hat{\beta})}=\frac{\sqrt{} B}{s}+O_{p}(1).$$
 
 随着样本增加， $|t|$  反而趋于无穷。
 
@@ -659,7 +659,7 @@ $$|\theta|\ge\delta.$$
 
 假设某个处理前趋势参数为  $\delta$ ，估计量近似满足
 
-$$\overset{^}{\delta}\sim N(\delta,\sigma^{2}).$$
+$$\hat{\delta}\sim N(\delta,\sigma^{2}).$$
 
 传统检验考察  $H_{0}:\delta=0$ 。如果标准误很大，即使真实的  $\delta$  已经足以让后续 DID 估计产生实质偏误，检验仍然可能很难拒绝零假设。此时检验功效
 
@@ -685,9 +685,9 @@ $$Pr_{\delta}(H_{0})$$
 
 从经典同方差标准误换成异方差稳健标准误，或者进一步使用聚类稳健标准误，主要改变的是
 
-$$\overset{^}{\operatorname{Var}}(\overset{^}{\beta}).$$
+$$\hat{\operatorname{Var}}(\hat{\beta}).$$
 
-只要点估计方法没有改变， $\overset{^}{\beta}$  通常还是原来的那个系数。
+只要点估计方法没有改变， $\hat{\beta}$  通常还是原来的那个系数。
 
 因此，稳健标准误可以放松某些方差结构或组内相关假设，却不会修复遗漏变量、处理内生性、测量误差、错误控制变量或者目标参数误设。
 
@@ -893,7 +893,7 @@ $$\psi_{E_{1}}=ℎ(\theta,E_{1}),$$
 
 这就是结构计量进行政策分析时真正想解决的问题。它不是把历史上的一个回归系数机械外推，而是先利用当前数据恢复被认为相对稳定的  $\theta$ ，再把新的政策环境放进模型重新求解：
 
-$$\overset{^}{\theta} ⟹ ℎ(\overset{^}{\theta},E_{1}).$$
+$$\hat{\theta} ⟹ ℎ(\hat{\theta},E_{1}).$$
 
 Lucas critique 的核心也可以用这个表达式理解。政策规则改变以后，人们的决策规则本身会变化，因此一个在旧制度下估计出来的约简式行为关系未必保持不变。希望跨制度进行反事实，就需要找到比旧政策环境下的回归系数更深一层的稳定对象。
 
