@@ -39,7 +39,7 @@ from doubleml import DoubleMLPLR
     lang: 'Julia',
     role: '高性能数值优化、动态规划与一般均衡',
     packages: ['Optim.jl', 'JuMP.jl', 'FixedEffectModels.jl', 'QuantEcon.jl', 'ForwardDiff.jl'],
-    snippet: `# 借鉴 QuantEcon：自动微分与不动点求解
+    snippet: `# 自动微分与不动点求解
 using Optim, ForwardDiff
 res = optimize(theta -> gmm_objective(theta, data),
                theta0, LBFGS(); autodiff = :forward)`,
@@ -60,9 +60,9 @@ export function EmpiricalToolbox() {
       <section className="rounded-3xl bg-[#141413] text-[#FAF9F5] p-6 sm:p-10 space-y-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 font-mono-tab text-[12px] tracking-[0.16em] uppercase text-[#E89578]">
+            <div className="inline-flex items-center gap-2 text-[12px] tracking-wide text-[#E89578]">
               <Terminal className="w-4 h-4" />
-              <span>COMPUTATIONAL &amp; SOFTWARE GUIDE · 借鉴 QUANTECON</span>
+              <span>实证计算与程序工具</span>
             </div>
             <h2 className="font-editorial text-[24px] sm:text-[28px] font-bold">
               实证计算与程序软件工具库
@@ -93,7 +93,7 @@ export function EmpiricalToolbox() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           <div className="lg:col-span-5 rounded-2xl bg-white/[0.06] border border-white/10 p-6 flex flex-col justify-between gap-5">
             <div className="space-y-3">
-              <div className="flex items-center gap-2 text-[#E89578] font-mono-tab text-[12px] uppercase">
+              <div className="flex items-center gap-2 text-[#E89578] font-mono-tab text-[12px]">
                 <Code2 className="w-4 h-4" />
                 <span>{currentLangObj.lang}</span>
               </div>

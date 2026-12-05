@@ -26,15 +26,15 @@ const ECOSYSTEM_BAR = [
   { label: '老', url: 'https://lao.sencium.org/', key: 'lao' },
   { label: '病', url: 'https://bing.sencium.org/', key: 'bing' },
   { label: '死', url: 'https://si.sencium.org/', key: 'si' },
-  { label: '学堂', url: 'https://senecon.sencium.org/', key: 'senecon' },
+  { label: '学堂', url: 'https://ocw.sencium.org/', key: 'ocw' },
   { label: '方法', url: 'https://methods.sencium.org/', key: 'methods' },
 ];
 
 const CROSS_LINKS = [
   {
-    "label": "申椿学堂 SenEcon",
-    "desc": "《结构估计导论》与《最优运输理论》开放教材",
-    "url": "https://senecon.sencium.org/"
+    "label": "申椿学堂",
+    "desc": "《结构估计导论》与《最优运输理论》开放课程讲义",
+    "url": "https://ocw.sencium.org/"
   },
   {
     "label": "申椿 · 病痛",
@@ -261,7 +261,7 @@ function Header({ onOpenSearch }: { onOpenSearch: () => void }) {
 
 function HomeView() {
   useEffect(() => {
-    document.title = '实证研究方法 · 申椿';
+    document.title = '实证研究方法 · Sencium Empirical Methods';
   }, []);
 
   return (
@@ -274,9 +274,9 @@ function HomeView() {
         <div className="max-w-[1200px] mx-auto px-6 pt-14 pb-14 relative">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-5 animate-rise">
-              <div className="inline-flex items-center gap-2 font-mono-tab text-[12px] tracking-[0.18em] uppercase" style={{ color: '#C96442' }}>
+              <div className="inline-flex items-center gap-2 text-[12px] tracking-wide" style={{ color: '#C96442' }}>
                 <span className="w-6 h-[1.5px] inline-block" style={{ backgroundColor: '#C96442' }} />
-                EMPIRICAL TOOLBOX · 方法趋势与研究工具
+                方法趋势与研究工具
               </div>
               <h1 className="font-editorial text-[28px] sm:text-[36px] font-bold leading-[1.28] tracking-[-0.02em] [text-wrap:balance]">
                 实证研究方法与计算工具箱
@@ -349,7 +349,7 @@ function ArticleView() {
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
 
   useEffect(() => {
-    document.title = article ? `${article.title} · 实证研究方法 · 申椿` : '实证研究方法 · 申椿';
+    document.title = article ? `${article.title} · 实证研究方法 · Sencium Empirical Methods` : '实证研究方法 · Sencium Empirical Methods';
   }, [article]);
 
   useEffect(() => {
@@ -438,8 +438,8 @@ function ArticleView() {
           {/* Sticky Left TOC with ScrollSpy */}
           {article.toc.length > 0 && (
             <aside className="hidden lg:block lg:col-span-3 sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto pr-3">
-              <div className="font-mono-tab text-[11px] uppercase tracking-[0.16em] opacity-55 mb-3">
-                目录 · CONTENTS
+              <div className="text-[12px] tracking-wide opacity-55 mb-3">
+                目录
               </div>
               <ul className="space-y-2 border-l border-black/10 pl-3.5 text-[13px]">
                 {article.toc.map((item) => (
@@ -560,7 +560,7 @@ function ArticleView() {
 
             {/* Cross-Subdomain Further Reading */}
             <section className="mt-12 pt-10 border-t border-black/10 space-y-5">
-              <div className="font-mono-tab text-[12px] uppercase tracking-[0.16em] opacity-60">
+              <div className="text-[12px] tracking-wide opacity-60">
                 延伸阅读 · 申椿网页群
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
