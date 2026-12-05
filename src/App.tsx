@@ -210,19 +210,20 @@ function GlobalSearchModal({ open, onClose }: { open: boolean; onClose: () => vo
 function Header({ onOpenSearch }: { onOpenSearch: () => void }) {
   return (
     <header className="sticky top-0 z-30 backdrop-blur-md border-b bg-[#FAF9F5]/92 border-black/10">
-      <div className="max-w-[1200px] mx-auto px-6 h-[64px] flex items-center justify-between gap-4">
+      <div className="max-w-[1200px] mx-auto px-6 min-h-[64px] flex flex-wrap md:flex-nowrap items-center justify-between gap-x-3 gap-y-1 py-2 md:py-0">
         <Link to="/" className="flex items-center gap-2.5 shrink-0 group">
           <SenciumMark className="h-6 w-6 transition-transform duration-300 group-hover:scale-105" />
           <span className="font-editorial text-[18px] font-bold">申椿 · 实证研究方法</span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-1.5 text-[12px]" aria-label="申椿网页群切换">
+        <nav className="order-last w-full flex flex-wrap items-center gap-0.5 md:order-none md:w-auto md:gap-1.5 text-[12px]" aria-label="申椿网页群切换">
           {ECOSYSTEM_BAR.map((item) => {
             const active = item.key === 'methods';
             return (
               <a
                 key={item.label}
                 href={item.url}
+                aria-current={active ? 'location' : undefined}
                 className={`px-2.5 py-1 rounded-full transition-all ${
                   active
                     ? 'bg-[#141413] text-[#FAF9F5] font-semibold'
@@ -260,7 +261,7 @@ function Header({ onOpenSearch }: { onOpenSearch: () => void }) {
 
 function HomeView() {
   useEffect(() => {
-    document.title = '申椿 · 实证研究方法';
+    document.title = '实证研究方法 · 申椿';
   }, []);
 
   return (
@@ -348,7 +349,7 @@ function ArticleView() {
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
 
   useEffect(() => {
-    document.title = article ? `${article.title} · 申椿 · 实证研究方法` : '申椿 · 实证研究方法';
+    document.title = article ? `${article.title} · 实证研究方法 · 申椿` : '实证研究方法 · 申椿';
   }, [article]);
 
   useEffect(() => {
@@ -615,12 +616,6 @@ export default function App() {
             <Route path="*" element={<HomeView />} />
           </Routes>
         </main>
-        <footer className="border-t border-black/10 py-8">
-          <div className="max-w-[1200px] mx-auto px-6 flex flex-col sm:flex-row justify-between gap-3 text-[13px] opacity-70">
-            <span>申椿 · 实证研究方法 · methods.sencium.org</span>
-            <a href="https://sencium.org/" className="hover:underline">申椿主站 (sencium.org)</a>
-          </div>
-        </footer>
       </div>
     </BrowserRouter>
   );
