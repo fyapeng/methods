@@ -349,7 +349,7 @@ function ArticleView() {
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
 
   useEffect(() => {
-    document.title = article ? `${article.title} · 实证研究方法 · Sencium Empirical Methods` : '实证研究方法 · Sencium Empirical Methods';
+    document.title = article ? `${article.title} · 实证研究方法` : '实证研究方法 · Sencium Empirical Methods';
   }, [article]);
 
   useEffect(() => {
